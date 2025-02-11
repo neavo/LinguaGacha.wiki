@@ -1,1 +1,3 @@
-Welcome to the LinguaGacha wiki!
+- [首页](Home)
+- [功能说明 - 译前替换](ReplaceBeforeTranslation)
+- [功能说明 - 译后替换](ReplaceAfterTranslation)
