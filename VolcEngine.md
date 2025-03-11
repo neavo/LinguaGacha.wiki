@@ -1,8 +1,8 @@
 ## 获取接口
 - 打开 [火山引擎](https://volcengine.com/L/F_0BpH2NHyg)，注册账号，完成认证；
-- 打开 [API Key 管理页面](https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey)，点击 `创建 API Key` 按钮，随意输入一个名称并点击按钮确认
-- 打开 [在线推理页面](https://console.volcengine.com/ark/region:ark+cn-beijing/endpoint)，点击 `创建推理接入点` 按钮，随意输入一个名称，然后选择
-`DeepSeek-V3` 模型，点击右侧按钮确认
+- 打开 [API Key 管理页面](https://console.volcengine.com/ark/region:ark+cn-beijing/apiKey)，点击 `创建 API Key` 按钮，输入一个名称并点击按钮确认
+- 打开 [在线推理页面](https://console.volcengine.com/ark/region:ark+cn-beijing/endpoint)，点击 `创建推理接入点` 按钮，选择
+`DeepSeek-V3` 模型，输入一个名称并点击右侧按钮确认
 - 返回 [在线推理页面](https://console.volcengine.com/ark/region:ark+cn-beijing/endpoint)，在列表中会出现刚刚创建的接入点，记录下 `ep-xxx` 形式的接入点名称
 
 ## 设置应用
