@@ -6,20 +6,20 @@
 ## 获取接口
 - 新手推荐使用由 `火山引擎` 提供的 `DeepSeek V3` 接口
   - 速度快，效果好，无审查，而且现在有活动注册即送15元代金券，足以跑通本教程
-  - `火山引擎` 的注册流程请查看 [接口设置 - 火山引擎](https://github.com/neavo/LinguaGacha/wiki/VolcEngine)
+  - `火山引擎` 的注册流程请查看 [[接口设置 - 火山引擎](https://github.com/neavo/LinguaGacha/wiki/VolcEngine)]
 
 ## 提取文本
 - 如果你要翻译的内容是 `字幕`、`电子书` 或者 `Markdown 文档`，则可以跳过此步骤
   - `字幕` 指 `.ass` `.srt` 后缀的文件
   - `电子书` 指 `.txt` `.epub` 后缀的文件
   - `Markdown 文档` 指 `.md` 后缀的文件
-- 如果你要翻译的内容是游戏，请确认它可以被 [MTool](https://mtool.app/?lang=chs) 支持，[MTool](https://mtool.app/?lang=chs) 不支持的游戏将在进阶教程中讨论
-  - 下载 `MTool`，参考其官网的 [教程](https://mtool.app/tutorial.php) 启动游戏
-  - 游戏启动完毕后，点击 `翻译` 标签页，点击 `开始新的翻译` 按钮，等待数据加载完毕后，点击 `导出带翻译的原文` 按钮
+- 如果你要翻译的内容是游戏，请确认它可以被 [[MTool](https://mtool.app/?lang=chs)] 支持，[[MTool](https://mtool.app/?lang=chs)] 不支持的游戏将在进阶教程中讨论
+  - 下载 `MTool`，参考其官网的 [[教程](https://mtool.app/tutorial.php)] 启动游戏
+  - 游戏启动完毕后，点击 `翻译` 标签页，点击 `开始新的翻译` 按钮，等待数据加载完毕后，点击 `导出待翻译的原文` 按钮
   - 游戏目录下的 `ManualTransFile.json` 文件即为该游戏的文本
 
 ## 下载并设置翻译器
-- 从 [发布页](https://github.com/neavo/LinguaGacha/releases) 下载最新版本的 `LinguaGacha`，并解压缩到任意文件夹
+- 从 [[发布页](https://github.com/neavo/LinguaGacha/releases)] 下载最新版本的 `LinguaGacha`，并解压缩到任意文件夹
 - 双击 `app.exe` 启动应用，然后按照 `获取接口` 步骤中的说明设置接口，并 `激活接口`
 - 在 `项目设置` 页面，设置 `原文语言` 与 `译文语言`，默认为从 `日文` 翻译到 `中文`
 - 在 `基础设置` 页面，将 `并发任务数` 设置为 `32` `👈👈 可选步骤`
@@ -27,7 +27,7 @@
 
 ## 开始翻译
 - 将文本文件复制到应用目录内的 `input` 文件夹
-- 打开 `开始翻译` 页面，点击 `开始` 按钮，火山引擎的速度很快，一般几分钟就可以完成翻译
+- 打开 `开始翻译` 页面，点击 `开始` 按钮，`火山引擎` 的速度很快，一般几分钟就可以完成翻译
 - 翻译后的文件将保存在应用目录内的 `output` 文件夹
 - 如果翻译的是 `字幕`、`电子书` 或者 `Markdown 文档`，到此已完成
 
