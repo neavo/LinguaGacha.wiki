@@ -1,5 +1,6 @@
 ## 中文
 - [支持的文件格式](支持的文件格式)
+- [基础教程](BasicTutorial)
 - [接口设置 - DeekSeek](DeepSeek)
 - [接口设置 - 火山引擎](VolcEngine)
 - [功能说明 - 术语表](术语表)
