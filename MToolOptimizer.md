@@ -1,6 +1,5 @@
 ## 前言
-- 在阅读进阶教程系列之前
-- 请确保你已经认真阅读过 [ [基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial) ]，并实际跑通过翻译流程
+- 在阅读进阶教程系列之前，请认真阅读 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]，并实际跑通过翻译流程
 
 ## 功能描述
 - `MTool` 在导出文本时，有时候会把长句子切分成若干短句，比如：
