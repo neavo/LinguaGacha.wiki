@@ -10,14 +10,15 @@
 
 ## Extract Text
 - Skip this step if translating:
-  - **Subtitles**: `.ass`/`.srt` files
-  - **E-books**: `.txt`/`.epub` files 
-  - **Markdown**: `.md` files
+  - **E-books Files**: `.txt` `.epub`
+  - **Markdown Files**: `.md`
+  - **Subtitles Files**: `.ass`/`.srt`
 - For game translations:
   - Confirm game compatibility with [[MTool](https://mtool.app)]. Unsupported games require advanced methods.
   - Download [[MTool](https://mtool.app)], launch game via its [[Tutorial](https://mtool.app/tutorial.php)]
   - After game launches:  
-     - Go to `Translation` tab → `Start New Translation` → Wait for data loading → Click `Export Untranslated Text`
+     - Go to `Translation` Tab
+     - `Start New Translation` → Wait for data loading → `Export Untranslated Text`
   - Game directory will generate `ManualTransFile.json` containing game text.
 
 ## Setup Translator
