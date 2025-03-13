@@ -9,7 +9,7 @@
 - [进阶教程 - 高质量翻译 RPGMaker 系列游戏的最佳实践](BestPracticeForRPGMaker)
 
 ## English
-- [BasicTutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-%E2%80%90-EN)
+- [BasicTutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-%E2%80%90-EN) `👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
 - [SupportedFileFormat](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat-%E2%80%90-EN)
 - [Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-%E2%80%90-EN)
 - [Replacement](https://github.com/neavo/LinguaGacha/wiki/Replacement-%E2%80%90-EN)
