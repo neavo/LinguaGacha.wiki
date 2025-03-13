@@ -3,8 +3,8 @@
   - [基础教程](BasicTutorial) `👈👈 手把手教学，有手就行，新手必看`
   - [支持的文件格式](支持的文件格式)
 - 接口设置
-  - [[DeekSeek](DeepSeek)]
-  - [[火山引擎](VolcEngine)]
+  - [DeekSeek](DeepSeek)
+  - [火山引擎](VolcEngine)
 - 进阶教程
   - [术语表](Glossary)
   - [文本替换](Replacement)
