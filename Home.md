@@ -12,4 +12,5 @@
 - [BasicTutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-%E2%80%90-EN)
 - [Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-%E2%80%90-EN)
 - [Replacement](https://github.com/neavo/LinguaGacha/wiki/Replacement-%E2%80%90-EN)
+- [MToolOptimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizer-%E2%80%90-EN)
 - [Tutorial Video By Honuel](https://www.youtube.com/watch?v=wtV_IODzi8I)
