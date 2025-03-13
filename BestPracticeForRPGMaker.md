@@ -15,7 +15,7 @@
 - 本教程将介绍另外一种可以取得更好的翻译质量，并且不需要依赖于 `MTool` 运行游戏的 `内嵌汉化` 方法
 
 ## 提取文本
-- 对于 `RPGMaker` 系列引擎制作的游戏，我们选择 [Translator++](https://dreamsavior.net/translator-plusplus) 提取文本
+- 对于 `RPGMaker` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)] 提取文本
 - 下载 `Translator++`（以下简称 `T++`），免费版本即可，解压缩到任意目录，双击 `Translator++.exe` 运行应用
 - 在开始界面中，选择 `创建新的工程` - `RPGMaker Parser v2`，定位到要翻译的游戏目录，点击 `Create Project`
 - 根据游戏内容多少，需要消耗一定时间来读取游戏内容，进度条读完后，点击 `关闭` 按钮
@@ -23,11 +23,11 @@
 - 按快捷键 `Ctrl + S` 或点击界面左上角的保留按钮，给项目文件取一个名字，在此我们假设你的项目文件叫 `TPP.trans`
 
 ## 制作术语表
-- 请参考 [进阶教程 - 术语表](https://github.com/neavo/LinguaGacha/wiki/%E6%9C%AF%E8%AF%AD%E8%A1%A8) 中的说明制作术语表
+- 请参考 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 中的说明制作术语表
 - 在 `LinguaGacha` - `术语表` 页面，导入制作完成的术语表文件
 
 ## 导入角色姓名还原数据
-- 请参考 [进阶教程 - 文本替换](https://github.com/neavo/LinguaGacha/wiki/%E6%96%87%E6%9C%AC%E6%9B%BF%E6%8D%A2) 中的说明找到 `Actors.json`
+- 请参考 [[文本替换](https://github.com/neavo/LinguaGacha/wiki/Replacement)] 中的说明找到 `Actors.json`
   - 如果游戏引擎非 `RPGMaker MV/MZ` 或者找不到 `Actors.json` 文件，可以跳过此步骤
 - 在 `LinguaGacha` - `译前替换` 页面，导入 `Actors.json` 文件
 
