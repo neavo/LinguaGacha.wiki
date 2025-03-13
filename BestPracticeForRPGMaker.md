@@ -28,7 +28,7 @@
 
 ## 导入角色姓名还原数据
 - 如果目标游戏并非 `RPGMaker MV/MZ` 引擎，可跳过此步骤
-- 请参考 [进阶教程 - 译前替换与译后替换](https://github.com/neavo/LinguaGacha/wiki/%E8%AF%91%E5%89%8D%E6%9B%BF%E6%8D%A2%E4%B8%8E%E8%AF%91%E5%90%8E%E6%9B%BF%E6%8D%A2) 中的说明找到 `Actors.json`
+- 请参考 [进阶教程 - 文本替换](https://github.com/neavo/LinguaGacha/wiki/%E6%96%87%E6%9C%AC%E6%9B%BF%E6%8D%A2) 中的说明找到 `Actors.json`
 - 在 `LinguaGacha` - `译前替换` 页面，导入 `Actors.json` 文件
 
 ## 开始翻译
