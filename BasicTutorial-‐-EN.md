@@ -1,4 +1,3 @@
-```markdown
 ## Overview
 - Estimated time for this tutorial: Approximately 15 minutes. Basic computer operation skills are assumed.
 - This basic tutorial focuses on helping users quickly implement AI translation workflows and experience the joy of self-translation.
