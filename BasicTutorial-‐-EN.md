@@ -12,7 +12,7 @@
 - Skip this step if translating:
   - **E-books Files**: `.txt` `.epub`
   - **Markdown Files**: `.md`
-  - **Subtitles Files**: `.ass`/`.srt`
+  - **Subtitles Files**: `.ass` `.srt`
 - For game translations:
   - Confirm game compatibility with [[MTool](https://mtool.app)]. Unsupported games require advanced methods.
   - Download [[MTool](https://mtool.app)], launch game via its [[Tutorial](https://mtool.app/tutorial.php)]
