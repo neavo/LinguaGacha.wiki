@@ -20,6 +20,6 @@
   - [Glossary](Glossary-%E2%80%90-EN)
   - [Replacement](Replacement-%E2%80%90-EN)
   - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
-  - [Best Practice For RPGMaker](BestPracticeForRPGMaker-%E2%80%90-EN)
+  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=wtV_IODzi8I)
