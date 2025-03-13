@@ -1,6 +1,7 @@
 ## 中文
-- [基础教程](BasicTutorial) `👈👈 手把手教学，有手就行，新手必看`
-- [支持的文件格式](支持的文件格式)
+- 综合
+  - [基础教程](BasicTutorial) `👈👈 手把手教学，有手就行，新手必看`
+  - [支持的文件格式](支持的文件格式)
 - 接口设置
   - [[DeekSeek](DeepSeek)]
   - [[火山引擎](VolcEngine)]
@@ -11,8 +12,9 @@
   - [高质量翻译 RPGMaker 系列游戏的最佳实践](BestPracticeForRPGMaker)
 
 ## English
-- [Basic Tutorial](BasicTutorial-%E2%80%90-EN) `👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
-- [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
+- Overall
+  - [Basic Tutorial](BasicTutorial-%E2%80%90-EN) `👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
+  - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
 - Advanced Tutorial
   - [Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-%E2%80%90-EN)
   - [Replacement](https://github.com/neavo/LinguaGacha/wiki/Replacement-%E2%80%90-EN)
