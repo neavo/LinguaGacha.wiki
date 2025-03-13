@@ -14,28 +14,28 @@
   - **E-books**: `.txt`/`.epub` files 
   - **Markdown**: `.md` files
 - For game translations:
-  1. Confirm game compatibility with [[MTool](https://mtool.app)]. Unsupported games require advanced methods.
-  2. Download [[MTool](https://mtool.app)], launch game via its [[Tutorial](https://mtool.app/tutorial.php)]
-  3. After game launches:  
+  - Confirm game compatibility with [[MTool](https://mtool.app)]. Unsupported games require advanced methods.
+  - Download [[MTool](https://mtool.app)], launch game via its [[Tutorial](https://mtool.app/tutorial.php)]
+  - After game launches:  
      - Go to `Translation` tab → `Start New Translation` → Wait for data loading → Click `Export Untranslated Text`
-  4. Game directory will generate `ManualTransFile.json` containing game text.
+  - Game directory will generate `ManualTransFile.json` containing game text.
 
 ## Setup Translator
-1. Download latest `LinguaGacha` from [[Releases](https://github.com/neavo/LinguaGacha/releases)] and unzip
-2. Launch `app.exe` → Configure API using credentials from `Obtain API` section → Activate API
-3. In `Project Settings`:
+- Download latest `LinguaGacha` from [[Releases](https://github.com/neavo/LinguaGacha/releases)] and unzip
+- Launch `app.exe` → Configure API using credentials from `Obtain API` section → Activate API
+- In `Project Settings`:
    - Set source/target languages (Default: Japanese → Chinese)
-4. In `Basic Settings`:
+- In `Basic Settings`:
    - Set `Concurrent Tasks` to `32` `👈👈 Optional`
-5. These configurations are one-time setup.
+- These configurations are one-time setup.
 
 ## Start Translation
-1. Copy text files to `input` folder in app directory
-2. Go to `Start Translation` page → Click `Start`
-3. Translated files will appear in `output` folder within minutes (Volcano Engine's speed)
-4. **Complete for subtitles/ebooks/markdown**
+- Copy text files to `input` folder in app directory
+- Go to `Start Translation` page → Click `Start`
+- Translated files will appear in `output` folder within minutes (Volcano Engine's speed)
+- **Complete for subtitles/ebooks/markdown**
 
 ## Load Translations (Games)
-1. Copy translated `ManualTransFile.json` to game directory
-2. Launch game via MTool → `Translation` tab → `Load Translation File` → Select the JSON
-3. Translations will load automatically on subsequent game launches
+- Copy translated `ManualTransFile.json` to game directory
+- Launch game via MTool → `Translation` tab → `Load Translation File` → Select the JSON
+- Translations will load automatically on subsequent game launches
