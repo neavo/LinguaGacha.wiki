@@ -1,6 +1,6 @@
 ## 中文
 - 综合
-  - [基础教程](BasicTutorial) `👈👈 手把手教学，有手就行，新手必看`
+  - [基础教程](BasicTutorial)  `👈👈 手把手教学，有手就行，新手必看`
   - [支持的文件格式](SupportedFileFormat)
 - 接口设置
   - [DeekSeek](DeepSeek)
@@ -14,7 +14,7 @@
 
 ## English
 - Overall
-  - [Basic Tutorial](BasicTutorial-%E2%80%90-EN) `👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
+  - [Basic Tutorial](BasicTutorial-%E2%80%90-EN)  `👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
 - Advanced Tutorial
   - [Glossary](Glossary-%E2%80%90-EN)
