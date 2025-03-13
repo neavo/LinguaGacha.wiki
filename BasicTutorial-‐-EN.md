@@ -4,9 +4,9 @@
 - Detailed explanations about technical principles and advanced optimization methods will be covered in subsequent advanced tutorials.
 
 ## Obtain API
-- **Recommended for beginners**: Use the `DeepSeek V3` API provided by `Volcano Engine`
-  - Features: Fast speed, high quality, no content censorship. New users receive a 15 CNY voucher upon registration, sufficient to complete this tutorial.
-  - Registration guide: [[Interface Settings - Volcano Engine](https://github.com/neavo/LinguaGacha/wiki/VolcEngine)]
+- **Recommended for beginners**:
+  - [ [DeepSeek API](https://github.com/neavo/LinguaGacha/wiki/DeepSeek) ] (Paid, cost-effective, fast, high-quality, no GPU required) `👈👈 Recommended`
+  - [ [Google Gemini API](https://aistudio.google.com/) ] (Paid, cost-effective, fast, relatively-high-quality, no GPU required) `👈👈 Recommended`
 
 ## Extract Text
 - Skip this step if translating:
@@ -17,8 +17,8 @@
   - Confirm game compatibility with [[MTool](https://mtool.app)]. Unsupported games require advanced methods.
   - Download [[MTool](https://mtool.app)], launch game via its [[Tutorial](https://mtool.app/tutorial.php)]
   - After game launches:  
-     - Go to `Translation` Tab
-     - `Start New Translation` → Wait for data loading → `Export Untranslated Text`
+     - Go to `Translate` Tab
+     - `Start New Translation` → Wait for data loading → `Export the original text needs to be translated`
   - Game directory will generate `ManualTransFile.json` containing game text.
 
 ## Setup Translator
@@ -33,7 +33,7 @@
 ## Start Translation
 - Copy text files to `input` folder in app directory
 - Go to `Start Translation` page → Click `Start`
-- Translated files will appear in `output` folder within minutes (Volcano Engine's speed)
+- Translated files will appear in `output` folder within minutes
 - **Complete for subtitles/ebooks/markdown**
 
 ## Load Translations (Games)
