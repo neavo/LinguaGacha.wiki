@@ -16,9 +16,9 @@
   - [Basic Tutorial](BasicTutorial-%E2%80%90-EN) `👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
 - Advanced Tutorial
-  - [Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-%E2%80%90-EN)
-  - [Replacement](https://github.com/neavo/LinguaGacha/wiki/Replacement-%E2%80%90-EN)
-  - [MToolOptimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizer-%E2%80%90-EN)
-  - [BestPracticeForRPGMaker](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker-%E2%80%90-EN)
+  - [Glossary](Glossary-%E2%80%90-EN)
+  - [Replacement](Replacement-%E2%80%90-EN)
+  - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
+  - [Best Practice For RPGMaker](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=wtV_IODzi8I)
