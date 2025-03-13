@@ -8,5 +8,7 @@
 - [进阶教程 - MTool 优化器](MToolOptimizer)
 - [进阶教程 - 高质量翻译 RPGMaker 系列游戏的最佳实践](BestPracticeForRPGMaker)
 
-## English 
+## English
+- [BasicTutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-%E2%80%90-EN)
+- [Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-%E2%80%90-EN)
 - [Tutorial Video By Honuel](https://www.youtube.com/watch?v=wtV_IODzi8I)
