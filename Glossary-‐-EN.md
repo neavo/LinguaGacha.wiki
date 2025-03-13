@@ -1,0 +1,39 @@
+## Preface
+- Before proceeding with advanced tutorials, thoroughly study the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] and complete a full translation workflow
+
+## Overview
+- Glossary is the fundamental guarantee of translation quality
+- AI translations without high-quality glossaries will inevitably produce inferior results
+
+## Functional Description
+- A glossary is a user-defined set of term translations that ensures terminological consistency
+- Terms refer to recurring proper nouns in stories, typically including personal names, locations, and organizational names
+- Due to the probabilistic nature of AI translation, inconsistent rendering of these terms without glossary control will severely degrade reading experience
+
+## Typical Scenario
+- Suppose a character is named `アレイ`. Without glossary constraints, free-form AI translation may:
+  - Render it as `艾蕾` (feminine name) or `埃雷` (masculine name)
+  - Translate `アレイさん` as either `艾蕾小姐` (Ms. Arei) or `埃雷先生` (Mr. Arei)
+  - Resulting in a character that ambiguously shifts gender and name across the narrative
+  - Such inconsistencies create extremely poor reading experiences and negate translation quality
+- Glossary entry: `アレイ` -> `艾蕾` `#Female name` enables AI to maintain correct characterization
+
+## Valid Glossary Examples
+| Original | Translation | Description |
+|:--------:|:-----------:|:-----------:|
+| ダリヤ | Dahlia | Female name |
+| コリウス | Corvus | Name |
+| エルギア国 | Ergian Kingdom | Location |
+
+## Invalid Glossary Examples
+| Original | Translation | Flaw Analysis |
+|:--------:|:-----------:|:-------------:|
+| 春 | Spring | Too common, not a proper noun |
+| アルテさん | Ms. Arté | Avoid honorific control via glossary |
+| 闇の神のマント | Cloak of Dark God | Compound term requiring contextual splitting |
+| そこは、怪我しないように、でしょ | "You should say 'Be careful not to get hurt'" | Never use glossary for full-sentence control |
+
+## Glossary Creation Methods
+- Manually compile terms from source material
+- Use [KeywordGacha](https://github.com/neavo/KeywordGacha) - `AI-powered next-generation translator for novels/games/subtitles` 👈👈
+- **Critical Note**: Even AI-generated glossaries from KeywordGacha require rigorous manual verification
