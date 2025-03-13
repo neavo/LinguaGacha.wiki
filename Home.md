@@ -1,7 +1,7 @@
 ## 中文
 - 综合
   - [基础教程](BasicTutorial) `👈👈 手把手教学，有手就行，新手必看`
-  - [支持的文件格式](支持的文件格式)
+  - [支持的文件格式](SupportedFileFormat)
 - 接口设置
   - [DeekSeek](DeepSeek)
   - [火山引擎](VolcEngine)
