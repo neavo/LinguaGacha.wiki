@@ -28,7 +28,7 @@
 
 ## Importing Character Name Restoration Data
 - If the target game is not `RPGMaker MV/MZ` engine, you can skip this step.
-- Please refer to the instructions in [Advanced Tutorial - Text Replacement](https://github.com/neavo/LinguaGacha/wiki/%E6%96%87%E6%9C%AC%E6%9B%BF%E6%8D%A2) to find `Actors.json`.
+- Please refer to the instructions in [Replacement](https://github.com/neavo/LinguaGacha/wiki/Replacement-%E2%80%90-EN) to find `Actors.json`.
 - On the `LinguaGacha` - `Pre-translation Replacement` page, import the `Actors.json` file.
 
 ## Start Translation
