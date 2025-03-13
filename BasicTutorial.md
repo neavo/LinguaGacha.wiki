@@ -13,7 +13,7 @@
   - `字幕` 指 `.ass` `.srt` 后缀的文件
   - `电子书` 指 `.txt` `.epub` 后缀的文件
   - `Markdown 文档` 指 `.md` 后缀的文件
-- 如果你要翻译的内容是游戏，请确认它可以被 [[MTool](https://mtool.app/?lang=chs)] 支持，[[MTool](https://mtool.app/?lang=chs)] 不支持的游戏将在进阶教程中讨论
+- 如果你要翻译的内容是游戏，请确认它可以被 [[MTool](https://mtool.app)] 支持，[[MTool](https://mtool.app)] 不支持的游戏将在进阶教程中讨论
   - 下载 `MTool`，参考其官网的 [[教程](https://mtool.app/tutorial.php)] 启动游戏
   - 游戏启动完毕后，点击 `翻译` 标签页，点击 `开始新的翻译` 按钮，等待数据加载完毕后，点击 `导出待翻译的原文` 按钮
   - 游戏目录下的 `ManualTransFile.json` 文件即为该游戏的文本
