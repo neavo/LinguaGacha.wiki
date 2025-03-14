@@ -35,6 +35,6 @@
 
 ## 术语表制作方法
 - 你可以根据原文手动制作术语表
-- 也可以使用 [KeywordGacha](https://github.com/neavo/KeywordGacha) `使用 AI 能力一键翻译小说、游戏、字幕的次世代文本翻译器` 👈👈
+- 也可以使用 [KeywordGacha](https://github.com/neavo/KeywordGacha)　`👈👈 使用 AI 能力一键生成术语表的次世代工具`
 - 请注意，即使使用 [KeywordGacha](https://github.com/neavo/KeywordGacha) 自动制作术语表，也应该对其结果进行认真的复核
 
