@@ -4,8 +4,9 @@
   - 电子书（.txt .epub）
   - Markdown（.md）
   - [RenPy](https://www.renpy.org) 导出游戏文本（.rpy）
-  - [MTool](https://afdian.com/a/AdventCirno) 导出游戏文本（.json）
+  - [MTool](https://mtool.app) 导出游戏文本（.json）
   - [SExtractor](https://github.com/satan53x/SExtractor) 导出游戏文本（.txt .json .xlsx）
+  - [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出游戏文本（.json）
   - [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件（.trans）
   - [Translator++](https://dreamsavior.net/translator-plusplus) 导出游戏文本（.xlsx）
 
