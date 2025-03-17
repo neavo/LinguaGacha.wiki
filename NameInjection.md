@@ -41,7 +41,7 @@ translate schinese ch5_misty4_1ab51742:
 - 执行 `第一步 - 提取与翻译`，等待翻译完成后，会在 `输出文件夹` 生成结果文件
 - 打开结果文件，你会看到类似于下图的数据：
 
-![QQ截图20250317152836](https://github.com/user-attachments/assets/8aeb45f1-a399-442f-9a9c-d20f99f766d6)
+![QQ截图20250317153726](https://github.com/user-attachments/assets/789e5a8a-36c2-40ac-9cd4-5f2740e470eb)
 
 - 注意【】中的文本，每一行数据中：
   - 左侧【】中的文本即为角色姓名的 `原文`，右侧【】中的文本即为角色姓名的 `译文`
