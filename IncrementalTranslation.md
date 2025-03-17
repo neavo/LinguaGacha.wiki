@@ -5,10 +5,10 @@
 - 在对已完成翻译的文件进行二次翻译时，跳过那些不需要翻译的数据条目
 - 主要用于文本内容更新时的补充翻译等场景
 - 支持文件格式
- - `.rpy`
- - `.xlsx`
- - `.trans`
- - `Message-JSON`
+  - `.rpy`
+  - `.xlsx`
+  - `.trans`
+  - `Message-JSON`
 
 ## 使用流程
 - 对于 `.rpy` `.xlsx` `Message-JSON` 文件
