@@ -9,6 +9,7 @@
   - [术语表](Glossary)
   - [文本替换](Replacement)
   - [部分重翻](ReTranslation)
+  - [角色姓名注入](NameInjection)
   - [MTool 优化器](MToolOptimizer)
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
   - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
