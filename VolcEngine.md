@@ -12,8 +12,6 @@
 > ![02](https://github.com/user-attachments/assets/6fba421f-add7-4b1e-a632-b3480ced6933)
 > ![03](https://github.com/user-attachments/assets/f4a65fe4-790f-4237-9d9e-524706ecf7fe)
 
-- 目前有邀请注册活动，完成注册后稍等片刻应该会有一张15元代金券到账，可以在 `费用` - `代金券管理` 里查看
-
 ## 设置应用
 - `接口管理` - `火山引擎` - `编辑接口`
   - 将刚刚生成的 `密钥` 填入 `接口密钥` 区域
