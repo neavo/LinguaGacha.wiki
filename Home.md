@@ -8,6 +8,7 @@
 - 进阶教程
   - [术语表](Glossary)
   - [文本替换](Replacement)
+  - [增量翻译](IncrementalTranslation)
   - [部分重翻](ReTranslation)
   - [角色姓名注入](NameInjection)
   - [MTool 优化器](MToolOptimizer)
