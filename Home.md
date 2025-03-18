@@ -22,6 +22,9 @@
 - Advanced Tutorial
   - [Glossary](Glossary-%E2%80%90-EN)
   - [Replacement](Replacement-%E2%80%90-EN)
+  - [Incremental Translation](https://github.com/neavo/LinguaGacha/wiki/IncrementalTranslation)
+  - [Character Name Injection](https://github.com/neavo/LinguaGacha/wiki/NameInjection)
+  - [Partial ReTranslation](https://github.com/neavo/LinguaGacha/wiki/ReTranslation)
   - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Video Tutorial
