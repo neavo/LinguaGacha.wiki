@@ -10,6 +10,7 @@
   - [文本替换](Replacement)
   - [增量翻译](IncrementalTranslation)
   - [部分重翻](ReTranslation)
+  - [专家设置](ExpertConfig)
   - [角色姓名注入](NameInjection)
   - [MTool 优化器](MToolOptimizer)
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
@@ -22,9 +23,10 @@
 - Advanced Tutorial
   - [Glossary](Glossary-%E2%80%90-EN)
   - [Replacement](Replacement-%E2%80%90-EN)
-  - [Incremental Translation](https://github.com/neavo/LinguaGacha/wiki/IncrementalTranslation-%E2%80%90-EN)
-  - [Character Name Injection](https://github.com/neavo/LinguaGacha/wiki/NameInjection-%E2%80%90-EN)
-  - [Partial ReTranslation](https://github.com/neavo/LinguaGacha/wiki/ReTranslation-%E2%80%90-EN)
+  - [Incremental Translation](IncrementalTranslation-%E2%80%90-EN)
+  - [Expert Config](ExpertConfig-%E2%80%90-EN)
+  - [Character Name Injection](NameInjection-%E2%80%90-EN)
+  - [Partial ReTranslation](ReTranslation-%E2%80%90-EN)
   - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Video Tutorial
