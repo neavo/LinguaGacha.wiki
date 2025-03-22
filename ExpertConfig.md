@@ -10,8 +10,8 @@
 - preceding_lines_threshold
   - 参考上文行数阈值
   - 指每个翻译任务最多可携带的参考上文的行数
-  - 默认值为 `3`，需设置为 `非负整数`
+  - 默认值为 `3`，设置范围为 `非负整数`
 - deduplication_in_bilingual
   - 双语输出文件中重复行去重
   - 指在双语输出文件中，如有重复行是否去重
-  - 默认值为 `true`，可设置为 `true` `false`
+  - 默认值为 `true`，设置范围为 `true` `false`
