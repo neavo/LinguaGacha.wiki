@@ -15,8 +15,7 @@
 - 本教程将介绍另外一种可以取得更好的翻译质量，并且不需要依赖于 `MTool` 运行游戏的 `内嵌汉化` 方法
 
 ## 下载翻译器
-- 从 [[发布页]](https://github.com/neavo/LinguaGacha/releases) 下载最新版本的 `LinguaGacha`
-- 参考 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] 中的介绍进行设置
+- 从 [[发布页]](https://github.com/neavo/LinguaGacha/releases) 下载最新版本的 `LinguaGacha`，并参考 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] 中的介绍进行设置
 
 ## 数据解包
 - 如果游戏的 `根目录` 或 `.\data(及其子文件夹)` 内有 `.wolf` 后缀的文件，则需要先解包数据，如果没有可以跳过此步骤
