@@ -76,3 +76,8 @@
   - 这种情况一般是由于某些不应该翻译的文本被翻译导致的，请找出导致问题的文本，将其还原，就可以解决问题
   - 找问题主要靠经验和直觉，没什么通用规律，但是姑且有一个算是通用的办法：
     - 折半法，即一次只导出一半的文件，如果问题解决，那有问题的文本就在另一半，以此类推，直到找到具体问题点
+
+## 同系列教程
+- [高质量翻译 WOLF 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLF)
+- [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
+- [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)
