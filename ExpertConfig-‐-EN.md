@@ -15,3 +15,9 @@
   - Deduplication of repeated lines in bilingual output files
   - Indicates whether to deduplicate repeated lines in bilingual output files.
   - The default value is `true`, and it can be set to `true` or `false`.
+- result_checker_retry_count_threshold
+  - Result Check - Retry Count Reach Threshold
+  - Whether to output the list of entries with `retries reach threshold` in the result check report.
+    - Currently, during translation result checking, if retries reach a certain number and still fail the check, the last result will be taken.
+    - Through this check report, you can check one by one whether the final value taken is actually correct.
+  - Default value is `false`, setting range is `true` `false`.
