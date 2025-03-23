@@ -16,7 +16,7 @@
 
 ## 数据解包
 - 如果游戏的 `根目录` 或 `.\data(及其子文件夹)` 内有 `.wolf` 后缀的文件，则需要先解包数据，如果没有可以跳过此步骤
-- 下载 [[解包工具](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `UberWolf.exe` 和 `WolfDec.exe` 解压到 `.wolf` 文件的同级文件夹内
+- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `UberWolf.exe` 和 `WolfDec.exe` 解压到 `.wolf` 文件的同级文件夹内
   - 首先，打开 `UberWolf.exe`，将 `.wolf` 文件拖到上方按钮上，如果解包成功，将生成包含很多小文件的同名文件夹
   - 如果失败，则将 `.wolf` 文件拖到 `WolfDec.exe` 的图标上，一般即可解包成功
   - 可一次性选中多个 `.wolf` 一起拖拽和解包
@@ -25,7 +25,7 @@
 - 确保游戏文件夹（含子文件夹）内的不包含任何 `.wolf` 文件
 
 ## 升级引擎
-- 下载 [[解包工具](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的两个文件解压到游戏目录，覆盖同名文件
+- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的两个文件解压到游戏目录，覆盖同名文件
 - 打开 `Editor.exe`，观察是否弹出窗口提示需要转换编码
   - 如果弹出窗口，则点击 `执行按钮` ，进行编码转换，转换完毕后
   - 请将自动生成的备份文件夹 "Backup_Before_Ver3" 删除或者移走
@@ -55,7 +55,9 @@
 - 点击 `导出文件` 按钮，等待进度条读完即可
 
 ## 修改字体
-- 打开 'Editor.exe'，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个空格都设置为 `宋体`
+- 打开 'Editor.exe'，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个字体都设置为 `宋体`
+ - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`，然后将 `LGBaseFont.ttf` 解压到游戏根目录
+ - 然后将字体设置都设置为 `LGBaseFont` 来获取更好的显示效果
 - 点击确定，会游戏信息已保存
 - 进入游戏看看是否已完成汉化，是否可以正常运行
 - 大部分 `WOLF` 系列引擎制作的游戏翻译完成后可以直接运行，可能会有少量 UI 文本没有翻译，但是一般无伤大雅
