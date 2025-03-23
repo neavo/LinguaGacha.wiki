@@ -14,9 +14,12 @@
 - 如果直接翻译这些断头短句，因为主语等语素缺失，往往会得到错误的结果，翻译质量较低
 - 本教程将介绍另外一种可以取得更好的翻译质量，并且不需要依赖于 `MTool` 运行游戏的 `内嵌汉化` 方法
 
+## 下载翻译器
+- 从 [[发布页]](https://github.com/neavo/LinguaGacha/releases) 下载最新版本的 `LinguaGacha`，并参考 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] 中的介绍进行设置
+
 ## 提取文本
-- 对于 `RPGMaker` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)] 提取文本
-- 下载 `Translator++`（以下简称 `T++`），免费版本即可，解压缩到任意目录，双击 `Translator++.exe` 运行应用
+- 对于 `WOLF` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
+- 从 [[下载页]](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B) 下载 `T++`，解压缩到任意目录，双击 `Translator++.exe` 运行应用
 - 在开始界面中，选择 `创建新的工程` - `RPGMaker Parser v2`，定位到要翻译的游戏目录，点击 `Create Project`
 - 根据游戏内容多少，需要消耗一定时间来读取游戏内容，进度条读完后，点击 `关闭` 按钮
 - 如果弹出提示框，询问 `Do you also want to load JavaScript files?`，点击右侧按钮 `I Know the risk, Proceed!`
