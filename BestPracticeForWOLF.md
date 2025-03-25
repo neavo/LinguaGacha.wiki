@@ -58,7 +58,7 @@
 - 点击 `导出文件` 按钮，等待进度条读完即可
 
 ## 修改字体
-- 打开 'Editor.exe'，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个字体都设置为 `宋体`
+- 打开 `Editor.exe`，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个字体都设置为 `宋体`
   - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`
   - 然后将 `LGBaseFont.ttf` 解压到游戏根目录，并设置字体为 `LGBaseFont` 来获取更好的显示效果
 - 点击确定，会提示游戏信息已保存
