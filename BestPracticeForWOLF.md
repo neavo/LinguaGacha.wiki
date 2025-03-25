@@ -31,7 +31,7 @@
 - 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的两个文件解压到游戏目录，覆盖同名文件
 - 打开 `Editor.exe`，观察是否弹出窗口提示需要转换编码
   - 如果弹出窗口，则点击 `执行按钮` ，进行编码转换，转换完毕后
-  - 请将自动生成的备份文件夹 "Backup_Before_Ver3" 删除或者移走
+  - 请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
   - 没有弹出窗口则直接关闭编辑器即可
 
 ![QQ截图20250324002203](https://github.com/user-attachments/assets/5c11ca2f-7175-4d0f-91dc-ddb58fa325e6)
@@ -59,9 +59,9 @@
 
 ## 修改字体
 - 打开 'Editor.exe'，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个字体都设置为 `宋体`
-  - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`，然后将 `LGBaseFont.ttf` 解压到游戏根目录
-  - 然后将字体设置都设置为 `LGBaseFont` 来获取更好的显示效果
-- 点击确定，会游戏信息已保存
+  - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`
+  - 然后将 `LGBaseFont.ttf` 解压到游戏根目录，并设置字体为 `LGBaseFont` 来获取更好的显示效果
+- 点击确定，会提示游戏信息已保存
 - 进入游戏看看是否已完成汉化，是否可以正常运行
 - 大部分 `WOLF` 系列引擎制作的游戏翻译完成后可以直接运行，可能会有少量 UI 文本没有翻译，但是一般无伤大雅
 - 如果你对翻译质量有更高的要求，请继续往下看
