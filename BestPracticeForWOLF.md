@@ -59,8 +59,8 @@
 
 ## 修改字体
 - 打开 'Editor.exe'，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个字体都设置为 `宋体`
- - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`，然后将 `LGBaseFont.ttf` 解压到游戏根目录
- - 然后将字体设置都设置为 `LGBaseFont` 来获取更好的显示效果
+  - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`，然后将 `LGBaseFont.ttf` 解压到游戏根目录
+  - 然后将字体设置都设置为 `LGBaseFont` 来获取更好的显示效果
 - 点击确定，会游戏信息已保存
 - 进入游戏看看是否已完成汉化，是否可以正常运行
 - 大部分 `WOLF` 系列引擎制作的游戏翻译完成后可以直接运行，可能会有少量 UI 文本没有翻译，但是一般无伤大雅
