@@ -28,13 +28,14 @@
 - 确保游戏文件夹（含子文件夹）内的不包含任何 `.wolf` 文件
 
 ## 升级引擎
-- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的文件解压到游戏目录，覆盖同名文件
-- 打开 `Editor.exe`，观察是否弹出窗口提示需要转换编码
-  - 如果弹出窗口，则点击 `执行按钮` ，进行编码转换，转换完毕后
-  - 请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
+- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的文件解压到游戏目录
+  - 如有同名文件则覆盖，后续使用 `GamePro.exe` 启动游戏
+- 打开 `EditorPro.exe`，如果弹出弹出窗口提示需要转换编码（如下图）
+  - 点击左下角按钮，进行编码转换，
+  - 转换完毕后，请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
   - 没有弹出窗口则直接关闭编辑器即可
 
-![QQ截图20250324002203](https://github.com/user-attachments/assets/5c11ca2f-7175-4d0f-91dc-ddb58fa325e6)
+![01 (1)](https://github.com/user-attachments/assets/fb614ca4-eaac-42ba-89a4-f8f3957555bc)
 
 ## 提取文本
 - 对于 `WOLF` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
@@ -58,7 +59,7 @@
 - 点击 `导出文件` 按钮，等待进度条读完即可
 
 ## 修改字体
-- 打开 `Editor.exe`，`游戏设置` - `游戏首选项`，将 `使用字体` 区域的四个字体都设置为 `宋体`
+- 打开 `EditorPro.exe`，`ゲーム設定` - `ゲーム基本設定を開く`，在右上角 `使用フォント` 区域的四个输入栏中都输入 `宋体`
   - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`
   - 然后将 `LGBaseFont.ttf` 解压到游戏根目录，并设置字体为 `LGBaseFont` 来获取更好的显示效果
 - 点击确定，会提示游戏信息已保存
