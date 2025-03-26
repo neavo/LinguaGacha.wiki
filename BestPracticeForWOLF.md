@@ -28,7 +28,7 @@
 - 确保游戏文件夹（含子文件夹）内的不包含任何 `.wolf` 文件
 
 ## 升级引擎
-- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的两个文件解压到游戏目录，覆盖同名文件
+- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的文件解压到游戏目录，覆盖同名文件
 - 打开 `Editor.exe`，观察是否弹出窗口提示需要转换编码
   - 如果弹出窗口，则点击 `执行按钮` ，进行编码转换，转换完毕后
   - 请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
