@@ -17,6 +17,10 @@
 ## Download Translator
 - Download the latest version of `LinguaGacha` from the [[Release Page]](https://github.com/neavo/LinguaGacha/releases), and refer to the introduction in [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] for settings.
 
+## Checking Engine Version
+- Right-click on `Game.exe` or `GamePro.exe`, select `Properties`, switch to the `Details` tab, and observe `File version`.
+- Games with engine version >= 3.300 are temporarily not supported. Please wait for [[Translator++](https://dreamsavior.net/translator-plusplus)] update.
+
 ## Data Unpacking
 - If there are files with the `.wolf` extension in the game's `root directory` or `.\data (and its subfolders)`, you need to unpack the data first. If not, you can skip this step.
 - Download [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)], and extract `UberWolf.exe` and `WolfDec.exe` to the same folder as the `.wolf` files.
