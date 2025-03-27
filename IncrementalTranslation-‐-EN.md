@@ -18,5 +18,5 @@
 
 - For `.trans` files
   - When the data entry is labeled with `aqua` - Translate
-  - When the data entry does not contain translated text and is not labeled with `red` `blue` `gold` - Translate
+  - When the data entry does not contain translated text and is not labeled with `red` `blue` - Translate
   - Other cases - Skip, do not translate
