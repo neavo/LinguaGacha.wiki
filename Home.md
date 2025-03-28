@@ -32,4 +32,4 @@
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLF-‐-EN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Video Tutorial
-  - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=wtV_IODzi8I)
+  - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
