@@ -19,7 +19,7 @@
 
 ## 判断引擎版本
 - 右击 `Game.exe` 或者 `GamePro.exe`，选 `属性`，切换到 `详细信息` 选项卡，观察 `文件版本`
-- 引擎版本 >= 3.300 的游戏暂不支持，请等待 [[Translator++](https://dreamsavior.net/translator-plusplus)] 更新
+- 引擎版本 >= 3.500 的游戏暂不支持，请等待 [[Translator++](https://dreamsavior.net/translator-plusplus)] 更新
 
 ## 数据解包
 - 请注意使用干净的游戏本体，已经被 `MTool` 注入过的游戏本体是不能使用的
@@ -44,8 +44,9 @@
 
 ## 提取文本
 - 对于 `WOLF` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
-- 从 [[下载页]](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B) 下载 `T++`，解压缩到任意目录，双击 `Translator++.exe` 运行应用
-- 在开始界面中，选择 `创建新的工程` - `Wolf RPG`，定位到要翻译的游戏目录，点击 `Create Project`
+- 在本教程编纂时（2025.04.01），暂仅赞助版 `T++` 支持本教程，预计 `T++` 将在月内更新免费版，届时免费版应该也可以支持
+- 下载 `T++`，升级并升级到最新版本，解压缩到任意目录，双击 `Translator++.exe` 运行应用
+- 在开始界面中，选择 `创建新的工程` - `Wolf RPG`，选择 `WolfTL`，定位到要翻译的游戏目录，点击 `Create Project`
 - 根据游戏内容多少，需要消耗一定时间来读取游戏内容，进度条读完后，点击 `关闭` 按钮
 - 按快捷键 `Ctrl + S` 或点击界面左上角的保留按钮，给项目文件取一个名字，在此我们假设你的项目文件叫 `TPP.trans`
 
@@ -60,7 +61,6 @@
 ## 嵌入文本
 - 使用 `T++` 打开翻译后的 `TPP.trans`
 - 点击左上方工具栏上的 `导出工程` 按钮，选择 `导出到文件夹`，定位到游戏根目录
-- 在 `导出设置` 中，将 `Maximum number of line in message box` 修改为 0
 - 点击 `导出文件` 按钮，等待进度条读完即可
 
 ## 修改字体
