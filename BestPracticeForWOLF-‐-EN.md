@@ -1,5 +1,5 @@
 ## Foreword
-- Before reading the advanced tutorial series, please read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] carefully and ensure you have successfully run through the translation process.
+- Before reading the advanced tutorial series, please read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] carefully and ensure you have successfully run through the translation process.
 
 ## Overview
 - In the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)], we introduced the process of using [[MTool](https://mtool.app)] for a simple, user-friendly game localization workflow.
@@ -15,7 +15,7 @@
 - This tutorial introduces an alternative method, `Embedded Localization`, which can achieve better translation quality and does not require running the game with `MTool`.
 
 ## Download the Translator
-- Download the latest version of `LinguaGacha` from the [[Releases]](https://github.com/neavo/LinguaGacha/releases) page and follow the setup instructions in the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)].
+- Download the latest version of `LinguaGacha` from the [[Releases](https://github.com/neavo/LinguaGacha/releases)] page and follow the setup instructions in the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)].
 
 ## Determine Engine Version
 - Right-click `Game.exe` or `GamePro.exe`, select `Properties`, switch to the `Details` tab, and check the `File version`.
@@ -24,7 +24,7 @@
 ## Data Unpacking
 - Please note: Use a clean game installation. Game files modified (injected) by `MTool` cannot be used.
 - If the game's `root directory` or `.\data` (and its subfolders) contain files with the `.wolf` extension, you need to unpack the data first. If not, you can skip this step.
-- Download the [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF-‐-EN)], extract `UberWolf.exe` and `WolfDec.exe` into the same folder as the `.wolf` files.
+- Download the [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)], extract `UberWolf.exe` and `WolfDec.exe` into the same folder as the `.wolf` files.
   - First, open `UberWolf.exe`. Drag the `.wolf` file(s) onto the button at the top. If successful, a folder with the same name containing many small files will be generated.
   - If that fails, drag the `.wolf` file(s) onto the `WolfDec.exe` icon. This usually works.
   - You can select multiple `.wolf` files and drag them together to unpack them simultaneously.
@@ -33,7 +33,7 @@
 - Ensure that the game folder (including subfolders) no longer contains any `.wolf` files.
 
 ## Upgrade Engine
-- Download the [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF-‐-EN)], extract the contents of `WOLF_RPG_Editor.zip` into the game directory.
+- Download the [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)], extract the contents of `WOLF_RPG_Editor.zip` into the game directory.
   - Overwrite any existing files if prompted. Use `GamePro.exe` to launch the game from now on.
 - Open `EditorPro.exe`. If a pop-up window appears asking to convert encoding (as shown below):
   - Click the button in the bottom-left corner to perform the encoding conversion.
@@ -65,7 +65,7 @@
 
 ## Modify Font
 - Open `EditorPro.exe`, go to `ゲーム設定` (Game Settings) -> `ゲーム基本設定を開く` (Open Basic Game Settings). In the top-right `使用フォント` (Font Usage) area, enter `SimSun` (or a suitable common English font like Arial) in all four input fields.
-  - Alternatively, download `LGBaseFont.zip` from the [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF-‐-EN)]. Extract `LGBaseFont.ttf` to the game's root directory and set the font to `LGBaseFont` for potentially better display results.
+  - Alternatively, download `LGBaseFont.zip` from the [[WOLF Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]. Extract `LGBaseFont.ttf` to the game's root directory and set the font to `LGBaseFont` for potentially better display results.
 - Click OK; a confirmation message indicating game settings have been saved will appear.
 - Launch the game to check if the localization is complete and if it runs correctly.
 - Most games made with the `WOLF` engine series can be run directly after translation. There might be some untranslated UI text, but it's usually minor.
