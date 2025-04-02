@@ -23,7 +23,7 @@
 
 ## 数据解包
 - 请注意使用干净的游戏本体，已经被 `MTool` 注入过的游戏本体是不能使用的
-- 如果游戏的 `根目录` 或 `.\data(及其子文件夹)` 内有 `.wolf` 后缀的文件，则需要先解包数据，如果没有可以跳过此步骤
+- 如果游戏文件夹（含子文件夹）内有 `.wolf` 后缀的文件，则需要先解包数据，如果没有可以跳过此步骤
 - 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `UberWolf.exe` 和 `WolfDec.exe` 解压到 `.wolf` 文件的同级文件夹内
   - 首先，打开 `UberWolf.exe`，将 `.wolf` 文件拖到上方按钮上，如果解包成功，将生成包含很多小文件的同名文件夹
   - 如果失败，则将 `.wolf` 文件拖到 `WolfDec.exe` 的图标上，一般即可解包成功
