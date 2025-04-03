@@ -2,6 +2,9 @@
 - 综合
   - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
   - [支持的文件格式](SupportedFileFormat)
+  - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
+  - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
+  - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
 - 接口设置
   - [火山引擎](VolcEngine)
   - [DeekSeek](DeepSeek)
@@ -9,27 +12,26 @@
   - [术语表](Glossary)
   - [文本替换](Replacement)
   - [增量翻译](IncrementalTranslation)
+  - [批量修正](BatchCorrection)
   - [部分重翻](ReTranslation)
   - [专家设置](ExpertConfig)
   - [角色姓名注入](NameInjection)
   - [MTool 优化器](MToolOptimizer)
-  - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
-  - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
-  - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
 
 ## English
 - Overall
   - [Basic Tutorial](BasicTutorial-%E2%80%90-EN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
+  - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLF-‐-EN)
+  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Advanced Tutorial
   - [Glossary](Glossary-%E2%80%90-EN)
   - [Replacement](Replacement-%E2%80%90-EN)
   - [Incremental Translation](IncrementalTranslation-%E2%80%90-EN)
+  - [Batch Correction](BatchCorrection-%E2%80%90-EN)
+  - [Partial ReTranslation](ReTranslation-%E2%80%90-EN)
   - [Expert Config](ExpertConfig-%E2%80%90-EN)
   - [Character Name Injection](NameInjection-%E2%80%90-EN)
-  - [Partial ReTranslation](ReTranslation-%E2%80%90-EN)
   - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
-  - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLF-‐-EN)
-  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
