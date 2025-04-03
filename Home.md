@@ -8,7 +8,7 @@
 - 接口设置
   - [火山引擎](VolcEngine)
   - [DeekSeek](DeepSeek)
-- 进阶教程
+- 功能说明
   - [术语表](Glossary)
   - [文本替换](Replacement)
   - [增量翻译](IncrementalTranslation)
@@ -24,7 +24,7 @@
   - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLF-‐-EN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
-- Advanced Tutorial
+- Feature Description
   - [Glossary](Glossary-%E2%80%90-EN)
   - [Replacement](Replacement-%E2%80%90-EN)
   - [Incremental Translation](IncrementalTranslation-%E2%80%90-EN)
