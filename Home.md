@@ -31,7 +31,7 @@
   - [Batch Correction](BatchCorrection-%E2%80%90-EN)
   - [Partial ReTranslation](ReTranslation-%E2%80%90-EN)
   - [Expert Config](ExpertConfig-%E2%80%90-EN)
-  - [Character Name Injection](NameInjection-%E2%80%90-EN)
+  - [Name Injection](NameInjection-%E2%80%90-EN)
   - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
