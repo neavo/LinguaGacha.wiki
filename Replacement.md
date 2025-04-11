@@ -55,6 +55,11 @@
   - 请注意遵循 `Python` 的表达式规范，比如使用 `\1` 代表匹配组
 
 ## 预设规则
+- 术语表预设
+  - `示例`
+    - 术语表编写方式的简单示例
+  - `常用菜单文本`
+    - 游戏中常用的菜单项目的文本
 - 译前替换预设
   - `抹除注音`
     - 在 `WOLF` 和 `GalGame` 游戏中，有时会有类似于 `\r[漢字,かんじ]` `[ruby text="かんじ"]` 形式的注音代码
@@ -67,3 +72,15 @@
     - 此预设可以将每行文本头尾的半角引号 `"` 转换为直角引号 `「」`
     - 一般用于修正 `原文为英文` 或者 `不规范使用标点` 时产生的不符合中文习惯的引号
     - 请注意：部分游戏中包含代码用途的半角引号 `"`，将其错误的转换可能导致游戏异常
+- 自定义预设
+  - 你也可以将自己常用数据加入到预设中
+  - 只需要将导出的 `.json` 文件放入以下文件夹即可
+    - `术语表`
+      - `resource\glossary_preset\en`
+      - `resource\glossary_preset\zh`
+    - `译前替换`
+      - `resource\pre_translation_replacement_preset\en`
+      - `resource\pre_translation_replacement_preset\zh`
+    - `译后替换`
+      - `resource\post_translation_replacement_preset\en`
+      - `resource\post_translation_replacement_preset\zh`
