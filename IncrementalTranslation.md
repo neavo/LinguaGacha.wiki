@@ -5,13 +5,14 @@
 - 在对已完成翻译的文件进行二次翻译时，跳过那些不需要翻译的数据条目
 - 主要用于文本内容更新时的补充翻译等场景
 - 支持文件格式
-  - `.rpy`
-  - `.xlsx`
-  - `.trans`
-  - `KV-JSON`
+  - [RenPy](https://www.renpy.org) 导出游戏文本（.rpy）
+  - [MTool](https://mtool.app) 导出游戏文本（.json）
+  - [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件（.trans）
+  - [Translator++](https://dreamsavior.net/translator-plusplus) 导出游戏文本（.xlsx）
+  - [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出游戏文本（.xlsx）
 
 ## 使用流程
-- 对于 `.rpy` `.xlsx` `KV-JSON` 文件
+- 对于 `.rpy` `.xlsx` `.json` 文件
   - 当数据条目不包含译文文本时 - 翻译
   - 当数据条目包含译文文本，但是译文文本与原文文本一致时 - 翻译
   - 当数据条目包含译文文本，但是译文文本与原文文本不一致时 - 跳过，不翻译
