@@ -1,37 +1,86 @@
 ## Preface
-- Before reading the advanced tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] and actually run through the translation process.
+- Before reading the Advanced Tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] and ensure you have successfully run through the translation process.
 
 ## Overview
-- `Pre-translation Replacement` refers to replacing target words in the original text before translation begins.
-- `Post-translation Replacement` refers to replacing target words in the translated text after translation is complete.
+- `Pre-Translation Replacement` refers to replacing target words in the original text *before* translation begins.
+- `Post-Translation Replacement` refers to replacing target words in the translated text *after* translation is complete.
 
-## Functional Description
-- The main purpose of `Pre-translation Replacement` and `Post-translation Replacement` is to pre-process and post-process the text to improve translation quality.
+## Feature Description
+- The main purpose of `Pre-Translation Replacement` and `Post-Translation Replacement` is to pre-process and post-process text to improve translation quality.
 - For example:
-  - In `Pre-translation Replacement`, replace some text that is not suitable for translation or that AI does not handle well with emojis, and then restore them in `Post-translation Replacement`.
-  - Remove or modify meaningless garbled characters or incorrect spellings in `Pre-translation Replacement`.
-  - Correct incorrect titles or punctuation marks in `Post-translation Replacement` (e.g., `学长` -> `前辈`).
+  - In `Pre-Translation Replacement`, replace text unsuitable for translation or that AI handles poorly with emoji, then restore it in `Post-Translation Replacement`.
+  - In `Pre-Translation Replacement`, remove or modify meaningless garbled text or incorrect spellings.
+  - In `Post-Translation Replacement`, correct incorrect forms of address or punctuation, e.g., `学长` -> `前辈`.
 
-## Advanced Usage
-- In addition to the basic usage mentioned above, an important use case is `Character Code Restoration` when translating games made with the `RPGMaker MV/MZ` engine.
-- In `RPGMaker MV/MZ` games, character names often do not use plain text directly, but use character codes like `\n[1]` or `\nn[1]`, for example:
+## Character Codes
+- Besides the basic uses mentioned earlier, a crucial application is `Character Code Restoration` when translating `RPGMaker MV/MZ` engine games.
+- In `RPGMaker MV/MZ` games, character names are often not represented directly in plain text but use character codes like `\nn[1]`. For example:
 
 ```python
 あれは、\NN[1]さん……    ->   あれは、小夜月さん……
 ```
 
-- Restoring character codes to plain text can `significantly improve the quality of translation and code preservation`. Please do not skip this step.
-- `Actors.json` is usually located in the `data` or `www\data` folder of the `RPGMaker MV/MZ` game directory.
-- Once you've found `Actors.json`, you can import it directly on the `Pre-translation Replacement` page.  After successful import, it should look like the image below:
+- Restoring character codes to plain text can `significantly improve the effectiveness of both translation and code preservation`. Please do not skip this step.
+- `Actors.json` is typically found in the `data` or `www\data` folder within the `RPGMaker MV/MZ` game directory.
+- Once you find `Actors.json`, you can directly import it on the `Pre-Translation Replacement` page. A successful import will look like the image below:
 
-> ![QQ Screenshot 20250211173027](https://github.com/user-attachments/assets/c2e95209-356e-4fc4-902e-357a6742bb12)
+> ![QQ截图20250211173027](https://github.com/user-attachments/assets/c2e95209-356e-4fc4-902e-357a6742bb12)
 
-- The plugin will only use the following data fields from `Actors.json`. You can also manually create a file to provide this data:
-```json
+- The plugin only uses the following data fields from `Actors.json`. You can also manually create a file to provide this data:
+``` json
 [
   {
     "id": 1,
-    "name": "Shizuha", // Used to restore \n[1]
-    "nickname": "Sayotsuki", // Used to restore \nn[1]
+    "name": "静叶", // Used to restore \n[1]
+    "nickname": "小夜月", // Used to restore \nn[1]
   },
 ]
+```
+
+- Notes
+  - If the game includes characters whose names can be set by the player, handle them specially to avoid breaking the naming feature.
+   - Compare `in-game information` with `Actors.json` to find the ID of the nameable character(s).
+   - Suppose you find through comparison that the character with `ID = 1` is the one whose name can be set by the player in the game.
+   - Then, you need to delete the replacement entries for `\n[1]`, `\nn[1]`, `\N[1]`, and `\NN[1]` (corresponding to that ID) *before* translating to avoid interfering with the naming function.
+
+## Regex Mode
+- After selecting the target item(s) (multi-select is possible), you can toggle `Regex Mode` on or off via the right-click context menu.
+- Using `Regex Mode` allows for more powerful replacements, for example:
+  - `^(.)` -> `\1【Tom】` can insert the extra text `【Tom】` at the beginning of each line.
+  - `\s*?` -> `\s` can remove redundant whitespace characters.
+- You can systematically learn about regular expressions through the following resources:
+  - [[Regular Expression 30-Minute Tutorial (Chinese)](https://deerchao.cn/tutorials/regex/regex.htm)]
+  - Or you can ask an AI for help.
+- During execution, the expression you enter in the UI is passed `verbatim` to the engine and applied `line by line` for matching and replacement.
+  - Please ensure you follow `Python`'s regex syntax, for example, using `\1` to represent capture group 1.
+
+## Preset Rules
+- Glossary Presets
+  - `Example`
+    - A simple example of how to format a glossary.
+  - `Common Menu Text`
+    - Text for commonly used menu items in games.
+- Pre-Translation Replacement Presets
+  - `Remove Ruby Text`
+    - In `WOLF RPG Editor` and `GalGame` games, you sometimes encounter ruby text codes like `\r[漢字,かんじ]` or `[ruby text="かんじ"]`.
+    - During translation, the ruby text (phonetic annotation) part is often not needed.
+    - You can use this preset to remove the ruby text part, keeping only the Kanji/main characters that need translation.
+- Post-Translation Replacement Presets
+  - `Common`
+    - This preset contains fixes for some common errors.
+  - `Convert Leading/Trailing Half-Width Quotes to Corner Brackets`
+    - This preset can convert half-width quotes (`"`) at the beginning and end of each line of text to corner brackets (`「」`).
+    - Generally used to correct quotes resulting from `English source text` or `non-standard punctuation usage` to conform to East Asian typographical conventions (e.g., Japanese/Chinese).
+    - Please note: Some games use half-width quotes (`"`) for code purposes. Incorrectly converting these may cause game errors.
+- Custom Presets
+  - You can also add your own frequently used data to the presets.
+  - Simply place the exported `.json` file into the corresponding folder below:
+    - `Glossary`
+      - `resource\glossary_preset\en`
+      - `resource\glossary_preset\zh`
+    - `Pre-Translation Replacement`
+      - `resource\pre_translation_replacement_preset\en`
+      - `resource\pre_translation_replacement_preset\zh`
+    - `Post-Translation Replacement`
+      - `resource\post_translation_replacement_preset\en`
+      - `resource\post_translation_replacement_preset\zh`
