@@ -15,7 +15,7 @@
   - [批量修正](BatchCorrection)
   - [部分重翻](ReTranslation)
   - [专家设置](ExpertConfig)
-  - [角色姓名注入](NameInjection)
+  - [姓名字段提取](NameFieldExtraction)
   - [MTool 优化器](MToolOptimizer)
 
 ## English
@@ -31,7 +31,7 @@
   - [Batch Correction](BatchCorrection-%E2%80%90-EN)
   - [Partial ReTranslation](ReTranslation-%E2%80%90-EN)
   - [Expert Config](ExpertConfig-%E2%80%90-EN)
-  - [Name Injection](NameInjection-%E2%80%90-EN)
+  - [Name-Field Extraction](NameFieldExtraction-%E2%80%90-EN)
   - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
