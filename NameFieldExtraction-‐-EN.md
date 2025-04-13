@@ -1,5 +1,5 @@
 ## Foreword
-- Before reading the advanced tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)-‐-EN] and actually run through the translation process.
+- Before reading the advanced tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] and actually run through the translation process.
 
 ## Overview
 - In RenPy and some GalGame games, there are independent character name fields in the text.
