@@ -7,17 +7,24 @@
 - 专家设置一般用于应用的开发调试，请谨慎修改，删除配置文件即可以还原为默认设置
 
 ## 参数说明
-- preceding_lines_threshold
+- `preceding_lines_threshold`
   - 参考上文行数阈值
   - 每个翻译任务最多可携带的参考上文的行数
   - 默认值为 `3`，设置范围为 `非负整数`
-- deduplication_in_bilingual
-  - 双语输出文件中重复行去重
-  - 在双语输出文件中，如有重复行是否去重
+
+- `preceding_lines_threshold`
+  - 参考上文行数阈值
+  - 每个翻译任务最多可携带的参考上文的行数
+  - 默认值为 `3`，设置范围为 `非负整数`
+
+- `preceding_disable_on_local`
+  - 本地接口禁用参考上文
+  - 本地模型性能较差，参考上文功能大部分时候会产生负面效果，所以默认禁用
   - 默认值为 `true`，设置范围为 `true` `false`
-- result_checker_retry_count_threshold
+
+- `result_checker_retry_count_threshold`
   - 结果检查 - 重试次数达到阈值
   - 是否在结果检查报告里面输出 `重试次数达到阈值` 的条目的列表
-    - 目前在进行翻译结果检查时，如果重试达一定次数依然未通过检查，就会取最后一次的结果
+    - 在进行翻译结果检查时，如果重试达一定次数依然未通过检查，就会取最后一次的结果
     - 通过这个检查报告，就可以逐一确认最后的取值是否实际上是正确的
   - 默认值为 `false`，设置范围为 `true` `false`
