@@ -12,15 +12,15 @@
   - The maximum number of preceding lines that can be included as context for each translation task.
   - Default value is `3`, range is `non-negative integer`.
 
-- `preceding_lines_threshold`
-  - Contextual Reference Line Count Threshold
-  - The maximum number of preceding lines that can be included as context for each translation task.
-  - Default value is `3`, range is `non-negative integer`.
-
 - `preceding_disable_on_local`
   - Disable Contextual Reference on Local Interface
   - Local models have relatively poor performance, and the Contextual Reference feature often has negative effects, so it is disabled by default.
   - Default value is `true`, range is `true` `false`.
+
+- `deduplication_in_bilingual`
+  - Deduplicate repeated lines in the bilingual output file
+  - Whether to remove duplicate lines in the bilingual output file
+  - Default value is `true`, range is `true` `false`
 
 - `result_checker_retry_count_threshold`
   - Result Check - Retry Count Reached Threshold
