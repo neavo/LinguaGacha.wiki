@@ -12,14 +12,14 @@
   - 每个翻译任务最多可携带的参考上文的行数
   - 默认值为 `3`，设置范围为 `非负整数`
 
-- `preceding_lines_threshold`
-  - 参考上文行数阈值
-  - 每个翻译任务最多可携带的参考上文的行数
-  - 默认值为 `3`，设置范围为 `非负整数`
-
 - `preceding_disable_on_local`
   - 本地接口禁用参考上文
   - 本地模型性能较差，参考上文功能大部分时候会产生负面效果，所以默认禁用
+  - 默认值为 `true`，设置范围为 `true` `false`
+
+- `deduplication_in_bilingual`
+  - 双语输出文件中重复行去重
+  - 在双语输出文件中，如有重复行是否去重
   - 默认值为 `true`，设置范围为 `true` `false`
 
 - `result_checker_retry_count_threshold`
