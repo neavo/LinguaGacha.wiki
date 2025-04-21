@@ -1,30 +1,36 @@
-## Preface
-- Before reading the advanced tutorial series, please carefully read [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] and actually run through the translation process.
+## Foreword
+- Before reading the advanced tutorial series, please carefully read [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] and successfully run through the translation process.
 
 ## Usage Instructions
-- After launching the application for the first time, the `resource\expert_config.json` file will be generated.
-- Open it with any text editor, modify the parameter values, and restart the application for the changes to take effect.
-- Expert Settings are generally used for application development and debugging. Please modify them with caution. Deleting the configuration file will restore the default settings.
+- After the first launch of the application, the `resource\expert_config.json` file will be generated.
+- Open it with any text editor, modify the parameter values, and the changes will take effect after restarting the application.
+- Expert settings are generally used for application development and debugging. Please modify with caution. Deleting the configuration file will restore the default settings.
 
-## Parameter Descriptions
+## Parameter Description
+- `rpm_threshold`
+  - Requests per minute threshold
+  - The maximum number of requests that can be sent to the API per minute.
+  - Primarily used with certain rate-limited APIs, such as [Google Gemini Free Interface](https://github.com/neavo/LinguaGacha/wiki/GoogleGeminiFree).
+  - Default value is `0`, setting range is `non-negative integer`, `0` = disabled.
+
 - `preceding_lines_threshold`
-  - Contextual Reference Line Count Threshold
-  - The maximum number of preceding lines that can be included as context for each translation task.
-  - Default value is `3`, range is `non-negative integer`.
+  - Reference preceding lines threshold
+  - The maximum number of preceding lines that each translation task can carry as reference.
+  - Default value is `3`, setting range is `non-negative integer`.
 
 - `preceding_disable_on_local`
-  - Disable Contextual Reference on Local Interface
-  - Local models have relatively poor performance, and the Contextual Reference feature often has negative effects, so it is disabled by default.
-  - Default value is `true`, range is `true` `false`.
+  - Disable preceding reference on local interfaces
+  - Local models have poorer performance, and the preceding reference feature often has negative effects, so it is disabled by default.
+  - Default value is `true`, setting range is `true` `false`.
 
 - `deduplication_in_bilingual`
-  - Deduplicate repeated lines in the bilingual output file
-  - Whether to remove duplicate lines in the bilingual output file
-  - Default value is `true`, range is `true` `false`
+  - Deduplicate duplicate lines in bilingual output files
+  - Whether to deduplicate duplicate lines in bilingual output files.
+  - Default value is `true`, setting range is `true` `false`.
 
 - `result_checker_retry_count_threshold`
-  - Result Check - Retry Count Reached Threshold
-  - Whether to output a list of items where the `Retry Count Reached Threshold` in the result check report.
-    - During the translation result check, if a certain number of retries still fail the check, the result from the last attempt will be used.
-    - This check report allows you to individually verify if the final value taken is actually correct.
-  - Default value is `false`, range is `true` `false`.
+  - Result Check - Retry count reached threshold
+  - Whether to output a list of entries where `Retry count reached threshold` in the result check report.
+    - When performing translation result checks, if the check still fails after a certain number of retries, the result from the last attempt will be used.
+    - Through this check report, you can individually confirm whether the final value is actually correct.
+  - Default value is `false`, setting range is `true` `false`.
