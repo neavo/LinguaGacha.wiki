@@ -2,6 +2,7 @@
 - 综合
   - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
   - [支持的文件格式](SupportedFileFormat)
+  - [Google Gemini 免费接口](GoogleGeminiFree)
   - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
   - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
@@ -22,6 +23,7 @@
 - Overall
   - [Basic Tutorial](BasicTutorial-%E2%80%90-EN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
+  - [Google Gemini Free API](GoogleGeminiFreeEN)
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLF-‐-EN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
 - Feature Description
