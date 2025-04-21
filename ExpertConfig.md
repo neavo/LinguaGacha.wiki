@@ -7,6 +7,12 @@
 - 专家设置一般用于应用的开发调试，请谨慎修改，删除配置文件即可以还原为默认设置
 
 ## 参数说明
+- `rpm_threshold`
+  - 每分钟请求数阈值
+  - 每分钟可以向 API 发起的请求的最大数量
+  - 主要用于配合某些限速 API 使用，比如 [Google Gemini 免费接口](https://github.com/neavo/LinguaGacha/wiki/GoogleGeminiFree)
+  - 默认值为 `0`，设置范围为 `非负整数`，`0` = 禁用
+
 - `preceding_lines_threshold`
   - 参考上文行数阈值
   - 每个翻译任务最多可携带的参考上文的行数
