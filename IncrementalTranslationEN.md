@@ -1,5 +1,5 @@
-## Preface
-- Before reading the Advanced Tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] and ensure you have successfully run through the translation process.
+## Foreword
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Overview
 - Skips data entries that do not require translation when re-translating an already translated file.

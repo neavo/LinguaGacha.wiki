@@ -21,19 +21,19 @@
 
 ## English
 - Overall
-  - [Basic Tutorial](BasicTutorial-%E2%80%90-EN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
-  - [Supported File Format](SupportedFileFormat-%E2%80%90-EN)
+  - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
+  - [Supported File Format](SupportedFileFormatEN)
   - [Google Gemini Free API](GoogleGeminiFreeEN)
-  - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLF-‐-EN)
-  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMaker-%E2%80%90-EN)
+  - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
+  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
 - Feature Description
-  - [Glossary](Glossary-%E2%80%90-EN)
-  - [Replacement](Replacement-%E2%80%90-EN)
-  - [Incremental Translation](IncrementalTranslation-%E2%80%90-EN)
-  - [Batch Correction](BatchCorrection-%E2%80%90-EN)
-  - [Partial ReTranslation](ReTranslation-%E2%80%90-EN)
-  - [Expert Config](ExpertConfig-%E2%80%90-EN)
-  - [Name-Field Extraction](NameFieldExtraction-%E2%80%90-EN)
-  - [MTool Optimizer](MToolOptimizer-%E2%80%90-EN)
+  - [Glossary](GlossaryEN)
+  - [Replacement](ReplacementEN)
+  - [Incremental Translation](IncrementalTranslationEN)
+  - [Batch Correction](BatchCorrectionEN)
+  - [Partial ReTranslation](ReTranslationEN)
+  - [Expert Config](ExpertConfigEN)
+  - [Name-Field Extraction](NameFieldExtractionEN)
+  - [MTool Optimizer](MToolOptimizerEN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)

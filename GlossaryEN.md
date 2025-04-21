@@ -1,5 +1,5 @@
-## Preface
-- Before proceeding with advanced tutorials, thoroughly study the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] and complete a full translation workflow
+## Foreword
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Overview
 - Glossary is the fundamental guarantee of translation quality

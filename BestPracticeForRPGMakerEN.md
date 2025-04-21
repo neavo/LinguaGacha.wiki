@@ -1,5 +1,5 @@
-## Preface
-- Before reading the advanced tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] and actually run through the translation process.
+## Foreword
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Overview
 - In the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)], we introduced the process of using [[MTool](https://mtool.app)] for a straightforward game localization.
@@ -23,12 +23,12 @@
 - Press `Ctrl + S` or click the save button in the upper left corner of the interface to give the project file a name. Here we assume your project file is called `TPP.trans`.
 
 ## Creating a Glossary
-- Please refer to the instructions in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-%E2%80%90-EN)] to create a glossary.
+- Please refer to the instructions in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] to create a glossary.
 - On the `LinguaGacha` - `Glossary` page, import the completed glossary file.
 
 ## Importing Character Name Restoration Data
 - If the target game is not `RPGMaker MV/MZ` engine, you can skip this step.
-- Please refer to the instructions in [[Replacement](https://github.com/neavo/LinguaGacha/wiki/Replacement-%E2%80%90-EN)] to find `Actors.json`.
+- Please refer to the instructions in [[Replacement](https://github.com/neavo/LinguaGacha/wiki/ReplacementEN)] to find `Actors.json`.
 - On the `LinguaGacha` - `Pre-translation Replacement` page, import the `Actors.json` file.
 
 ## Start Translation

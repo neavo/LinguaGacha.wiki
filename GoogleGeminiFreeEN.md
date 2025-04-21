@@ -1,5 +1,5 @@
 ## Foreword
-- Before reading the advanced tutorial series, please carefully read [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] and successfully run through the translation process.
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Overview
 - Google provides stable and free AI interfaces through the [AI Studio](https://aistudio.google.com) channel, requiring no credit card binding and no additional conditions.

@@ -6,7 +6,7 @@
 ## Obtain API
 - **Recommended for beginners**:
   - [ [DeepSeek API](https://github.com/neavo/LinguaGacha/wiki/DeepSeek) ] (Paid, cost-effective, fast, high-quality, no GPU required)
-  - [ [Google Gemini API](https://aistudio.google.com/) ] (Paid, cost-effective, fast, relatively-high-quality, no GPU required)
+  - [ [Google Gemini API](https://aistudio.google.com) ] (Paid, cost-effective, fast, relatively-high-quality, no GPU required)
 
 ## Extract Text
 - Skip this step if translating:
@@ -16,7 +16,7 @@
 - For game translations:
   - Confirm game compatibility with [[MTool](https://mtool.app)]. Unsupported games require advanced methods.
   - Download [[MTool](https://mtool.app)], launch game via its [[Tutorial](https://mtool.app/tutorial.php)]
-  - After game launches:  
+  - After game launches:
      - Go to `Translate` Tab
      - `Start New Translation` → Wait for data loading → `Export the original text needs to be translated`
   - Game directory will generate `ManualTransFile.json` containing game text.

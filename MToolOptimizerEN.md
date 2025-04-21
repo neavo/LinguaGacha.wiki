@@ -1,5 +1,5 @@
-## Preface
-- Before reading the advanced tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] and actually run through the translation process.
+## Foreword
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Feature Description
 - However, when exporting text, [[MTool](https://mtool.app)] will split sentences into several clauses or phrases, for example:

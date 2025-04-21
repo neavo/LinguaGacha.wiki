@@ -1,8 +1,8 @@
 ## Foreword
-- Before reading the advanced tutorial series, please read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] carefully and ensure you have successfully run through the translation process.
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Overview
-- In the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)], we introduced the process of using [[MTool](https://mtool.app)] for a simple, user-friendly game localization workflow.
+- In the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)], we introduced the process of using [[MTool](https://mtool.app)] for a simple, user-friendly game localization workflow.
 - However, when exporting text, [[MTool](https://mtool.app)] splits sentences into multiple clauses or phrases, for example:
 ```json
 {
@@ -15,7 +15,7 @@
 - This tutorial introduces an alternative method, `Embedded Localization`, which can achieve better translation quality and does not require running the game with `MTool`.
 
 ## Download the Translator
-- Download the latest version of `LinguaGacha` from the [[Releases](https://github.com/neavo/LinguaGacha/releases)] page and follow the setup instructions in the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)].
+- Download the latest version of `LinguaGacha` from the [[Releases](https://github.com/neavo/LinguaGacha/releases)] page and follow the setup instructions in the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)].
 
 ## Determine Engine Version
 - Right-click `Game.exe` or `GamePro.exe`, select `Properties`, switch to the `Details` tab, and check the `File version`.
@@ -51,7 +51,7 @@
 - Press `Ctrl + S` or click the save icon in the top-left corner to save the project file. Let's assume your project file is named `TPP.trans`.
 
 ## Create Glossary
-- Please refer to the instructions in the [[Glossary](https://github.com/neavo/LinguaGacha/wiki/Glossary-‐-EN)] to create a glossary.
+- Please refer to the instructions in the [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] to create a glossary.
 - In `LinguaGacha`, on the `Glossary` page, import your completed glossary file.
 
 ## Start Translation
@@ -104,5 +104,5 @@
     - The half-split method (Binary search approach): Try exporting only half of the files at a time. If the problem is resolved, the issue lies in the other half. Repeat this process, narrowing down the scope until you pinpoint the specific problematic entry/file.
 
 ## Related Tutorials
-- [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLF-‐-EN)
-- [Best Practices for High-Quality Translation of RPG Maker Series Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker-‐-EN)
+- [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFEN)
+- [Best Practices for High-Quality Translation of RPG Maker Series Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

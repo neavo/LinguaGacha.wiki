@@ -1,5 +1,5 @@
 ## Foreword
-- Before reading the advanced tutorial series, please carefully read [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial-‐-EN)] and successfully run through the translation process.
+- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
 
 ## Usage Instructions
 - After the first launch of the application, the `resource\expert_config.json` file will be generated.
