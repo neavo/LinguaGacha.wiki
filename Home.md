@@ -12,7 +12,7 @@
 - 功能说明
   - [术语表](Glossary)
   - [文本替换](Replacement)
-  - [增量翻译](IncrementalTranslation)
+  - [补充翻译](IncrementalTranslation)
   - [批量修正](BatchCorrection)
   - [部分重翻](ReTranslation)
   - [专家设置](ExpertConfig)
