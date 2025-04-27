@@ -7,12 +7,6 @@
 - Expert settings are generally used for application development and debugging. Please modify with caution. Deleting the configuration file will restore the default settings.
 
 ## Parameter Description
-- `rpm_threshold`
-  - Requests per minute threshold
-  - The maximum number of requests that can be sent to the API per minute.
-  - Primarily used with certain rate-limited APIs, such as [Google Gemini Free Interface](https://github.com/neavo/LinguaGacha/wiki/GoogleGeminiFree).
-  - Default value is `0`, setting range is `non-negative integer`, `0` = disabled.
-
 - `preceding_lines_threshold`
   - Reference preceding lines threshold
   - The maximum number of preceding lines that each translation task can carry as reference.
