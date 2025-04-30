@@ -24,7 +24,7 @@
 ## 数据解包
 - 请注意使用干净的游戏本体，已经被 `MTool` 注入过的游戏本体是不能使用的
 - 如果游戏文件夹（含子文件夹）内有 `.wolf` 后缀的文件，则需要先解包数据，如果没有可以跳过此步骤
-- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `UberWolf.exe` 和 `WolfDec.exe` 解压到 `.wolf` 文件的同级文件夹内
+- 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `WolfDec_v0.3.3.zip` `UberWolf_v0.4.1.zip` 并解压到游戏目录
   - 首先，打开 `UberWolf.exe`，将 `.wolf` 文件拖到上方按钮上，如果解包成功，将生成包含很多小文件的同名文件夹
   - 如果失败，则将 `.wolf` 文件拖到 `WolfDec.exe` 的图标上，一般即可解包成功
   - 可一次性选中多个 `.wolf` 一起拖拽和解包
@@ -33,7 +33,7 @@
 - 确保游戏文件夹（含子文件夹）内的不包含任何 `.wolf` 文件
 
 ## 升级引擎
-- 下载 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]，将 `WOLF_RPG_Editor.zip` 内的文件解压到游戏目录
+- 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `WOLF_RPG_Editor.zip` 并解压到游戏目录
   - 如有同名文件则覆盖，后续使用 `GamePro.exe` 启动游戏
 - 打开 `EditorPro.exe`，如果弹出弹出窗口提示需要转换编码（如下图）
   - 点击左下角按钮，进行编码转换，
@@ -44,8 +44,8 @@
 
 ## 提取文本
 - 对于 `WOLF` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
-- 暂时仅赞助版 `T++` 支持本教程，预计 `T++` 将在月内更新免费版，届时免费版应该也可以支持
-- 下载 `T++`，升级并升级到最新版本，解压缩到任意目录，双击 `Translator++.exe` 运行应用
+- 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `Translator++_7.4.24_x64_dev_e006b516.zip` 并解压到任意目录
+- 双击 `Translator++.exe` 运行应用
 - 在开始界面中，选择 `创建新的工程` - `Wolf RPG`，选择 `WolfTL`，定位到要翻译的游戏目录，点击 `Create Project`
 - 根据游戏内容多少，需要消耗一定时间来读取游戏内容，进度条读完后，点击 `关闭` 按钮
 - 按快捷键 `Ctrl + S` 或点击界面左上角的保留按钮，给项目文件取一个名字，在此我们假设你的项目文件叫 `TPP.trans`
@@ -64,8 +64,8 @@
 - 点击 `导出文件` 按钮，等待进度条读完即可
 
 ## 修改字体
-- 打开 `EditorPro.exe`，`ゲーム設定` - `ゲーム基本設定を開く`，在右上角 `使用フォント` 区域的四个输入栏中都输入 `宋体`
-  - 也可以从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`
+- 打开 `EditorPro.exe`，`ゲーム設定` - `ゲーム基本設定を開く`，在右上角 `使用フォント` 区域的四个输入栏中都输入 `宋体`，也可以：
+  - 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `LGBaseFont.zip`
   - 然后将 `LGBaseFont.ttf` 解压到游戏根目录，并设置字体为 `LGBaseFont` 来获取更好的显示效果
 - 点击确定，会提示游戏信息已保存
 - 进入游戏看看是否已完成汉化，是否可以正常运行
