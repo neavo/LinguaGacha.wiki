@@ -18,8 +18,9 @@
 - 从 [[发布页]](https://github.com/neavo/LinguaGacha/releases) 下载最新版本的 `LinguaGacha`，并参考 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] 中的介绍进行设置
 
 ## 提取文本
-- 对于 `WOLF` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
-- 从 [[下载页]](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B) 下载 `T++`，解压缩到任意目录，双击 `Translator++.exe` 运行应用
+- 我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
+- 从 [[Translator++](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B)] 下载 `Translator++.7z` 并解压到任意目录
+- 双击 `Translator++.exe` 运行应用
 - 在开始界面中，选择 `创建新的工程` - `RPGMaker Parser v2`，定位到要翻译的游戏目录，点击 `Create Project`
 - 根据游戏内容多少，需要消耗一定时间来读取游戏内容，进度条读完后，点击 `关闭` 按钮
 - 如果弹出提示框，询问 `Do you also want to load JavaScript files?`，点击右侧按钮 `I Know the risk, Proceed!`
