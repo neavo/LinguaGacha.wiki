@@ -24,7 +24,7 @@
 ## 数据解包
 - 请注意使用干净的游戏本体，已经被 `MTool` 注入过的游戏本体是不能使用的
 - 如果游戏文件夹（含子文件夹）内有 `.wolf` 后缀的文件，则需要先解包数据，如果没有可以跳过此步骤
-- 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `WolfDec_v0.3.3.zip` `UberWolf_v0.4.1.zip` 并解压到游戏目录
+- 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `WolfDec.zip` `UberWolf.zip` 并解压到游戏目录
   - 首先，打开 `UberWolf.exe`，将 `.wolf` 文件拖到上方按钮上，如果解包成功，将生成包含很多小文件的同名文件夹
   - 如果失败，则将 `.wolf` 文件拖到 `WolfDec.exe` 的图标上，一般即可解包成功
   - 可一次性选中多个 `.wolf` 一起拖拽和解包
@@ -44,7 +44,7 @@
 
 ## 提取文本
 - 对于 `WOLF` 系列引擎制作的游戏，我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
-- 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `Translator++_7.4.24_x64_dev_e006b516.zip` 并解压到任意目录
+- 从 [[Translator++](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B)] 下载 `Translator++.7z` 并解压到任意目录
 - 双击 `Translator++.exe` 运行应用
 - 在开始界面中，选择 `创建新的工程` - `Wolf RPG`，选择 `WolfTL`，定位到要翻译的游戏目录，点击 `Create Project`
 - 根据游戏内容多少，需要消耗一定时间来读取游戏内容，进度条读完后，点击 `关闭` 按钮
