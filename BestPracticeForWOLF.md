@@ -19,7 +19,7 @@
 
 ## 判断引擎版本
 - 右击 `Game.exe` 或者 `GamePro.exe`，选 `属性`，切换到 `详细信息` 选项卡，观察 `文件版本`
-- 引擎版本 >= 3.500 的游戏暂不支持，请等待 [[Translator++](https://dreamsavior.net/translator-plusplus)] 更新
+- 引擎版本 >= 3.595 的游戏暂不支持
 
 ## 数据解包
 - 请注意使用干净的游戏本体，已经被 `MTool` 注入过的游戏本体是不能使用的
@@ -37,8 +37,8 @@
   - 如有同名文件则覆盖，后续使用 `GamePro.exe` 启动游戏
 - 打开 `EditorPro.exe`，如果弹出弹出窗口提示需要转换编码（如下图）
   - 点击左下角按钮，进行编码转换，
-  - 转换完毕后，请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
   - 没有弹出窗口则直接关闭编辑器即可
+  - 转换完毕后，请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
 
 ![01 (1)](https://github.com/user-attachments/assets/fb614ca4-eaac-42ba-89a4-f8f3957555bc)
 
