@@ -35,8 +35,8 @@
 ## 升级引擎
 - 从 [[WOLF 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] 下载 `WOLF_RPG_Editor.zip` 并解压到游戏目录
   - 如有同名文件则覆盖，后续使用 `GamePro.exe` 启动游戏
-- 打开 `EditorPro.exe`，如果弹出弹出窗口提示需要转换编码（如下图）
-  - 点击左下角按钮，进行编码转换，
+- 打开 `EditorPro.exe`
+  - 如果弹出窗口提示需要转换编码（如下图），点击左下按钮
   - 没有弹出窗口则直接关闭编辑器即可
   - 转换完毕后，请将自动生成的备份文件夹 "Backup_Before_Ver3" 等删除或者移走
 
