@@ -16,7 +16,6 @@
   - [补充翻译](IncrementalTranslation)
   - [批量修正](BatchCorrection)
   - [部分重翻](ReTranslation)
-  - [专家设置](ExpertConfig)
   - [姓名字段提取](NameFieldExtraction)
   - [MTool 优化器](MToolOptimizer)
 
@@ -34,7 +33,6 @@
   - [Incremental Translation](IncrementalTranslationEN)
   - [Batch Correction](BatchCorrectionEN)
   - [Partial ReTranslation](ReTranslationEN)
-  - [Expert Config](ExpertConfigEN)
   - [Name-Field Extraction](NameFieldExtractionEN)
   - [MTool Optimizer](MToolOptimizerEN)
 - Video Tutorial
