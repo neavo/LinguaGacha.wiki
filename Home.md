@@ -28,8 +28,8 @@
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
 - Feature Description
   - [Glossary](GlossaryEN)
-  - [TextPreserve](TextPreserveEN)
-  - [Replacement](ReplacementEN)
+  - [Text Preserve](TextPreserveEN)
+  - [Text Replacement](ReplacementEN)
   - [Incremental Translation](IncrementalTranslationEN)
   - [Batch Correction](BatchCorrectionEN)
   - [Partial ReTranslation](ReTranslationEN)
