@@ -11,6 +11,7 @@
   - [DeekSeek](DeepSeek)
 - 功能说明
   - [术语表](Glossary)
+  - [文本保护](TextPreserve)
   - [文本替换](Replacement)
   - [补充翻译](IncrementalTranslation)
   - [批量修正](BatchCorrection)
