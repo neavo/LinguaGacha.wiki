@@ -18,6 +18,8 @@
   - [部分重翻](ReTranslation)
   - [姓名字段提取](NameFieldExtraction)
   - [MTool 优化器](MToolOptimizer)
+- 社区经验
+  - [无复杂加密 kirikiri 引擎机翻笔记](https://github.com/neavo/LinguaGacha/discussions/181)
 
 ## English
 - Overall
