@@ -10,6 +10,6 @@
 - Open the [AI Studio](https://aistudio.google.com) page and log in to your Google account.
 - Open the [API Keys](https://aistudio.google.com/apikey) page, click on `Create API key` in the upper right corner, and record the key.
 - Open the `LinguaGacha` application, and in `Interface Management`, set the `API Key` and `Model Name`.
-- Open the `LinguaGacha` application, and in `Basic Settings`, set the `Task Count Threshold Per Minute` to `10`.
+- Open the `LinguaGacha` application, and in `Basic Settings`, set the `Task Count Threshold Per Minute` to `15`.
 - Open the `LinguaGacha` application, and in `Basic Settings`, set the `Task Length Threshold` to `512`.
 - Proceed with normal use.
