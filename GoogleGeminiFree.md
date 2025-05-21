@@ -3,8 +3,8 @@
 
 ## 综述
 - Google 在 [AI Studio](https://aistudio.google.com) 渠道提供稳定免费的 AI 接口，无需绑卡，无任何额外条件
-- 其中作为主力的 `Gemini 2.0 Flash` 模型每天可以免费使用 1000 次，大约可以翻译 50-100 万字的文本
-- 翻译质量也显著强于本地模型，足以应付轻度使用
+- 主力模型 `Gemini 2.0 Flash` 每天可以免费使用 1500 次，大约可以翻译 50-100 万字的文本
+- 翻译质量显著强于各种本地模型，足以应付轻度使用
 
 ## 步骤
 - 打开 [AI Studio](https://aistudio.google.com) 页面，登录 Google 账号
