@@ -43,7 +43,6 @@
 ![01 (1)](https://github.com/user-attachments/assets/fb614ca4-eaac-42ba-89a4-f8f3957555bc)
 
 ## Extract Text
-- We will use [[Translator++](https://dreamsavior.net/translator-plusplus)] (hereinafter referred to as `T++`) to extract text.
 - Download `Translator++.7z` from [[Translator++](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B)] and extract it to any directory.
 - Double-click `Translator++.exe` to run the application.
 - On the start screen, select `Create New Project` -> `Wolf RPG`, choose `WolfTL`, navigate to the game directory you want to translate, and click `Create Project`.
