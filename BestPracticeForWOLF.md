@@ -43,7 +43,6 @@
 ![01 (1)](https://github.com/user-attachments/assets/fb614ca4-eaac-42ba-89a4-f8f3957555bc)
 
 ## 提取文本
-- 我们选择 [[Translator++](https://dreamsavior.net/translator-plusplus)]（以下简称 `T++`） 提取文本
 - 从 [[Translator++](https://github.com/neavo/LinguaGachaAssets/releases/tag/Translator%2B%2B)] 下载 `Translator++.7z` 并解压到任意目录
 - 双击 `Translator++.exe` 运行应用
 - 在开始界面中，选择 `创建新的工程` - `Wolf RPG`，选择 `WolfTL`，定位到要翻译的游戏目录，点击 `Create Project`
