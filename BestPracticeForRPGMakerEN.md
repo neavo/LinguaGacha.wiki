@@ -15,7 +15,6 @@
 - This tutorial will introduce another method that can achieve better translation quality and does not require `MTool` to run the game: `Embedded Localization`.
 
 ## Extracting Text
-- For games made with the `RPGMaker` series engine, we choose [[Translator++](https://dreamsavior.net/translator-plusplus)] to extract the text.
 - Download `Translator++` (hereinafter referred to as `T++`), the free version is sufficient. Unzip it to any directory and double-click `Translator++.exe` to run the application.
 - On the start screen, select `Create New Project` - `RPGMaker Parser v2`, navigate to the directory of the game to be translated, and click `Create Project`.
 - Depending on the amount of game content, it takes some time to read the game content. After the progress bar is complete, click the `Close` button.
