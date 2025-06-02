@@ -10,6 +10,7 @@
   - [火山引擎](VolcEngine)
   - [DeekSeek](DeepSeek)
 - 功能说明
+  - [命令行模式](CLIMode)
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
   - [文本替换](Replacement)
@@ -29,6 +30,7 @@
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
 - Feature Description
+  - [CLI Mode](CLIModeEN)
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
   - [Text Replacement](ReplacementEN)
