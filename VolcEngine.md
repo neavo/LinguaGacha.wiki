@@ -6,6 +6,8 @@
 - 打开 [开通管理](https://console.volcengine.com/ark/region:ark+cn-beijing/openManagement) 页面
   - 在模型列表中找到 `DeepSeek-V3` 并开通
   - 也可以直接在页面右上角点击 `一键开通所有模型`
+- 打开 [费用中心](https://console.volcengine.com/finance/fund/recharge) 页面
+  - 充值合适的费用
 
 ## 设置应用
 - `接口管理` - `火山引擎` - `编辑接口`
