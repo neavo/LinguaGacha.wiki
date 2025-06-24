@@ -8,7 +8,7 @@
   - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
 - 接口设置
   - [火山引擎](VolcEngine)
-  - [DeekSeek](DeepSeek)
+  - [DeepSeek](DeepSeek)
 - 功能说明
   - [命令行模式](CLIMode)
   - [术语表](Glossary)
