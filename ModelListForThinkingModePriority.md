@@ -10,18 +10,18 @@
 - **高 (HIGH)**: 分配最大 Token 预算（如 2048 Tokens 或更高），适用于复杂语义理解及生僻题材。
 
 ## 支持的模型
-- 仅支持开关思考的模型
+- 仅支持思考开关的模型
   - GLM 4.5/4.6/4.7 系列
     - `低` `中` `高` - 开
     - `无` - 关
   - DeepSeek v3.1/v3.2 系列
     - `低` `中` `高` - 开
     - `无` - 关
-- 仅支持部分思考等级的模型
+- 仅支持思考等级的模型
   - Gemini 2.5 Pro / Gemini 3 Pro
-    - `低` `中` `高` - 有效
-    - `无` - 无效
-- 完全支持的模型
+    - `低` `中` `高` - 正常生效
+    - `无` - 等同于 `低`
+- 完全支持思考开关与思考等级的模型
   - Doubao 1.6 / Doubao 1.8 系列
   - Gemini 2.5 Flash / Gemini 3 Flash
   - Claude Claude Sonnet 3.7 / Claude Haiku 4.x / Claude Sonnet 4.x / Claude Opus 4.x
