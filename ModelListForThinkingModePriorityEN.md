@@ -1,4 +1,3 @@
-```markdown
 ## Overview
 - Some models support both Thinking Mode and Standard Mode simultaneously. You can switch between them by enabling the **Thinking Level** in the **Interface Settings**.
 - Setting different thinking levels (OFF/LOW/MEDIUM/HIGH) will affect the model's reasoning behavior, response time, and token consumption.
@@ -29,4 +28,3 @@ The `Thinking Level` configuration item can be found under **Model Management ->
 
 > [!TIP]
 > After enabling Thinking Mode, models typically disable adjustments to generation parameters such as `temperature` automatically to ensure the stability of the reasoning process.
-```
