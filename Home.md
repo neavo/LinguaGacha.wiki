@@ -15,8 +15,6 @@
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
   - [文本替换](Replacement)
-  - [补充翻译](IncrementalTranslation)
-  - [部分重翻](ReTranslation)
   - [姓名字段提取](NameFieldExtraction)
   - [MTool 优化器](MToolOptimizer)
 - 社区经验
@@ -35,8 +33,6 @@
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
   - [Text Replacement](ReplacementEN)
-  - [Incremental Translation](IncrementalTranslationEN)
-  - [Partial ReTranslation](ReTranslationEN)
   - [Name-Field Extraction](NameFieldExtractionEN)
   - [MTool Optimizer](MToolOptimizerEN)
 - Video Tutorial
