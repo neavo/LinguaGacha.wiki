@@ -1,53 +1,41 @@
-## 前言
-- 在阅读进阶教程系列之前，请认真阅读 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]，并实际跑通过翻译流程
+# CLI 模式 (命令行模式)
 
-## 概述
-- 直接运行在终端中，无需 GUI 支持的运行模式
-- 作为其中的一个工作环节，与 Web服务、自动化脚本 等第三方工作流进行集成
+LinguaGacha 支持在 CLI 模式下运行，适用于自动化或无头环境。
 
-## 重要提示
-- 如您计划通过集成 [LinguaGacha](https://github.com/neavo/LinguaGacha) 来对外提供服务，请遵循与一般使用一样的原则，即：
-  - 对于涉及任何商业行为或者商业收益的服务，请先与作者联系以获得授权！
-  - 对于不涉及任何商业行为或者商业收益的服务，请在服务页面的显要位置进行说明！
+## 参数说明
 
-## 基本用法
-- 格式
+| 参数 | 说明 |
+| :--- | :--- |
+| `--cli` | 启用 CLI 模式（**必选**） |
+| `--project` | `.lg` 工程文件路径（**必选**） |
+| `--create` | 创建新工程而不是加载现有工程 |
+| `--input` | 输入源目录或文件路径（当使用 `--create` 时**必选**） |
+| `--config` | 配置文件路径（可选） |
+| `--source_language` | 源语言代码（例如：JA, EN）（可选，将覆盖配置） |
+| `--target_language` | 目标语言代码（例如：ZH, EN）（可选，将覆盖配置） |
+
+## 使用示例
+
+### 创建新工程
+
+从源目录或文件创建一个新的 LinguaGacha 工程 (`.lg` 文件)。
+
+```bash
+LinguaGacha.exe --cli --create --input "C:\Games\MyGame\game" --project "C:\Projects\MyGame.lg"
 ```
-app.exe --cli [可选参数]
+
+### 运行翻译
+
+对现有工程运行翻译任务。
+
+```bash
+LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --config "config.json"
 ```
 
-- 示例
+### 覆盖语言设置
+
+您可以覆盖配置文件中指定的源语言和目标语言。
+
+```bash
+LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --source_language JA --target_language EN
 ```
-app.exe --cli
-```
-```
-app.exe --cli --config .\config.json --input_folder .\input_new --output_folder .\output_new --source_language JA --target_language EN
-```
-
-## 可选参数
-- `--input_folder`
-  - 输入文件夹路径
-  - 如未指定，则使用配置文件中的路径
-
-- `--output_folder`
-  - 输出文件夹路径
-  - 如未指定，则使用配置文件中的路径
-
-- `--source_language`
-  - 输入语言
-  - 如未指定，则使用配置文件中的设置
-  - 设置值的有效范围请参考 [BaseLanguage.py#L5](https://github.com/neavo/LinguaGacha/blob/7bbc934d608109692b800a4dea4b81b9adaf8b39/base/BaseLanguage.py#L5)
-
-- `--target_language`
-  - 输出语言
-  - 如未指定，则使用配置文件中的设置
-  - 设置值的有效范围请参考 [BaseLanguage.py#L5](https://github.com/neavo/LinguaGacha/blob/7bbc934d608109692b800a4dea4b81b9adaf8b39/base/BaseLanguage.py#L5)
-
-- `--config`
-  - 配置文件路径
-  - 如未指定，或者路径无效则使用默认的配置文件（即 `.\resource\config.json` 文件）
-  - 请避免手动编写或修改配置文件，在 `GUI` 下完成设置并生成配置文件是更为稳健的选择
-
-## 信息交互
-- 当前任务的工作进度将实时打印
-- 也可以通过读取输出文件夹下的 `.\cache\project.json` 文件获取更准确的进度信息
