@@ -13,29 +13,38 @@ LinguaGacha 支持在 CLI 模式下运行，适用于自动化或无头环境。
 | `--config` | 配置文件路径（可选） |
 | `--source_language` | 源语言代码（例如：JA, EN）（可选，将覆盖配置） |
 | `--target_language` | 目标语言代码（例如：ZH, EN）（可选，将覆盖配置） |
+| `--continue` / `--cont` | 继续翻译（当工程已有进度时为默认行为） |
+| `--reset` | 重置并从头开始翻译 |
+
+## 自动模式识别
+
+CLI 模式会自动根据工程状态决定翻译行为：
+1. **全新工程**：如果工程没有任何进度，默认以 `NEW` (全新翻译) 模式运行。
+2. **已有进度**：如果工程已存在翻译进度，默认以 `CONTINUE` (继续翻译) 模式运行。
+3. **手动覆盖**：您可以使用 `--reset` 强制重新开始，或使用 `--continue` 显式要求继续。
 
 ## 使用示例
 
-### 创建新工程
-
-从源目录或文件创建一个新的 LinguaGacha 工程 (`.lg` 文件)。
-
+### 创建新工程并开始翻译
+从源目录创建一个新的 LinguaGacha 工程并立即开始。
 ```bash
 LinguaGacha.exe --cli --create --input "C:\Games\MyGame\game" --project "C:\Projects\MyGame.lg"
 ```
 
-### 运行翻译
-
-对现有工程运行翻译任务。
-
+### 运行翻译（自动继续）
+对现有工程运行翻译任务。如果上次未完成，会自动从断点继续。
 ```bash
 LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --config "config.json"
 ```
 
+### 重置并重新翻译
+忽略现有进度，从头开始翻译任务。
+```bash
+LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --reset
+```
+
 ### 覆盖语言设置
-
 您可以覆盖配置文件中指定的源语言和目标语言。
-
 ```bash
 LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --source_language JA --target_language EN
 ```
