@@ -30,13 +30,21 @@
    - Set `Concurrent Tasks` to `32` `👈👈 Optional`
 - These configurations are one-time setup.
 
+## Create Project
+- Go to `Start Translation` page → Click `Select File` button → Choose the file or folder containing text to translate
+- In the dialog, select where to save the project file (`.lg` file`). It's recommended to save it in an easily accessible location
+- Click `Create` button and wait for the project creation to complete
+
 ## Start Translation
-- Copy text files to `input` folder in app directory
-- Go to `Start Translation` page → Click `Start`
-- Translated files will appear in `output` folder within minutes
+- After project creation, it will be automatically loaded
+- Click `Start` button to begin translation. With DeepSeek, translation usually completes within minutes
+- Translation progress is displayed in real-time on the interface
 - **Complete for subtitles/ebooks/markdown**
 
-## Load Translations (Games)
-- Copy translated `ManualTransFile.json` to game directory
+## Export and Load Translations (Games)
+- After translation is complete, click `Export` button to write translation results to files
+- Exported files are saved in the same directory as the project file (`.lg`), in a folder named `{ProjectName}_Translated`
+- If the folder already exists, the system automatically adds a timestamp suffix (e.g., `_20250203_143052`) to avoid overwriting previous exports
+- Copy the exported `ManualTransFile.json` to the game directory
 - Launch game via MTool → `Translation` tab → `Load Translation File` → Select the JSON
 - Translations will load automatically on subsequent game launches
