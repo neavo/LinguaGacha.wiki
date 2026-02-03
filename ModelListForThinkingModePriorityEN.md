@@ -11,10 +11,13 @@ The `Thinking Level` configuration item can be found under **Model Management ->
 
 ## Supported Models
 - Models that only support toggling Thinking Mode:
-  - GLM 4.5/4.6/4.7 series
+  - Kimi K2.5 Series
     - `LOW`, `MEDIUM`, `HIGH` - ON
     - `OFF` - OFF
-  - DeepSeek v3.1/v3.2 series
+  - GLM 4.5/4.6/4.7 Series
+    - `LOW`, `MEDIUM`, `HIGH` - ON
+    - `OFF` - OFF
+  - DeepSeek v3.1/v3.2 Series
     - `LOW`, `MEDIUM`, `HIGH` - ON
     - `OFF` - OFF
 - Models that only support specific thinking levels:
@@ -22,7 +25,7 @@ The `Thinking Level` configuration item can be found under **Model Management ->
     - `LOW`, `MEDIUM`, `HIGH` - Valid
     - `OFF` - Invalid
 - Fully supported models:
-  - Doubao 1.6 / Doubao 1.8 series
+  - Doubao 1.6 / Doubao 1.8 Series
   - Gemini 2.5 Flash / Gemini 3 Flash
   - Claude Sonnet 3.7 / Claude Haiku 4.x / Claude Sonnet 4.x / Claude Opus 4.x
 

@@ -2,7 +2,6 @@
 - 综合
   - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
   - [支持的文件格式](SupportedFileFormat)
-  - [Google Gemini 免费接口](GoogleGeminiFree)
   - [支持优先使用思考模式的模型列表](ModelListForThinkingModePriority)
   - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
@@ -17,6 +16,7 @@
   - [文本替换](Replacement)
   - [姓名字段提取](NameFieldExtraction)
   - [MTool 优化器](MToolOptimizer)
+  - [繁简转换](TSConversion)
 - 社区经验
   - [无复杂加密 kirikiri 引擎机翻笔记](https://github.com/neavo/LinguaGacha/discussions/181)
 
@@ -24,7 +24,6 @@
 - Overall
   - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [Supported File Format](SupportedFileFormatEN)
-  - [Google Gemini Free API](GoogleGeminiFreeEN)
   - [Model List For Thinking Mode Priority](ModelListForThinkingModePriorityEN)
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
@@ -35,5 +34,6 @@
   - [Text Replacement](ReplacementEN)
   - [Name-Field Extraction](NameFieldExtractionEN)
   - [MTool Optimizer](MToolOptimizerEN)
+  - [Traditional-Simplified Conversion](TSConversionEN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
