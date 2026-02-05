@@ -10,13 +10,13 @@
   - [火山引擎](VolcEngine)
   - [DeepSeek](DeepSeek)
 - 功能说明
-  - [命令行模式](CLIMode)
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
   - [文本替换](Replacement)
-  - [姓名字段提取](NameFieldExtraction)
   - [MTool 优化器](MToolOptimizer)
   - [繁简转换](TSConversion)
+  - [姓名字段提取](NameFieldExtraction)
+  - [命令行模式](CLIMode)
 - 社区经验
   - [无复杂加密 kirikiri 引擎机翻笔记](https://github.com/neavo/LinguaGacha/discussions/181)
 
@@ -28,12 +28,12 @@
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
 - Feature Description
-  - [CLI Mode](CLIModeEN)
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
   - [Text Replacement](ReplacementEN)
-  - [Name-Field Extraction](NameFieldExtractionEN)
   - [MTool Optimizer](MToolOptimizerEN)
   - [Traditional-Simplified Conversion](TSConversionEN)
+  - [Name-Field Extraction](NameFieldExtractionEN)
+  - [CLI Mode](CLIModeEN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)

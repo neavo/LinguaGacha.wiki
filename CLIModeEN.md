@@ -15,6 +15,14 @@ LinguaGacha supports running in CLI mode for automation scripts, batch processin
 | `--target_language` | Target language code (Optional, overrides config) |
 | `--continue` / `--cont` | Continue translation (Default behavior if progress exists) |
 | `--reset` | Reset and restart translation from scratch |
+| `--reset_failed` | Reset failed entries and continue translation |
+| `--glossary` | Path to glossary file (.json/.xlsx), effective for this run only |
+| `--pre_replacement` | Path to pre-translation replacement rules file, effective for this run only |
+| `--post_replacement` | Path to post-translation replacement rules file, effective for this run only |
+| `--text_preserve` | Path to text preservation rules file, effective for this run only |
+| `--text_preserve_mode` | Text preservation mode (`off`, `smart`, `custom`) |
+| `--custom_prompt_zh` | Path to custom Chinese prompt file (.txt), effective for this run only |
+| `--custom_prompt_en` | Path to custom English prompt file (.txt), effective for this run only |
 
 ### Supported Language Codes
 
@@ -37,6 +45,13 @@ The CLI mode automatically determines the translation behavior based on the proj
 1. **Fresh Project**: If the project has no progress, it defaults to `NEW` mode.
 2. **Existing Progress**: If the project already has translation progress, it defaults to `CONTINUE` mode.
 3. **Manual Override**: Use `--reset` to force a restart or `--continue` to explicitly request continuing.
+4. **Retry Failed**: Use `--reset_failed` to prioritize resetting entries with 'Failed' status, then run in CONTINUE mode.
+
+## Quality Control Rules
+
+Quality control rules imported via CLI arguments (e.g., `--glossary`, `--pre_replacement`) have the following characteristics:
+1. **Temporary**: These rules are effective **only** for the current CLI run and will **not** be saved to the project database.
+2. **Override**: Once external rules are specified, CLI will **disable** the project's built-in rules of the same type and use only the provided rule files.
 
 ## Usage Examples
 
