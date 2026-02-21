@@ -2,7 +2,7 @@
 - 综合
   - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
   - [支持的文件格式](SupportedFileFormat)
-  - [支持优先使用思考模式的模型列表](ModelListForThinkingModePriority)
+  - [支持思考等级设置的模型列表](ModelListForThinkingModePriority)
   - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
   - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
@@ -24,7 +24,7 @@
 - Overall
   - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [Supported File Format](SupportedFileFormatEN)
-  - [Model List For Thinking Mode Priority](ModelListForThinkingModePriorityEN)
+  - [Model List For Thinking Level](ModelListForThinkingModePriorityEN)
   - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
 - Feature Description
