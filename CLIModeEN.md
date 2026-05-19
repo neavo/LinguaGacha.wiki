@@ -1,316 +1,228 @@
 # CLI Mode
 
-LinguaGacha can run in CLI mode for automation scripts, batch processing, and headless environments.
-
-The CLI currently supports two task types:
-
-- `translation`: translation task, and the default task type. It is used when `--task` is omitted.
-- `analysis`: glossary / term analysis task, enabled explicitly with `--task analysis`.
+LinguaGacha CLI mode is designed for automation scripts, batch processing, and headless environments. The current CLI uses command-style entry points: choose `translate` or `analyze`, pass input files or folders, an output directory, and language options, then read the generated files from the output directory.
 
 ```mermaid
 flowchart TD
-    A["--cli"] --> B{"--task"}
-    B -->|omitted| C["translation"]
-    B -->|analysis| D["analysis"]
-    D --> E["Auto mode: NEW / CONTINUE / RESET"]
-    E --> F{"Final status"}
-    F -->|SUCCESS| G["Auto-import candidate terms"]
-    G --> H["Export glossary.json / glossary.xlsx"]
-    F -->|STOPPED| I["Exit code 2"]
-    F -->|FAILED| J["Exit code 1"]
-    H --> K["Exit code 0"]
+  A["Start CLI"] --> B{"Command"}
+  B -->|"translate"| C["Translate input files / folders"]
+  B -->|"analyze"| D["Analyze input files / folders"]
+  C --> E["Write translation output to --output-dir"]
+  D --> F["Write glossary.json / glossary.xlsx to --output-dir"]
+  C --> G["Write JSONL status events to stdout"]
+  D --> G
+  G --> H["Finish and return an exit code"]
 ```
 
-## Task Types
+## Launching
 
-| Task | Description |
+| Platform | Entry point |
 | :--- | :--- |
-| `translation` | Translation task. Default value. Used for translation item processing. |
-| `analysis` | Glossary / term analysis task. Extracts candidate terms and exports the final glossary after a successful run. |
+| Windows | `cli.exe` |
+| macOS | `LinguaGacha --cli` |
+| Linux | `LinguaGacha.AppImage --cli` |
 
-## Arguments
+Global options:
 
-### Shared arguments
-
-| Argument | Description |
+| Option | Description |
 | :--- | :--- |
-| `--cli` | Enable CLI mode. Required. |
-| `--task` | Task type. Valid values are `translation` and `analysis`. Default is `translation`. |
-| `--project` | Path to the `.lg` project file. Required. |
-| `--create` | Create a new project first, then continue with the CLI workflow. |
-| `--input` | Input file or input directory path. Required only when `--create` is used. |
-| `--config` | Path to the config file. Optional. If the file exists, it is loaded; otherwise the default config is used. |
-| `--source_language` | Source language code. Optional. Overrides the config value. Supports `ALL`. |
-| `--target_language` | Target language code. Optional. Overrides the config value. `ALL` is not supported. |
-| `--continue` | Explicitly continue the current task. If task progress already exists, the CLI may also continue automatically. |
-| `--reset` | Reset the current task and run again. The reset semantics differ between translation and analysis. |
-| `--reset_failed` | Reset failed work only, then continue. “Failed work” is defined differently for translation and analysis. |
+| `--help` | Show global help. |
+| `--version` | Show the version. |
 
-### Rule and prompt arguments
+Command help:
 
-| Argument | Description |
-| :--- | :--- |
-| `--glossary` | Import a glossary rule file. Supports `.json` / `.xlsx` only. Effective for this run only. |
-| `--pre_replacement` | Import a pre-translation replacement rule file. Supports `.json` / `.xlsx` only. Effective for this run only. |
-| `--post_replacement` | Import a post-translation replacement rule file. Supports `.json` / `.xlsx` only. Effective for this run only. |
-| `--text_preserve` | Import a text preservation rule file. Supports `.json` / `.xlsx` only. Effective for this run only. |
-| `--text_preserve_mode` | Text preservation mode. Valid values are `off`, `smart`, and `custom`. |
-| `--translation_custom_prompt` | Import a translation custom prompt text file. Effective for this run only. |
-| `--analysis_custom_prompt` | Import an analysis custom prompt text file. Effective for this run only. |
-| `--custom_prompt_zh` | Legacy translation prompt argument kept for compatibility. Prefer `--translation_custom_prompt`. |
-| `--custom_prompt_en` | Legacy translation prompt argument kept for compatibility. Prefer `--translation_custom_prompt`. |
-
-## Applicability and Behavior Differences
-
-### Argument applicability matrix
-
-| Argument | `translation` | `analysis` | Notes |
-| :--- | :---: | :---: | :--- |
-| `--task` | ✅ | ✅ | Defaults to `translation` when omitted. |
-| `--continue` / `--reset` / `--reset_failed` | ✅ | ✅ | Supported by both tasks, but mode detection differs. |
-| `--glossary` | ✅ | ⚠️ Not used by the current analysis prompt path | Analysis does not inject CLI glossary entries into the analysis prompt. |
-| `--pre_replacement` | ✅ | ⚠️ Not used by the current analysis prompt path | Currently translation-only in practice. |
-| `--post_replacement` | ✅ | ⚠️ Not used by the current analysis prompt path | Currently translation-only in practice. |
-| `--text_preserve` | ✅ | ⚠️ Not used by the current analysis prompt path | Currently translation-only in practice. |
-| `--text_preserve_mode` | ✅ | ⚠️ Not used by the current analysis prompt path | Currently translation-only in practice. |
-| `--translation_custom_prompt` | ✅ | ❌ | Read only by translation tasks. |
-| `--analysis_custom_prompt` | ❌ | ✅ | Read only by analysis tasks. |
-| `--custom_prompt_zh` | ✅ | ❌ | Legacy translation prompt argument. |
-| `--custom_prompt_en` | ✅ | ❌ | Legacy translation prompt argument. |
-
-### Temporary rules and prompt behavior
-
-CLI uses a temporary quality-rule snapshot for the current run, and that behavior differs from project rules in the GUI:
-
-- By default, it does not read the project's saved glossary, replacement rules, text preservation settings, or custom prompts.
-- Only the rules and prompts explicitly passed in the current CLI command are used for this run.
-- Nothing passed in by CLI is written back into the `.lg` project.
-
-You can think of it like this:
-
-```text
-CLI starts
-  |
-  +-- ignore project quality rules
-  |
-  +-- use only rules / prompts passed this time
-  |
-  +-- do not save them back to the project
+```bash
+cli.exe translate --help
+cli.exe analyze --help
 ```
 
-Important difference:
+## Commands
 
-- Translation tasks use the CLI glossary, replacement rules, text preservation, and translation prompts.
-- Analysis tasks currently read only the analysis template and `--analysis_custom_prompt`. They do not inject `--glossary`, `--pre_replacement`, `--post_replacement`, `--text_preserve`, or `--text_preserve_mode` into the analysis prompt.
+| Command | Purpose | Output location |
+| :--- | :--- | :--- |
+| `translate` | Translate text from the input files or folders. | `--output-dir` |
+| `analyze` | Extract candidate terms from the input files or folders and export a glossary. | `--output-dir` |
 
-### `--text_preserve_mode` combinations
+## Shared Options
 
-| Usage | Actual behavior |
-| :--- | :--- |
-| Only `--text_preserve` | Treated as `custom`. |
-| `--text_preserve_mode custom` + `--text_preserve` | Uses the custom text preservation rule file. |
-| `--text_preserve_mode smart` | Uses smart text preservation and does not allow `--text_preserve`. |
-| `--text_preserve_mode off` | Disables text preservation and does not allow `--text_preserve`. |
+Both `translate` and `analyze` require these options:
 
-### Translation prompt compatibility priority
+| Option | Required | Description |
+| :--- | :---: | :--- |
+| `--input <path>` | Yes | Input file or folder. Can be repeated; the provided order is preserved. |
+| `--output-dir <dir>` | Yes | Output directory. It is created automatically if it does not exist. |
+| `--source-language <code>` | Yes | Source language. Allows `ALL`. |
+| `--target-language <code>` | Yes | Translation language. Does not allow `ALL`. |
+| `--prompt <file>` | No | `.txt` custom prompt. `translate` uses it as the translation prompt; `analyze` uses it as the analysis prompt. |
 
-If multiple translation prompt arguments are passed together, the effective priority is:
+`--input` and resource files must already exist. `--output-dir` may be created by the CLI. Option names use hyphens, such as `--source-language`, not the old underscore form `--source_language`.
+
+## translate Options
+
+`translate` also supports these translation rule files:
+
+| Option | Format | Description |
+| :--- | :--- | :--- |
+| `--glossary <file>` | `.json` / `.xlsx` | Glossary used by this translation run. |
+| `--pre-replacement <file>` | `.json` / `.xlsx` | Pre-translation replacement rules used by this run. |
+| `--post-replacement <file>` | `.json` / `.xlsx` | Post-translation replacement rules used by this run. |
+| `--text-preserve <file>` | `.json` / `.xlsx` | Custom text-preservation rules used by this run. |
+
+These options are supported only by `translate`. Passing `--glossary`, `--pre-replacement`, `--post-replacement`, or `--text-preserve` to `analyze` is a usage error.
+
+## analyze Options
+
+`analyze` currently supports only the shared options and `--prompt`. After analysis finishes, it exports candidate terms to `--output-dir`:
 
 ```text
---translation_custom_prompt
-  > --custom_prompt_zh
-  > --custom_prompt_en
+glossary.json
+glossary.xlsx
 ```
 
 ## Language Codes
 
-| Code | Language | Code | Language |
-| :--- | :--- | :--- | :--- |
-| `ZH` | Chinese | `EN` | English |
-| `JA` | Japanese | `KO` | Korean |
-| `RU` | Russian | `AR` | Arabic |
-| `DE` | German | `FR` | French |
-| `PL` | Polish | `ES` | Spanish |
-| `IT` | Italian | `PT` | Portuguese |
-| `HU` | Hungarian | `TR` | Turkish |
-| `TH` | Thai | `ID` | Indonesian |
-| `VI` | Vietnamese |  |  |
+| Code | Language | Source | Translation |
+| :--- | :--- | :---: | :---: |
+| `ALL` | All / disable source-language filtering | Yes | No |
+| `ZH` | Chinese | Yes | Yes |
+| `ZH-HANT` | Traditional Chinese | No | Yes |
+| `EN` | English | Yes | Yes |
+| `JA` | Japanese | Yes | Yes |
+| `KO` | Korean | Yes | Yes |
+| `RU` | Russian | Yes | Yes |
+| `AR` | Arabic | Yes | Yes |
+| `DE` | German | Yes | Yes |
+| `FR` | French | Yes | Yes |
+| `PL` | Polish | Yes | Yes |
+| `ES` | Spanish | Yes | Yes |
+| `IT` | Italian | Yes | Yes |
+| `PT` | Portuguese | Yes | Yes |
+| `HU` | Hungarian | Yes | Yes |
+| `TR` | Turkish | Yes | Yes |
+| `TH` | Thai | Yes | Yes |
+| `ID` | Indonesian | Yes | Yes |
+| `VI` | Vietnamese | Yes | Yes |
 
-### What `ALL` Means
+Language codes are case-insensitive and are normalized to uppercase. `--source-language ALL` disables source-language filtering. `--target-language ALL` is rejected.
 
-- `ALL` is supported only by `--source_language`.
-- `--source_language ALL` disables source-language filtering.
-- After that, items will not be skipped just because they do not match a specific source language.
-- `--target_language ALL` causes an error and the program exits.
+## Rule and Prompt Behavior
 
-## Automatic Mode Detection
-
-### Translation task
-
-The CLI chooses the translation mode from the current project state:
-
-1. If the project has no translation progress, it runs as `NEW`.
-2. If the project already has translation progress, it runs as `CONTINUE`.
-3. If `--reset` is used, it rebuilds translation items first and then runs as `NEW`.
-4. If `--reset_failed` is used, it resets failed translation items first and then runs as `CONTINUE`.
-
-### Analysis task
-
-The CLI chooses the analysis mode from the current analysis progress snapshot:
-
-1. If the project has no analysis progress, it runs as `NEW`.
-2. If the project already has analysis progress, it runs as `CONTINUE`.
-3. If `--reset` is used, it runs as `RESET` to rebuild the analysis corpus.
-4. If `--reset_failed` is used, it resets failed analysis checkpoints first and then runs as `CONTINUE`.
-5. If `--continue` is used, it explicitly runs as `CONTINUE`.
-
-### Prefilter recalculation
-
-If the CLI overrides source language, target language, or related filtering options, it recalculates project prefilter results before the task starts so the skip states match the current arguments.
-
-- Translation tasks use the translation-side prefilter recalculation path.
-- Analysis tasks use the analysis-side prefilter recalculation path, with internal reasons labeled as `cli_analysis` or `cli_analysis_reset`.
-
-## Analysis Results and Output Files
-
-When `--task analysis` finishes successfully, the CLI automatically performs the following finalization steps:
-
-1. Import candidate terms into the formal glossary.
-2. Create a `<project_name>_glossary/` directory next to the project file.
-3. Export the final glossary to these two files:
-   - `glossary.json`
-   - `glossary.xlsx`
-
-For example, if the project file is:
+The CLI uses only the rule and prompt files explicitly passed in the current command. When no resource file is passed, the application uses its default behavior.
 
 ```text
-C:\Projects\MyGame.lg
-```
-
-the default export directory will be:
-
-```text
-C:\Projects\MyGame_glossary\
-```
-
-and the exported files will be:
-
-```text
-C:\Projects\MyGame_glossary\glossary.json
-C:\Projects\MyGame_glossary\glossary.xlsx
+CLI starts
+  |
+  +-- validate input paths and resource files
+  |
+  +-- run translate or analyze
+  |
+  +-- export output to --output-dir
 ```
 
 Notes:
 
-- The final glossary is exported only when the analysis task ends with success.
-- Stopped or failed analysis runs do not produce the final exported files.
-- Cases such as “no analyzable items”, which do not reach the normal DONE finalization path, also exit as failures.
+- Resources apply only to the current CLI run.
+- The CLI does not open the output folder automatically.
+- Commands always run a full task. The current command-line interface does not expose continue, reset, or retry-failed options.
 
-## Exit Codes
+## stdout JSONL Status
+
+When a job is running, stdout contains only one compact JSON object per line, which is intended for scripts. Event types are fixed:
+
+| Event | Description |
+| :--- | :--- |
+| `started` | The command has started. |
+| `progress` | Task progress changed. |
+| `finished` | The command finished. Both success and failure use this event. |
+
+Example:
+
+```jsonl
+{"type":"started","command":"translate","timestamp":"2026-05-19T10:00:00.000Z"}
+{"type":"progress","command":"translate","status":"running","timestamp":"2026-05-19T10:00:01.000Z","stats":{"total":120,"skipped":0,"failed":0,"completed":40,"pending":80,"percent":33.33333333333333}}
+{"type":"finished","command":"translate","status":"done","timestamp":"2026-05-19T10:00:10.000Z"}
+```
+
+`progress.stats` fields:
+
+| Field | Description |
+| :--- | :--- |
+| `total` | Total work items. |
+| `skipped` | Skipped items. |
+| `failed` | Failed items. |
+| `completed` | Completed items. |
+| `pending` | Remaining items. |
+| `percent` | Completion percentage as a number, without a percent sign. |
+
+On failure, `finished` includes `error.message`:
+
+```jsonl
+{"type":"finished","command":"analyze","status":"error","timestamp":"2026-05-19T10:00:10.000Z","error":{"message":"Analysis task failed"}}
+```
+
+## stderr and Exit Codes
 
 | Exit code | Meaning |
 | :--- | :--- |
-| `0` | Success |
-| `1` | Failure |
-| `2` | Stopped |
+| `0` | Success, or help / version displayed successfully. |
+| `1` | Runtime error, such as missing input files, task failure, or export failure. |
+| `2` | Usage error, such as an unknown command, missing required option, unsupported extension, or a translation-only option passed to `analyze`. |
+
+stderr is used for usage errors, help echoes on usage errors, and runtime errors. During jobs, stdout remains parseable JSONL status output.
 
 ## Examples
 
-### Create a New Project and Start Translation Immediately
+### Translate a Folder
 
 ```bash
-LinguaGacha.exe --cli --create --input "C:\Games\MyGame\game" --project "C:\Projects\MyGame.lg"
+cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH
 ```
 
-### Run Translation on an Existing Project
+### Translate Multiple Inputs
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --config "C:\Config\config.json"
+cli.exe translate --input "C:\Games\MyGame\script1.txt" --input "C:\Games\MyGame\script2.txt" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH
 ```
 
-### Reset and Restart Translation from Scratch
+### Translate with External Rules
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --reset
+cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH --prompt "C:\Rules\translation-prompt.txt" --glossary "C:\Rules\glossary.xlsx" --pre-replacement "C:\Rules\pre.json" --post-replacement "C:\Rules\post.json" --text-preserve "C:\Rules\preserve.xlsx"
 ```
 
-### Retry Failed Translation Items Only
+### Analyze Terms
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --reset_failed
+cli.exe analyze --input "C:\Games\MyGame\game" --output-dir "C:\Output\Glossary" --source-language JA --target-language ZH
 ```
 
-### Override Language Settings for Translation
+### Analyze Terms with a Custom Prompt
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --source_language JA --target_language ZH
+cli.exe analyze --input "C:\Games\MyGame\game" --output-dir "C:\Output\Glossary" --source-language ALL --target-language ZH --prompt "C:\Rules\analysis-prompt.txt"
 ```
 
-### Disable Source-Language Filtering for Translation
+### macOS Example
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --source_language ALL --target_language ZH
+LinguaGacha --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
 ```
 
-### Import Temporary Glossary and Replacement Rules for Translation
+### Linux Example
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --glossary "C:\Rules\glossary.xlsx" --pre_replacement "C:\Rules\pre.json" --post_replacement "C:\Rules\post.json"
+LinguaGacha.AppImage --cli analyze --input ./game --output-dir ./glossary --source-language JA --target-language ZH
 ```
 
-### Use Smart Text Preservation for Translation
+## Common Errors
 
-```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --text_preserve_mode smart
-```
-
-### Use Custom Text Preservation for Translation
-
-```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --text_preserve "C:\Rules\preserve.json"
-```
-
-### Import a Translation Prompt for This Run
-
-```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --translation_custom_prompt "C:\Prompt\translation.txt"
-```
-
-### Run Analysis on an Existing Project
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg"
-```
-
-### Create a New Project and Run Analysis Immediately
-
-```bash
-LinguaGacha.exe --cli --task analysis --create --input "C:\Games\MyGame\game" --project "C:\Projects\MyGame.lg"
-```
-
-### Reset and Restart Analysis from Scratch
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg" --reset
-```
-
-### Retry Failed Analysis Checkpoints Only
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg" --reset_failed
-```
-
-### Import an Analysis Prompt for This Run
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg" --analysis_custom_prompt "C:\Prompt\analysis.txt"
-```
-
-## Notes
-
-- The program exits with an error if `--project` does not exist.
-- The program exits with an error if `--create` is used without `--input` or `--project`.
-- The program exits with an error if a language code is invalid.
-- The program exits with an error if a rule file does not exist, uses an unsupported extension, or cannot be read.
-- `--target_language` does not support `ALL`.
-- The current analysis task does not inject CLI glossary, replacement rules, or text preservation rules into the analysis prompt.
+| Case | Result |
+| :--- | :--- |
+| No command is passed | Global help is shown; exit code `0`. |
+| Command is not `translate` or `analyze` | Usage error; exit code `2`. |
+| Missing `--input`, `--output-dir`, `--source-language`, or `--target-language` | Usage error; exit code `2`. |
+| `--prompt` is not a `.txt` file | Usage error; exit code `2`. |
+| Rule file is not `.json` or `.xlsx` | Usage error; exit code `2`. |
+| `analyze` receives translation-only rule options | Usage error; exit code `2`. |
+| Input path or resource file does not exist | Runtime error; exit code `1`. |
+| Task execution fails | Runtime error; exit code `1`. |

@@ -4,4 +4,5 @@
 - 打开 [充值 页面](https://platform.deepseek.com/top_up)，充值合适的费用；
 
 ## 设置应用
-- `接口管理` - `DeepSeek`，将生成的 Key 填入
+- `接口管理` - `DeepSeek` - `基础设置`，将生成的 Key 填入
+- `接口管理` - `DeepSeek` - `基础设置` - `模型标识` - `获取`，选择 `deepseek-v4-flash`

@@ -4,28 +4,28 @@
 - Setting different thinking levels (OFF/LOW/MEDIUM/HIGH) will affect the model's thinking behavior, response time, and Token consumption
 
 ## API Settings
-In **Model Management -> Basic Settings**, you can find the `Thinking Level` configuration item
-- **OFF**: Disable the thinking feature and use the standard response mode
-- **LOW**: Enable thinking, allocate a smaller Token budget (e.g., 1024 Tokens), suitable for simple logic or saving consumption
-- **MEDIUM**: Allocate a medium Token budget (e.g., 1536 Tokens), balancing translation quality and speed
-- **HIGH**: Allocate the maximum Token budget (e.g., 2048 Tokens or higher), suitable for complex semantic understanding and rare topics
+- In **Model Management -> Basic Settings**, you can find the `Thinking Level` configuration item
+  - **OFF**: Disable the thinking feature and use the standard response mode
+  - **LOW**: Enable thinking and allocate a smaller Token budget, suitable for simple logic or saving consumption
+  - **MEDIUM**: Allocate a medium Token budget, balancing translation quality and speed
+  - **HIGH**: Allocate a higher Token budget, suitable for complex semantic understanding and rare topics
+- The **Model ID** must be set correctly for the thinking level configuration to take effect
 
 ## Supported Models
-- Models that only support the thinking toggle
-  - GLM series
-    - `LOW` `MEDIUM` `HIGH` - ON
-    - `OFF` - OFF
-  - Kimi series
-    - `LOW` `MEDIUM` `HIGH` - ON
-    - `OFF` - OFF
-  - DeepSeek series
-    - `LOW` `MEDIUM` `HIGH` - ON
-    - `OFF` - OFF
-- Models that only support thinking levels
-  - Gemini 2.5 Pro / Gemini 3 Pro / Gemini 3.1 Pro
-    - `HIGH` - Takes effect normally
-    - `OFF` `LOW` `MEDIUM` - Equivalent to `LOW`
-- Models that fully support both thinking toggle and thinking levels
-  - doubao-seed-1.6 / doubao-seed-1.8 / doubao-seed-2.0 series
-  - Gemini 2.5 Flash / Gemini 3 Flash
-  - Claude Sonnet 3.7 / Claude Haiku 4.x / Claude Sonnet 4.x / Claude Opus 4.x
+
+| Model | `OFF` | `LOW` | `MEDIUM` | `HIGH` |
+| --- | --- | --- | --- | --- |
+| GLM series | Off | On | On | On |
+| Kimi series | Off | On | On | On |
+| DeepSeek series | Off | On | On | On |
+| Mimo-v2 series | Off | On | On | On |
+| Qwen-3.5 series | Off | On | On | On |
+| GPT-5 series | none | low | medium | high |
+| Doubao series | minimal | low | medium | high |
+| Gemini 2.5 Pro | 128 Tokens | 384 Tokens | 768 Tokens | 1024 Tokens |
+| Gemini 2.5 Flash | 0 Tokens | 384 Tokens | 768 Tokens | 1024 Tokens |
+| Gemini 2.5 Flash Lite | 0 Tokens | 512 Tokens | 768 Tokens | 1024 Tokens |
+| Gemini 3 Pro | Low | Low | Low | High |
+| Gemini 3.1 Pro | Low | Low | Medium | High |
+| Gemini 3 Flash / Gemini 3.1 Flash | minimal | low | medium | high |
+| Claude Sonnet 3.7 / Claude Haiku 4.x / Claude Sonnet 4.x / Claude Opus 4.x | Off | 1024 Tokens | 1536 Tokens | 2048 Tokens |

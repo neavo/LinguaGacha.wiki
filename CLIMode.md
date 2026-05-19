@@ -1,316 +1,228 @@
 # CLI 模式
 
-LinguaGacha 支持以 CLI 模式运行，适合自动化脚本、批量处理和无头环境。
-
-当前 CLI 支持两类任务：
-
-- `translation`：翻译任务，默认任务类型。省略 `--task` 时会自动使用它。
-- `analysis`：术语分析任务，需要显式传入 `--task analysis`。
+LinguaGacha 的 CLI 模式面向自动化脚本、批量处理和无头环境。当前 CLI 使用命令式入口：选择 `translate` 或 `analyze`，传入文件 / 目录、输出目录和语言参数，任务完成后从输出目录读取产物。
 
 ```mermaid
 flowchart TD
-    A["--cli"] --> B{"--task"}
-    B -->|省略| C["translation"]
-    B -->|analysis| D["analysis"]
-    D --> E["自动判定模式: NEW / CONTINUE / RESET"]
-    E --> F{"最终状态"}
-    F -->|SUCCESS| G["自动导入候选术语"]
-    G --> H["导出 glossary.json / glossary.xlsx"]
-    F -->|STOPPED| I["退出码 2"]
-    F -->|FAILED| J["退出码 1"]
-    H --> K["退出码 0"]
+  A["启动 CLI"] --> B{"命令"}
+  B -->|"translate"| C["翻译输入文件 / 目录"]
+  B -->|"analyze"| D["分析输入文件 / 目录"]
+  C --> E["输出翻译产物到 --output-dir"]
+  D --> F["输出 glossary.json / glossary.xlsx 到 --output-dir"]
+  C --> G["stdout 输出 JSONL 状态"]
+  D --> G
+  G --> H["命令结束并返回退出码"]
 ```
 
-## Task 类型
+## 启动方式
 
-| Task | 说明 |
+| 平台 | 命令入口 |
 | :--- | :--- |
-| `translation` | 翻译任务。默认值。用于翻译条目处理。 |
-| `analysis` | 术语分析任务。用于抽取候选术语并在成功后导出最终术语表。 |
+| Windows | `cli.exe` |
+| macOS | `LinguaGacha --cli` |
+| Linux | `LinguaGacha.AppImage --cli` |
 
-## 参数说明
-
-### 通用参数
+全局参数：
 
 | 参数 | 说明 |
 | :--- | :--- |
-| `--cli` | 启用 CLI 模式。必填。 |
-| `--task` | 任务类型，可选值为 `translation` / `analysis`。默认值为 `translation`。 |
-| `--project` | `.lg` 工程文件路径。必填。 |
-| `--create` | 先创建新工程，再继续执行后续 CLI 流程。 |
-| `--input` | 输入文件或输入目录路径。仅在使用 `--create` 时必填。 |
-| `--config` | 配置文件路径。可选。文件存在时读取该配置，否则回退到默认配置。 |
-| `--source_language` | 原文语言代码。可选，会覆盖配置中的原文语言。支持 `ALL`。 |
-| `--target_language` | 译文语言代码。可选，会覆盖配置中的译文语言。不支持 `ALL`。 |
-| `--continue` | 显式继续当前任务。若未显式指定而工程已有相应进度，也可能自动续跑。 |
-| `--reset` | 重置当前任务后重新运行。翻译与分析的重置语义不同，见下文。 |
-| `--reset_failed` | 只重置失败项后继续运行。翻译与分析的失败项定义不同，见下文。 |
+| `--help` | 显示全局帮助。 |
+| `--version` | 显示版本号。 |
 
-### 规则与提示词参数
+命令级帮助：
 
-| 参数 | 说明 |
-| :--- | :--- |
-| `--glossary` | 导入术语表规则文件。仅支持 `.json` / `.xlsx`。仅本次运行有效。 |
-| `--pre_replacement` | 导入译前替换规则文件。仅支持 `.json` / `.xlsx`。仅本次运行有效。 |
-| `--post_replacement` | 导入译后替换规则文件。仅支持 `.json` / `.xlsx`。仅本次运行有效。 |
-| `--text_preserve` | 导入文本保留规则文件。仅支持 `.json` / `.xlsx`。仅本次运行有效。 |
-| `--text_preserve_mode` | 文本保留模式，可选值为 `off`、`smart`、`custom`。 |
-| `--translation_custom_prompt` | 导入翻译自定义提示词文本文件。仅本次运行有效。 |
-| `--analysis_custom_prompt` | 导入分析自定义提示词文本文件。仅本次运行有效。 |
-| `--custom_prompt_zh` | 已兼容保留的旧版翻译提示词参数。建议改用 `--translation_custom_prompt`。 |
-| `--custom_prompt_en` | 已兼容保留的旧版翻译提示词参数。建议改用 `--translation_custom_prompt`。 |
-
-## 参数适用性与行为差异
-
-### 参数适用性矩阵
-
-| 参数 | `translation` | `analysis` | 说明 |
-| :--- | :---: | :---: | :--- |
-| `--task` | ✅ | ✅ | 省略时默认走 `translation`。 |
-| `--continue` / `--reset` / `--reset_failed` | ✅ | ✅ | 两类任务都支持，但模式判定逻辑不同。 |
-| `--glossary` | ✅ | ⚠️ 当前不参与分析提示词生成 | 分析链路不会把 CLI 术语表拼进分析提示词。 |
-| `--pre_replacement` | ✅ | ⚠️ 当前不参与分析提示词生成 | 当前仅影响翻译链路。 |
-| `--post_replacement` | ✅ | ⚠️ 当前不参与分析提示词生成 | 当前仅影响翻译链路。 |
-| `--text_preserve` | ✅ | ⚠️ 当前不参与分析提示词生成 | 当前仅影响翻译链路。 |
-| `--text_preserve_mode` | ✅ | ⚠️ 当前不参与分析提示词生成 | 当前仅影响翻译链路。 |
-| `--translation_custom_prompt` | ✅ | ❌ | 仅翻译任务读取。 |
-| `--analysis_custom_prompt` | ❌ | ✅ | 仅分析任务读取。 |
-| `--custom_prompt_zh` | ✅ | ❌ | 旧版翻译提示词参数。 |
-| `--custom_prompt_en` | ✅ | ❌ | 旧版翻译提示词参数。 |
-
-### 临时规则与提示词行为
-
-CLI 使用的是“本次运行专用”的临时质量规则快照，行为和 GUI 工程内规则不同：
-
-- 默认不读取工程里保存的术语表、替换规则、文本保留、自定义提示词。
-- 只有本次命令行显式传入的规则和提示词会进入本次运行上下文。
-- CLI 传入的内容只在本次运行有效，不会写回 `.lg` 工程。
-
-可以把它理解成这样：
-
-```text
-CLI 启动
-  |
-  +-- 不用工程里原有质量规则
-  |
-  +-- 只用这次命令行传入的规则 / 提示词
-  |
-  +-- 本次运行结束后不保存回工程
+```bash
+cli.exe translate --help
+cli.exe analyze --help
 ```
 
-其中需要特别注意：
+## 命令总览
 
-- 翻译任务会使用 CLI 传入的术语表、替换规则、文本保留和翻译提示词。
-- 分析任务当前只会读取分析模板和 `--analysis_custom_prompt`，不会把 `--glossary`、`--pre_replacement`、`--post_replacement`、`--text_preserve`、`--text_preserve_mode` 拼进分析提示词。
+| 命令 | 用途 | 产物位置 |
+| :--- | :--- | :--- |
+| `translate` | 翻译输入文件 / 目录中的文本。 | `--output-dir` |
+| `analyze` | 从输入文件 / 目录中抽取术语候选并导出术语表。 | `--output-dir` |
 
-### `--text_preserve_mode` 组合规则
+## 通用参数
 
-| 写法 | 实际行为 |
-| :--- | :--- |
-| 只传 `--text_preserve` | 等价于 `custom`。 |
-| `--text_preserve_mode custom` + `--text_preserve` | 使用自定义文本保留规则文件。 |
-| `--text_preserve_mode smart` | 使用智能文本保留，不允许再传 `--text_preserve`。 |
-| `--text_preserve_mode off` | 关闭文本保留，不允许再传 `--text_preserve`。 |
+`translate` 和 `analyze` 都需要这些参数：
 
-### 翻译提示词兼容参数优先级
+| 参数 | 必填 | 说明 |
+| :--- | :---: | :--- |
+| `--input <路径>` | 是 | 输入文件或目录；可重复传入多次，顺序会被保留。 |
+| `--output-dir <目录>` | 是 | 输出目录；不存在时会自动创建。 |
+| `--source-language <语言码>` | 是 | 原文语言；允许 `ALL`。 |
+| `--target-language <语言码>` | 是 | 译文语言；不允许 `ALL`。 |
+| `--prompt <文件>` | 否 | `.txt` 自定义提示词；`translate` 写入翻译提示词，`analyze` 写入分析提示词。 |
 
-当你同时传了多个翻译提示词参数时，实际优先级是：
+`--input` 和资源文件必须真实存在；`--output-dir` 可以不存在。参数名使用短横线写法，例如 `--source-language`，不是旧版的 `--source_language`。
+
+## translate 参数
+
+`translate` 额外支持这些翻译规则文件：
+
+| 参数 | 格式 | 说明 |
+| :--- | :--- | :--- |
+| `--glossary <文件>` | `.json` / `.xlsx` | 本次翻译使用的术语表。 |
+| `--pre-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译前替换规则。 |
+| `--post-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译后替换规则。 |
+| `--text-preserve <文件>` | `.json` / `.xlsx` | 本次翻译使用的自定义文本保护规则。 |
+
+这些参数只支持 `translate`。如果把 `--glossary`、`--pre-replacement`、`--post-replacement` 或 `--text-preserve` 传给 `analyze`，CLI 会按参数错误退出。
+
+## analyze 参数
+
+`analyze` 当前只支持通用参数和 `--prompt`。分析完成后会把候选术语导出到 `--output-dir`，产物为：
 
 ```text
---translation_custom_prompt
-  > --custom_prompt_zh
-  > --custom_prompt_en
+glossary.json
+glossary.xlsx
 ```
 
 ## 语言代码
 
-| 代码 | 语言 | 代码 | 语言 |
-| :--- | :--- | :--- | :--- |
-| `ZH` | 中文 | `EN` | 英文 |
-| `JA` | 日文 | `KO` | 韩文 |
-| `RU` | 俄文 | `AR` | 阿拉伯文 |
-| `DE` | 德文 | `FR` | 法文 |
-| `PL` | 波兰文 | `ES` | 西班牙文 |
-| `IT` | 意大利文 | `PT` | 葡萄牙文 |
-| `HU` | 匈牙利文 | `TR` | 土耳其文 |
-| `TH` | 泰文 | `ID` | 印尼文 |
-| `VI` | 越南文 |  |  |
+| 代码 | 语言 | 可作原文 | 可作译文 |
+| :--- | :--- | :---: | :---: |
+| `ALL` | 全部 / 不过滤原文语言 | 是 | 否 |
+| `ZH` | 中文 | 是 | 是 |
+| `ZH-HANT` | 中文（繁体） | 否 | 是 |
+| `EN` | 英文 | 是 | 是 |
+| `JA` | 日文 | 是 | 是 |
+| `KO` | 韩文 | 是 | 是 |
+| `RU` | 俄文 | 是 | 是 |
+| `AR` | 阿拉伯文 | 是 | 是 |
+| `DE` | 德文 | 是 | 是 |
+| `FR` | 法文 | 是 | 是 |
+| `PL` | 波兰文 | 是 | 是 |
+| `ES` | 西班牙文 | 是 | 是 |
+| `IT` | 意大利文 | 是 | 是 |
+| `PT` | 葡萄牙文 | 是 | 是 |
+| `HU` | 匈牙利文 | 是 | 是 |
+| `TR` | 土耳其文 | 是 | 是 |
+| `TH` | 泰文 | 是 | 是 |
+| `ID` | 印尼文 | 是 | 是 |
+| `VI` | 越南文 | 是 | 是 |
 
-### `ALL` 的含义
+语言码大小写不敏感，CLI 会归一化为大写。`--source-language ALL` 表示关闭原文语言过滤；`--target-language ALL` 会报错。
 
-- `ALL` 只支持 `--source_language`。
-- `--source_language ALL` 表示关闭原文语言过滤。
-- 关闭后，条目不会再因为“不是目标原文语言”而被标记为跳过。
-- `--target_language ALL` 会直接报错并退出。
+## 规则与提示词行为
 
-## 自动模式识别
-
-### 翻译任务
-
-CLI 会按工程当前状态自动选择翻译模式：
-
-1. 工程还没有翻译进度时，默认按 `NEW` 运行。
-2. 工程已经有翻译进度时，默认按 `CONTINUE` 运行。
-3. 使用 `--reset` 时，会先重建翻译条目，再按 `NEW` 运行。
-4. 使用 `--reset_failed` 时，会先重置失败翻译条目，再按 `CONTINUE` 运行。
-
-### 分析任务
-
-CLI 会按分析进度快照自动选择分析模式：
-
-1. 工程还没有分析进度时，默认按 `NEW` 运行。
-2. 工程已经有分析进度时，默认按 `CONTINUE` 运行。
-3. 使用 `--reset` 时，会按 `RESET` 运行，重新构建分析语料。
-4. 使用 `--reset_failed` 时，会先重置失败的 analysis checkpoint，再按 `CONTINUE` 运行。
-5. 使用 `--continue` 时，会显式按 `CONTINUE` 运行。
-
-### 预过滤重算
-
-如果 CLI 覆盖了原文语言、译文语言或相关过滤配置，启动任务前会重新计算工程预过滤结果，让本次运行的跳过状态和当前参数保持一致。
-
-- 翻译任务会使用翻译口径的预过滤重算。
-- 分析任务会使用分析口径的预过滤重算，内部原因会标记为 `cli_analysis` 或 `cli_analysis_reset`。
-
-## 分析任务结果与产物
-
-当 `--task analysis` 成功完成时，CLI 会自动执行以下收尾流程：
-
-1. 把候选术语导入正式术语表。
-2. 在工程同目录下创建 `<工程名>_glossary/` 目录。
-3. 导出最终术语表到以下两个文件：
-   - `glossary.json`
-   - `glossary.xlsx`
-
-例如，工程文件是：
+CLI 只使用本次命令显式传入的规则和提示词文件。没有传入时，就使用应用默认行为。
 
 ```text
-C:\Projects\MyGame.lg
-```
-
-则默认导出目录为：
-
-```text
-C:\Projects\MyGame_glossary\
-```
-
-导出文件为：
-
-```text
-C:\Projects\MyGame_glossary\glossary.json
-C:\Projects\MyGame_glossary\glossary.xlsx
+CLI 启动
+  |
+  +-- 校验输入路径和资源文件
+  |
+  +-- 运行 translate 或 analyze
+  |
+  +-- 导出产物到 --output-dir
 ```
 
 注意：
 
-- 只有分析任务最终状态为成功时，才会自动导出最终术语表。
-- 分析任务停止或失败时，不会产出最终导出文件。
-- “无可分析条目”这类不会进入正常 DONE 收尾的场景，也会按失败退出。
+- 资源只在本次 CLI 运行中生效。
+- CLI 不会自动打开输出目录。
+- 命令总是以全量任务运行；当前命令行接口不提供继续、重置或只重试失败项的参数。
 
-## 退出码
+## stdout JSONL 状态
+
+执行 job 时，stdout 只输出一行一个 JSON 的状态事件，方便脚本解析。事件类型固定为：
+
+| 事件 | 说明 |
+| :--- | :--- |
+| `started` | 命令已开始。 |
+| `progress` | 任务进度更新。 |
+| `finished` | 命令结束；成功或失败都会输出。 |
+
+示例：
+
+```jsonl
+{"type":"started","command":"translate","timestamp":"2026-05-19T10:00:00.000Z"}
+{"type":"progress","command":"translate","status":"running","timestamp":"2026-05-19T10:00:01.000Z","stats":{"total":120,"skipped":0,"failed":0,"completed":40,"pending":80,"percent":33.33333333333333}}
+{"type":"finished","command":"translate","status":"done","timestamp":"2026-05-19T10:00:10.000Z"}
+```
+
+`progress.stats` 字段：
+
+| 字段 | 说明 |
+| :--- | :--- |
+| `total` | 总任务量。 |
+| `skipped` | 跳过数量。 |
+| `failed` | 失败数量。 |
+| `completed` | 已完成数量。 |
+| `pending` | 待处理数量。 |
+| `percent` | 完成百分比，数字类型，不带百分号。 |
+
+失败时 `finished` 会带 `error.message`：
+
+```jsonl
+{"type":"finished","command":"analyze","status":"error","timestamp":"2026-05-19T10:00:10.000Z","error":{"message":"Analysis task failed"}}
+```
+
+## stderr 与退出码
 
 | 退出码 | 含义 |
 | :--- | :--- |
-| `0` | 成功 |
-| `1` | 失败 |
-| `2` | 停止 |
+| `0` | 成功，或成功显示帮助 / 版本。 |
+| `1` | 运行期错误，例如输入文件不存在、任务失败或导出失败。 |
+| `2` | 参数错误，例如未知命令、缺少必填参数、扩展名不支持或把翻译专属参数传给 `analyze`。 |
+
+stderr 用于输出参数错误、帮助回显和运行期错误。执行任务时，stdout 保持为可解析的 JSONL 状态输出。
 
 ## 使用示例
 
-### 创建新工程并立即开始翻译
+### 翻译目录
 
 ```bash
-LinguaGacha.exe --cli --create --input "C:\Games\MyGame\game" --project "C:\Projects\MyGame.lg"
+cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH
 ```
 
-### 对现有工程运行翻译
+### 翻译多个输入
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --config "C:\Config\config.json"
+cli.exe translate --input "C:\Games\MyGame\script1.txt" --input "C:\Games\MyGame\script2.txt" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH
 ```
 
-### 翻译任务重置后从头重跑
+### 翻译并使用外部规则
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --reset
+cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH --prompt "C:\Rules\translation-prompt.txt" --glossary "C:\Rules\glossary.xlsx" --pre-replacement "C:\Rules\pre.json" --post-replacement "C:\Rules\post.json" --text-preserve "C:\Rules\preserve.xlsx"
 ```
 
-### 翻译任务只重试失败条目
+### 分析术语
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --reset_failed
+cli.exe analyze --input "C:\Games\MyGame\game" --output-dir "C:\Output\Glossary" --source-language JA --target-language ZH
 ```
 
-### 翻译任务覆盖语言设置
+### 分析术语并使用自定义提示词
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --source_language JA --target_language ZH
+cli.exe analyze --input "C:\Games\MyGame\game" --output-dir "C:\Output\Glossary" --source-language ALL --target-language ZH --prompt "C:\Rules\analysis-prompt.txt"
 ```
 
-### 翻译任务关闭原文语言过滤
+### macOS 示例
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --source_language ALL --target_language ZH
+LinguaGacha --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
 ```
 
-### 翻译任务导入临时术语表和替换规则
+### Linux 示例
 
 ```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --glossary "C:\Rules\glossary.xlsx" --pre_replacement "C:\Rules\pre.json" --post_replacement "C:\Rules\post.json"
+LinguaGacha.AppImage --cli analyze --input ./game --output-dir ./glossary --source-language JA --target-language ZH
 ```
 
-### 翻译任务使用智能文本保留
+## 常见错误
 
-```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --text_preserve_mode smart
-```
-
-### 翻译任务使用自定义文本保留
-
-```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --text_preserve "C:\Rules\preserve.json"
-```
-
-### 翻译任务导入本次运行的自定义提示词
-
-```bash
-LinguaGacha.exe --cli --project "C:\Projects\MyGame.lg" --translation_custom_prompt "C:\Prompt\translation.txt"
-```
-
-### 对现有工程运行分析
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg"
-```
-
-### 创建新工程并立即运行分析
-
-```bash
-LinguaGacha.exe --cli --task analysis --create --input "C:\Games\MyGame\game" --project "C:\Projects\MyGame.lg"
-```
-
-### 分析任务重置后从头重跑
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg" --reset
-```
-
-### 分析任务只重试失败 checkpoint
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg" --reset_failed
-```
-
-### 分析任务导入本次运行的自定义提示词
-
-```bash
-LinguaGacha.exe --cli --task analysis --project "C:\Projects\MyGame.lg" --analysis_custom_prompt "C:\Prompt\analysis.txt"
-```
-
-## 注意事项
-
-- `--project` 不存在时，程序会报错并退出。
-- `--create` 时缺少 `--input` 或 `--project`，程序会报错并退出。
-- 语言代码无效时，程序会报错并退出。
-- 规则文件不存在、扩展名不支持或读取失败时，程序会报错并退出。
-- `--target_language` 不支持 `ALL`。
-- 当前分析任务不会把 CLI 术语表、替换规则和文本保留规则拼入分析提示词。
+| 情况 | 结果 |
+| :--- | :--- |
+| 没有传命令 | 显示全局帮助，退出码为 `0`。 |
+| 命令名不是 `translate` / `analyze` | 参数错误，退出码为 `2`。 |
+| 缺少 `--input` / `--output-dir` / `--source-language` / `--target-language` | 参数错误，退出码为 `2`。 |
+| `--prompt` 不是 `.txt` | 参数错误，退出码为 `2`。 |
+| 规则文件不是 `.json` / `.xlsx` | 参数错误，退出码为 `2`。 |
+| `analyze` 使用翻译专属规则参数 | 参数错误，退出码为 `2`。 |
+| 输入路径或资源文件不存在 | 运行期错误，退出码为 `1`。 |
+| 任务执行失败 | 运行期错误，退出码为 `1`。 |
