@@ -1,6 +1,7 @@
 # CLI 模式
 
-LinguaGacha 的 CLI 模式面向自动化脚本、批量处理和无头环境。当前 CLI 使用命令式入口：选择 `translate` 或 `analyze`，传入文件 / 目录、输出目录和语言参数，任务完成后从输出目录读取产物。
+- LinguaGacha 的 CLI 模式面向自动化脚本、批量处理和无头环境
+- 当前 CLI 使用命令式入口：选择 `translate` 或 `analyze`，传入文件 / 目录、输出目录和语言参数，任务完成后从输出目录读取产物
 
 ```mermaid
 flowchart TD
@@ -26,8 +27,8 @@ flowchart TD
 
 | 参数 | 说明 |
 | :--- | :--- |
-| `--help` | 显示全局帮助。 |
-| `--version` | 显示版本号。 |
+| `--help` | 显示全局帮助 |
+| `--version` | 显示版本号 |
 
 命令级帮助：
 
@@ -40,8 +41,8 @@ cli.exe analyze --help
 
 | 命令 | 用途 | 产物位置 |
 | :--- | :--- | :--- |
-| `translate` | 翻译输入文件 / 目录中的文本。 | `--output-dir` |
-| `analyze` | 从输入文件 / 目录中抽取术语候选并导出术语表。 | `--output-dir` |
+| `translate` | 翻译输入文件 / 目录中的文本 | `--output-dir` |
+| `analyze` | 从输入文件 / 目录中抽取术语候选并导出术语表 | `--output-dir` |
 
 ## 通用参数
 
@@ -49,30 +50,26 @@ cli.exe analyze --help
 
 | 参数 | 必填 | 说明 |
 | :--- | :---: | :--- |
-| `--input <路径>` | 是 | 输入文件或目录；可重复传入多次，顺序会被保留。 |
-| `--output-dir <目录>` | 是 | 输出目录；不存在时会自动创建。 |
-| `--source-language <语言码>` | 是 | 原文语言；允许 `ALL`。 |
-| `--target-language <语言码>` | 是 | 译文语言；不允许 `ALL`。 |
-| `--prompt <文件>` | 否 | `.txt` 自定义提示词；`translate` 写入翻译提示词，`analyze` 写入分析提示词。 |
-
-`--input` 和资源文件必须真实存在；`--output-dir` 可以不存在。参数名使用短横线写法，例如 `--source-language`，不是旧版的 `--source_language`。
+| `--input <路径>` | 是 | 输入文件或目录，可重复传入多次，顺序会被保留 |
+| `--output-dir <目录>` | 是 | 输出目录，不存在时会自动创建 |
+| `--source-language <语言码>` | 是 | 原文语言，允许 `ALL` |
+| `--target-language <语言码>` | 是 | 译文语言，不允许 `ALL` |
 
 ## translate 参数
 
-`translate` 额外支持这些翻译规则文件：
-
 | 参数 | 格式 | 说明 |
 | :--- | :--- | :--- |
-| `--glossary <文件>` | `.json` / `.xlsx` | 本次翻译使用的术语表。 |
-| `--pre-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译前替换规则。 |
-| `--post-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译后替换规则。 |
-| `--text-preserve <文件>` | `.json` / `.xlsx` | 本次翻译使用的自定义文本保护规则。 |
-
-这些参数只支持 `translate`。如果把 `--glossary`、`--pre-replacement`、`--post-replacement` 或 `--text-preserve` 传给 `analyze`，CLI 会按参数错误退出。
+| `--prompt <文件>` | 否 | `.txt` 自定义提示词 |
+| `--glossary <文件>` | `.json` / `.xlsx` | 本次翻译使用的术语 |
+| `--pre-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译前替换规则 |
+| `--post-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译后替换规则 |
+| `--text-preserve <文件>` | `.json` / `.xlsx` | 本次翻译使用的自定义文本保护规则 |
 
 ## analyze 参数
 
-`analyze` 当前只支持通用参数和 `--prompt`。分析完成后会把候选术语导出到 `--output-dir`，产物为：
+| 参数 | 格式 | 说明 |
+| :--- | :--- | :--- |
+| `--prompt <文件>` | 否 | `.txt` 自定义提示词 |
 
 ```text
 glossary.json
@@ -103,11 +100,9 @@ glossary.xlsx
 | `ID` | 印尼文 | 是 | 是 |
 | `VI` | 越南文 | 是 | 是 |
 
-语言码大小写不敏感，CLI 会归一化为大写。`--source-language ALL` 表示关闭原文语言过滤；`--target-language ALL` 会报错。
-
 ## 规则与提示词行为
 
-CLI 只使用本次命令显式传入的规则和提示词文件。没有传入时，就使用应用默认行为。
+CLI 只使用本次命令显式传入的规则和提示词文件，没有传入时，就使用应用默认行为
 
 ```text
 CLI 启动
@@ -121,9 +116,9 @@ CLI 启动
 
 注意：
 
-- 资源只在本次 CLI 运行中生效。
-- CLI 不会自动打开输出目录。
-- 命令总是以全量任务运行；当前命令行接口不提供继续、重置或只重试失败项的参数。
+- 资源只在本次 CLI 运行中生效
+- CLI 不会自动打开输出目录
+- 命令总是以全量任务运行，当前命令行接口不提供继续、重置或只重试失败项的参数
 
 ## stdout JSONL 状态
 
@@ -131,9 +126,9 @@ CLI 启动
 
 | 事件 | 说明 |
 | :--- | :--- |
-| `started` | 命令已开始。 |
-| `progress` | 任务进度更新。 |
-| `finished` | 命令结束；成功或失败都会输出。 |
+| `started` | 命令已开始 |
+| `progress` | 任务进度更新 |
+| `finished` | 命令结束，成功或失败都会输出 |
 
 示例：
 
@@ -147,12 +142,12 @@ CLI 启动
 
 | 字段 | 说明 |
 | :--- | :--- |
-| `total` | 总任务量。 |
-| `skipped` | 跳过数量。 |
-| `failed` | 失败数量。 |
-| `completed` | 已完成数量。 |
-| `pending` | 待处理数量。 |
-| `percent` | 完成百分比，数字类型，不带百分号。 |
+| `total` | 总任务量 |
+| `skipped` | 跳过数量 |
+| `failed` | 失败数量 |
+| `completed` | 已完成数量 |
+| `pending` | 待处理数量 |
+| `percent` | 完成百分比，数字类型，不带百分号 |
 
 失败时 `finished` 会带 `error.message`：
 
@@ -164,11 +159,11 @@ CLI 启动
 
 | 退出码 | 含义 |
 | :--- | :--- |
-| `0` | 成功，或成功显示帮助 / 版本。 |
-| `1` | 运行期错误，例如输入文件不存在、任务失败或导出失败。 |
-| `2` | 参数错误，例如未知命令、缺少必填参数、扩展名不支持或把翻译专属参数传给 `analyze`。 |
+| `0` | 成功，或成功显示帮助 / 版本 |
+| `1` | 运行期错误，例如输入文件不存在、任务失败或导出失败 |
+| `2` | 参数错误，例如未知命令、缺少必填参数、扩展名不支持或把翻译专属参数传给 `analyze` |
 
-stderr 用于输出参数错误、帮助回显和运行期错误。执行任务时，stdout 保持为可解析的 JSONL 状态输出。
+stderr 用于输出参数错误、帮助回显和运行期错误，执行任务时，stdout 保持为可解析的 JSONL 状态输出
 
 ## 使用示例
 
@@ -218,11 +213,11 @@ LinguaGacha.AppImage --cli analyze --input ./game --output-dir ./glossary --sour
 
 | 情况 | 结果 |
 | :--- | :--- |
-| 没有传命令 | 显示全局帮助，退出码为 `0`。 |
-| 命令名不是 `translate` / `analyze` | 参数错误，退出码为 `2`。 |
-| 缺少 `--input` / `--output-dir` / `--source-language` / `--target-language` | 参数错误，退出码为 `2`。 |
-| `--prompt` 不是 `.txt` | 参数错误，退出码为 `2`。 |
-| 规则文件不是 `.json` / `.xlsx` | 参数错误，退出码为 `2`。 |
-| `analyze` 使用翻译专属规则参数 | 参数错误，退出码为 `2`。 |
-| 输入路径或资源文件不存在 | 运行期错误，退出码为 `1`。 |
-| 任务执行失败 | 运行期错误，退出码为 `1`。 |
+| 没有传命令 | 显示全局帮助，退出码为 `0` |
+| 命令名不是 `translate` / `analyze` | 参数错误，退出码为 `2` |
+| 缺少 `--input` / `--output-dir` / `--source-language` / `--target-language` | 参数错误，退出码为 `2` |
+| `--prompt` 不是 `.txt` | 参数错误，退出码为 `2` |
+| 规则文件不是 `.json` / `.xlsx` | 参数错误，退出码为 `2` |
+| `analyze` 使用翻译专属规则参数 | 参数错误，退出码为 `2` |
+| 输入路径或资源文件不存在 | 运行期错误，退出码为 `1` |
+| 任务执行失败 | 运行期错误，退出码为 `1` |

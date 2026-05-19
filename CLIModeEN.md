@@ -1,6 +1,7 @@
 # CLI Mode
 
-LinguaGacha CLI mode is designed for automation scripts, batch processing, and headless environments. The current CLI uses command-style entry points: choose `translate` or `analyze`, pass input files or folders, an output directory, and language options, then read the generated files from the output directory.
+- LinguaGacha CLI mode is designed for automation scripts, batch processing, and headless environments
+- The current CLI uses command-style entry points: choose `translate` or `analyze`, pass input files / folders, an output directory, and language options, then read the generated files from the output directory
 
 ```mermaid
 flowchart TD
@@ -26,8 +27,8 @@ Global options:
 
 | Option | Description |
 | :--- | :--- |
-| `--help` | Show global help. |
-| `--version` | Show the version. |
+| `--help` | Show global help |
+| `--version` | Show the version |
 
 Command help:
 
@@ -40,8 +41,8 @@ cli.exe analyze --help
 
 | Command | Purpose | Output location |
 | :--- | :--- | :--- |
-| `translate` | Translate text from the input files or folders. | `--output-dir` |
-| `analyze` | Extract candidate terms from the input files or folders and export a glossary. | `--output-dir` |
+| `translate` | Translate text from the input files or folders | `--output-dir` |
+| `analyze` | Extract candidate terms from the input files or folders and export a glossary | `--output-dir` |
 
 ## Shared Options
 
@@ -49,30 +50,26 @@ Both `translate` and `analyze` require these options:
 
 | Option | Required | Description |
 | :--- | :---: | :--- |
-| `--input <path>` | Yes | Input file or folder. Can be repeated; the provided order is preserved. |
-| `--output-dir <dir>` | Yes | Output directory. It is created automatically if it does not exist. |
-| `--source-language <code>` | Yes | Source language. Allows `ALL`. |
-| `--target-language <code>` | Yes | Translation language. Does not allow `ALL`. |
-| `--prompt <file>` | No | `.txt` custom prompt. `translate` uses it as the translation prompt; `analyze` uses it as the analysis prompt. |
-
-`--input` and resource files must already exist. `--output-dir` may be created by the CLI. Option names use hyphens, such as `--source-language`, not the old underscore form `--source_language`.
+| `--input <path>` | Yes | Input file or folder, can be repeated, the provided order is preserved |
+| `--output-dir <dir>` | Yes | Output directory, created automatically if it does not exist |
+| `--source-language <code>` | Yes | Source language, allows `ALL` |
+| `--target-language <code>` | Yes | Translation language, does not allow `ALL` |
 
 ## translate Options
 
-`translate` also supports these translation rule files:
-
 | Option | Format | Description |
 | :--- | :--- | :--- |
-| `--glossary <file>` | `.json` / `.xlsx` | Glossary used by this translation run. |
-| `--pre-replacement <file>` | `.json` / `.xlsx` | Pre-translation replacement rules used by this run. |
-| `--post-replacement <file>` | `.json` / `.xlsx` | Post-translation replacement rules used by this run. |
-| `--text-preserve <file>` | `.json` / `.xlsx` | Custom text-preservation rules used by this run. |
-
-These options are supported only by `translate`. Passing `--glossary`, `--pre-replacement`, `--post-replacement`, or `--text-preserve` to `analyze` is a usage error.
+| `--prompt <file>` | No | `.txt` custom prompt |
+| `--glossary <file>` | `.json` / `.xlsx` | Glossary used by this translation run |
+| `--pre-replacement <file>` | `.json` / `.xlsx` | Pre-translation replacement rules used by this run |
+| `--post-replacement <file>` | `.json` / `.xlsx` | Post-translation replacement rules used by this run |
+| `--text-preserve <file>` | `.json` / `.xlsx` | Custom text-preservation rules used by this run |
 
 ## analyze Options
 
-`analyze` currently supports only the shared options and `--prompt`. After analysis finishes, it exports candidate terms to `--output-dir`:
+| Option | Format | Description |
+| :--- | :--- | :--- |
+| `--prompt <file>` | No | `.txt` custom prompt |
 
 ```text
 glossary.json
@@ -103,11 +100,9 @@ glossary.xlsx
 | `ID` | Indonesian | Yes | Yes |
 | `VI` | Vietnamese | Yes | Yes |
 
-Language codes are case-insensitive and are normalized to uppercase. `--source-language ALL` disables source-language filtering. `--target-language ALL` is rejected.
-
 ## Rule and Prompt Behavior
 
-The CLI uses only the rule and prompt files explicitly passed in the current command. When no resource file is passed, the application uses its default behavior.
+The CLI uses only the rule and prompt files explicitly passed in the current command, when no resource file is passed, the application uses its default behavior
 
 ```text
 CLI starts
@@ -121,19 +116,19 @@ CLI starts
 
 Notes:
 
-- Resources apply only to the current CLI run.
-- The CLI does not open the output folder automatically.
-- Commands always run a full task. The current command-line interface does not expose continue, reset, or retry-failed options.
+- Resources apply only to the current CLI run
+- The CLI does not open the output folder automatically
+- Commands always run a full task, the current command-line interface does not expose continue, reset, or retry-failed options
 
 ## stdout JSONL Status
 
-When a job is running, stdout contains only one compact JSON object per line, which is intended for scripts. Event types are fixed:
+When a job is running, stdout contains only one compact JSON object per line, which is intended for scripts, event types are fixed:
 
 | Event | Description |
 | :--- | :--- |
-| `started` | The command has started. |
-| `progress` | Task progress changed. |
-| `finished` | The command finished. Both success and failure use this event. |
+| `started` | The command has started |
+| `progress` | Task progress changed |
+| `finished` | The command finished, both success and failure use this event |
 
 Example:
 
@@ -147,12 +142,12 @@ Example:
 
 | Field | Description |
 | :--- | :--- |
-| `total` | Total work items. |
-| `skipped` | Skipped items. |
-| `failed` | Failed items. |
-| `completed` | Completed items. |
-| `pending` | Remaining items. |
-| `percent` | Completion percentage as a number, without a percent sign. |
+| `total` | Total work items |
+| `skipped` | Skipped items |
+| `failed` | Failed items |
+| `completed` | Completed items |
+| `pending` | Remaining items |
+| `percent` | Completion percentage as a number, without a percent sign |
 
 On failure, `finished` includes `error.message`:
 
@@ -164,11 +159,11 @@ On failure, `finished` includes `error.message`:
 
 | Exit code | Meaning |
 | :--- | :--- |
-| `0` | Success, or help / version displayed successfully. |
-| `1` | Runtime error, such as missing input files, task failure, or export failure. |
-| `2` | Usage error, such as an unknown command, missing required option, unsupported extension, or a translation-only option passed to `analyze`. |
+| `0` | Success, or help / version displayed successfully |
+| `1` | Runtime error, such as missing input files, task failure, or export failure |
+| `2` | Usage error, such as an unknown command, missing required option, unsupported extension, or a translation-only option passed to `analyze` |
 
-stderr is used for usage errors, help echoes on usage errors, and runtime errors. During jobs, stdout remains parseable JSONL status output.
+stderr is used for usage errors, help echoes on usage errors, and runtime errors, during jobs, stdout remains parseable JSONL status output
 
 ## Examples
 
@@ -218,11 +213,11 @@ LinguaGacha.AppImage --cli analyze --input ./game --output-dir ./glossary --sour
 
 | Case | Result |
 | :--- | :--- |
-| No command is passed | Global help is shown; exit code `0`. |
-| Command is not `translate` or `analyze` | Usage error; exit code `2`. |
-| Missing `--input`, `--output-dir`, `--source-language`, or `--target-language` | Usage error; exit code `2`. |
-| `--prompt` is not a `.txt` file | Usage error; exit code `2`. |
-| Rule file is not `.json` or `.xlsx` | Usage error; exit code `2`. |
-| `analyze` receives translation-only rule options | Usage error; exit code `2`. |
-| Input path or resource file does not exist | Runtime error; exit code `1`. |
-| Task execution fails | Runtime error; exit code `1`. |
+| No command is passed | Global help is shown, exit code `0` |
+| Command is not `translate` or `analyze` | Usage error, exit code `2` |
+| Missing `--input`, `--output-dir`, `--source-language`, or `--target-language` | Usage error, exit code `2` |
+| `--prompt` is not a `.txt` file | Usage error, exit code `2` |
+| Rule file is not `.json` or `.xlsx` | Usage error, exit code `2` |
+| `analyze` receives translation-only rule options | Usage error, exit code `2` |
+| Input path or resource file does not exist | Runtime error, exit code `1` |
+| Task execution fails | Runtime error, exit code `1` |
