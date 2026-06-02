@@ -14,7 +14,6 @@
   - [文本替换](Replacement)
   - [MTool 优化器](MToolOptimizer)
   - [繁简转换](TSConversion)
-  - [姓名字段提取](NameFieldExtraction)
   - [命令行模式](CLIMode)
 - 社区经验
   - [无复杂加密 kirikiri 引擎机翻笔记](https://github.com/neavo/LinguaGacha/discussions/181)
@@ -32,7 +31,6 @@
   - [Text Replacement](ReplacementEN)
   - [MTool Optimizer](MToolOptimizerEN)
   - [Traditional-Simplified Conversion](TSConversionEN)
-  - [Name-Field Extraction](NameFieldExtractionEN)
   - [CLI Mode](CLIModeEN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
