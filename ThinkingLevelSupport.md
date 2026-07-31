@@ -16,8 +16,10 @@
 | 模型 | `无 (OFF)` | `低 (LOW)` | `中 (MEDIUM)` | `高 (HIGH)` |
 | --- | --- | --- | --- | --- |
 | GLM 系列 | 关 | 开 | 开 | 开 |
-| Kimi 系列 | 关 | 开 | 开 | 开 |
-| DeepSeek 系列 | 关 | 开 | 开 | 开 |
+| Kimi K3 | low | low | low | high |
+| Kimi 其他模型 | 关 | 开 | 开 | 开 |
+| DeepSeek v4 Flash 0731 | 关 | low | low | high |
+| DeepSeek 其他模型 | 关 | 开 | 开 | 开 |
 | Mimo-v2 系列 | 关 | 开 | 开 | 开 |
 | Qwen-3.5 系列 | 关 | 开 | 开 | 开 |
 | GPT-5 系列 | none | low | medium | high |
