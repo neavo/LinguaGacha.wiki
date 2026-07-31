@@ -16,8 +16,10 @@
 | Model | `OFF` | `LOW` | `MEDIUM` | `HIGH` |
 | --- | --- | --- | --- | --- |
 | GLM series | Off | On | On | On |
-| Kimi series | Off | On | On | On |
-| DeepSeek series | Off | On | On | On |
+| Kimi K3 | low | low | low | high |
+| Kimi other models | Off | On | On | On |
+| DeepSeek v4 Flash 0731 | Off | low | low | high |
+| DeepSeek other models | Off | On | On | On |
 | Mimo-v2 series | Off | On | On | On |
 | Qwen-3.5 series | Off | On | On | On |
 | GPT-5 series | none | low | medium | high |
