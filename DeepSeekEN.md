@@ -7,3 +7,4 @@
 - `API Management` - `DeepSeek` - `Basic Settings` - `Model ID` - `Fetch`, select `deepseek-v4-flash`
 - `API Management` - `DeepSeek` - `Task Settings` - `Input Token Limit`, enter `1536`
 - `API Management` - `DeepSeek` - `Task Settings` - `Concurrent Task Limit`, enter `32`
+- `API Management` - `DeepSeek` - `Advanced Settings` - `Context Window`, enter `512000`
