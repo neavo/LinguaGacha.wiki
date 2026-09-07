@@ -1,10 +1,10 @@
 ## Get API Access
-- Open [DeepSeek Platform](https://platform.deepseek.com), register an account, complete verification, and add funds;
-- Open the [API Keys page](https://platform.deepseek.com/api_keys), and generate an API Key;
+- Open [DeepSeek Platform](https://platform.deepseek.com) and register an account
+- Open the [API Keys page](https://platform.deepseek.com/api_keys) and generate a Key
 
 ## Configure the App
-- `API Management` - `DeepSeek` - `Basic Settings`, enter the generated Key
+- `API Management` - `DeepSeek` - `Basic Settings`, enter your Key
 - `API Management` - `DeepSeek` - `Basic Settings` - `Model ID` - `Fetch`, select `deepseek-v4-flash`
+- `API Management` - `DeepSeek` - `Basic Settings` - `Thinking Level`, select `Low` or `High`
 - `API Management` - `DeepSeek` - `Task Settings` - `Input Token Limit`, enter `1536`
-- `API Management` - `DeepSeek` - `Task Settings` - `Concurrent Task Limit`, enter `32`
-- `API Management` - `DeepSeek` - `Advanced Settings` - `Context Window`, enter `512000`
+- `API Management` - `DeepSeek` - `Task Settings` - `Concurrent Task Limit`, enter `64`
