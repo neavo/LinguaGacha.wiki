@@ -8,3 +8,4 @@
 - `API Management` - `DeepSeek` - `Basic Settings` - `Thinking Level`, select `Low` or `High`
 - `API Management` - `DeepSeek` - `Task Settings` - `Input Token Limit`, enter `1536`
 - `API Management` - `DeepSeek` - `Task Settings` - `Concurrent Task Limit`, enter `64`
+- `AGENT` - `Bottom Action Bar` - `AGENT Model`, select `DeepSeek`
