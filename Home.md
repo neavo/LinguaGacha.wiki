@@ -25,7 +25,6 @@
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
 - Provider
   - [DeepSeek](DeepSeekEN)
-  - [VolcEngine](VolcEngineEN)
 - Feature Description
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
