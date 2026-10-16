@@ -55,7 +55,25 @@
 ## Start Translation
 - In `Project Home`, select `TPP.trans` to create a project.
 - In `AGENT`, click `Help me translate the full text`, then `Help me review and correct the translation`.
-- Click `Generate Translation`. The translated `TPP.trans` is saved in the `{project name}_Translated` folder.
+
+## Text Proofreading and Translation Correction
+- Before you embed the text into the game, complete the proofreading in `LinguaGacha`. The main targets include these categories:
+  - Translation errors:
+    - Literal meaning errors.
+  - Code errors:
+    - The main peculiarity of game text is that it often contains style or control codes like `\c[1]` or `\n[2]`.
+    - Most of the time, these codes must stay exactly as they are in the translation. Errors can range from incorrect text styling (minor) to the game crashing (major).
+  - Missed translations, roughly divided into two types:
+    - Text that should be translated but that the model missed.
+    - Text that theoretically needs no translation but actually needs it:
+      - To avoid code errors, items with `red` or `blue` tags in `T++`, and items that the translator identifies as not needing translation, are not translated.
+      - But because game developers have different coding habits, these items sometimes contain text that actually needs translation.
+- `Help me review and correct the translation` handles most translation errors, code errors, and missed translations.
+- For the remaining problems:
+  - On the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page, filter by warning type, or filter items with the `Rule Skipped` status.
+  - Ask AGENT to check the skipped items: `Check the rule-skipped items for game text that needs translation`.
+  - You can also use `Edit this item` or `Retranslate` manually, or use `Set Translation Status` to include skipped items in translation.
+- After proofreading, click `Generate Translation`. The translated `TPP.trans` is saved in the `{project name}_Translated` folder.
 
 ## Embed Text
 - Open the translated `TPP.trans` file using `T++`.
@@ -69,28 +87,6 @@
 - Click OK; a message will indicate that game settings have been saved.
 - Launch the game to see if the localization is complete and if it runs normally.
 - Most games made with the `WOLF` engine series can run directly after translation. There might be a few untranslated UI texts, but they are usually not critical.
-- If you have higher requirements for translation quality, please continue reading below.
-
-## Text Proofreading and Translation Correction
-- If you have higher standards for translation quality, you can use `T++` to proofread and correct the text.
-- The main targets for proofreading include the following categories:
-  - Translation Errors:
-    - Literal meaning errors.
-  - Code Errors:
-    - The main peculiarity of game text is that it often contains style or control codes like `\c[1]` or `\n[2]`.
-    - Most of the time, these codes need to be preserved exactly as they are in the translated text. Errors can range from incorrect text styling (minor) to the game crashing (major).
-    - The translator includes many optimizations for this, but due to the stochastic nature of AI translation and the variety of codes, some mistakes might still occur.
-  - Missed Translations, roughly divided into two types:
-    - Text that should have been translated but was missed by the model:
-      - Similar to code errors, some text that should be translated might be skipped due to the randomness of AI translation.
-    - Text theoretically not needing translation but actually requiring it:
-      - To avoid the aforementioned code errors, the translator automatically identifies and skips some text entries that theoretically don't need translation.
-      - However, due to different coding habits of game developers, sometimes these skipped entries contain text that actually needs translation.
-      - These `theoretically not needing translation` entries are often tagged with `red`, `blue`, or `gold` labels.
-      - You can focus your search for targets within these tagged entries.
-- After identifying the targets needing proofreading and correction:
-  - Manually correct them directly in `T++`.
-  - Alternatively, tag the text needing correction with the `aqua` label, then create a new project from the `.trans` file for re-translation. The translator will only process these tagged entries.
 
 ## Common Issues
 - How to identify the game engine used:
@@ -98,10 +94,11 @@
 - Does the game require `LinguaGacha` or other translation tools to run after translation?
   - No. Embedded translation directly modifies the game's original files. Once the translation is complete, the translation tool is no longer needed.
 - After embedding the text, the game doesn't run properly.
-  - Although `LinguaGacha` can automatically handle most games now, it's normal for a small number of games not to be fully processable automatically.
-  - This situation is usually caused by translating text that shouldn't have been translated. Find the problematic text and revert it to solve the issue.
-  - Finding the problem relies mainly on experience and intuition, with no universal rule. However, there is a somewhat general method:
-    - Half-Split Method (Binary Search): Export only half of the files at a time. If the problem is resolved, the problematic text is in the other half. Repeat this process, narrowing down the scope until the specific issue is found.
+  - Usually, text that should not be translated was translated. Find the problem text and revert it to solve the issue.
+  - Drag a screenshot of the error or the abnormal screen into the `AGENT` input box and let AGENT help you find the cause: `The game shows an error, here is the screenshot, help me find the translations that can cause it`
+  - After you find the problem items, change their translations back to the source text on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page with `Edit this item`, then generate and embed the translation again.
+- The game shows garbled text, boxes, or other display problems
+  - Send a screenshot of the problem to AGENT and ask for the cause. Usually, the font does not support the target language. See `Modify Font` above.
 
 ## Tutorials in This Series
 - [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFEN)

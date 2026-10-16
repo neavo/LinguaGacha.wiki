@@ -65,6 +65,5 @@ On the `Text Preserve` page, select the text preserve mode:
 
 ## FAQ
 
-- If a game uses special code formats, use `Custom` mode and add rules for them
-- Test new rules on a small amount of text first, to make sure that they do not match normal text
-- The match column on the rules page shows which items a rule matches
+- If a game uses special code formats, switch to `Custom` mode, then ask AGENT to scan the source text and add rules for them
+- After you add rules, use the match column to check whether a rule matches normal text by mistake. You can also ask AGENT: `Check whether these text preserve rules match normal text by mistake`

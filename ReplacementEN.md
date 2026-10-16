@@ -17,18 +17,22 @@
   - In `Post-translation`, correct wrong forms of address or punctuation
 - Rules run in list sequence. You can drag rules to change the sequence
 - You can set each rule to `Case-sensitive`
-- You can also ask AGENT to maintain rules, for example: `Change every "Senpai" in the translation to "Senior", and add a post-translation rule for it`
+
+## Make Rules with AGENT
+
+- We recommend that you describe the replacement that you want to AGENT in your own words, and let AGENT write the rules, for example:
+  - `Change every "Senpai" in the translation to "Senior", and add a post-translation rule for it`
+  - `Each line of the translation starts with an extra space, write a post-translation rule to remove it`
+- For complex patterns, AGENT writes regular expression rules for you. You do not need to learn regular expressions
+- AGENT asks for approval before it writes rules. After the write, use the match column to see which items a rule matches
 
 ## Regex Mode
 
-- Turn on the `Regular Expression` option of a rule for more powerful replacements
+- Turn on the `Regular Expression` option of a rule for more powerful replacements. The syntax notes below are a reference for manual rule editing
 - Rules use `JavaScript regular expression` syntax. In the replacement, use `\1`, `\2` for match groups
 - A rule applies to the full text of an item. `^` and `$` match the start and end of the full text, for example:
   - `^(.)` -> `[Tom]\1` adds `[Tom]` at the start of the text
   - `\s{2,}` -> ` ` changes runs of whitespace to one space
-- To learn regular expressions, see:
-  - [[Regular-Expressions.info](https://www.regular-expressions.info/)]
-  - Or ask an AI for help
 - If a rule is not valid, the page shows `Invalid regular expression`
 
 ## Ruby Text Cleaning (Global Setting)

@@ -53,7 +53,7 @@ flowchart LR
 
 ## Font Problems
 - The default font of some games has no characters for the target language. Translated text then shows as boxes or blank
-- In this case, replace the font that the game uses. The method depends on the engine and plugins. You can send the game's font settings file to AGENT and ask how to change it
+- Drag a screenshot of the display problem into the `AGENT` input box and let AGENT explain how to replace the font. The method depends on the engine and plugins
 - You can use [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] as the replacement font
 
 ## FAQ
@@ -63,8 +63,8 @@ flowchart LR
   - No. The embedded translation changes the game data files directly. After translation, you do not need a translation tool
 - The game does not run correctly after I embed the translation
   - Usually, text that the program uses was translated, for example an actor name that a conditional branch compares, or a parameter that a plugin reads
-  - Send the error message to AGENT and ask it to check the related items with the `rpgmaker` skill
-  - You can also use the bisection method: copy only half of the data files. If the problem stops, the problem text is in the other half. Continue until you find it
+  - Drag a screenshot of the error or the abnormal screen into the `AGENT` input box: `The game shows an error, here is the screenshot, help me find the translations that cause it`
+  - With the `rpgmaker` skill, AGENT checks text that the program uses, such as name dependencies, conditional branch comparisons, and plugin parameters, and suggests corrections
   - To restore the original game, copy the files from `backup_lg` over the game folder
 - I still use the old `Translator++` workflow
   - `LinguaGacha` still supports `Translator++` project files (`.trans`), but for `RPG Maker` games we recommend the native import

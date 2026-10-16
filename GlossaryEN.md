@@ -22,7 +22,20 @@
   - Such inconsistencies create extremely poor reading experiences and negate translation quality
 - Glossary entry: `アレイ` -> `艾蕾` `Female name` enables AI to maintain correct characterization
 
-## Valid Glossary Examples
+## Glossary Creation Methods
+
+- We recommend that AGENT makes the glossary: on the `AGENT` page, click `Help me extract terminology`
+  - AGENT uses the `glossary` skill to extract proper nouns from the source text and adds descriptions such as gender
+  - AGENT asks for approval before it writes to the project, so you can first check the result with the criteria below
+- You can also ask AGENT to check and clean up an existing glossary, for example `Check the glossary for entries that should not be in it`
+- If you do not use AGENT, you can also make a glossary manually from the source text
+
+## Review the Glossary
+
+- Check automatically generated results carefully, especially character names and genders
+- When you find a problem, tell AGENT how to change it, for example `アレイ is male, update the glossary and review the related translations again`
+
+### Good Entries
 
 | Original | Translation | Description |
 |:--------:|:-----------:|:-----------:|
@@ -30,23 +43,14 @@
 | コリウス | Corvus | Name |
 | エルギア国 | Ergian Kingdom | Location |
 
-## Invalid Glossary Examples
+### Entries to Change
 
-| Original | Translation | Flaw Analysis |
+| Original | Translation | Problem |
 |:--------:|:-----------:|:-------------:|
 | 春 | Spring | Too common, not a proper noun |
 | アルテさん | Ms. Arté | Avoid honorific control via glossary |
 | 闇の神のマント | Cloak of Dark God | Compound term requiring contextual splitting |
 | そこは、怪我しないように、でしょ | "You should say 'Be careful not to get hurt'" | Never use glossary for full-sentence control |
-
-## Glossary Creation Methods
-
-- We recommend that AGENT makes the glossary: on the `AGENT` page, click `Help me extract terminology`
-  - AGENT uses the `glossary` skill to extract proper nouns from the source text and adds descriptions such as gender
-  - AGENT asks for approval before it writes to the project, so you can check the result first
-- You can also ask AGENT to check and clean up an existing glossary, for example `Check the glossary for entries that should not be in it`
-- You can also make a glossary manually from the source text
-- **Important**: check automatically generated results carefully, especially character names and genders
 
 ## Glossary Page
 
