@@ -1,78 +1,82 @@
-## Overview
-- When you create a project or add files on the `Workbench`, the app reads the selected files, or all supported files in the selected folder and its subfolders:
+## 📂 Supported Files
 
-| Type | Formats |
-|:---|:---|
-| Subtitles | `.srt` `.ass` `.ssa` `.vtt` `.lrc` |
-| E-books | `.txt` `.epub` `.pdf` |
-| Markdown | `.md` |
-| [RPG Maker](https://www.rpgmakerweb.com) games | `XP` `VX` `VX Ace` `MV` `MZ` game folders. See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
-| Game text exported by [RenPy](https://www.renpy.org) | `.rpy` |
-| Game text exported by [MTool](https://mtool.app) | `.json` |
-| Game text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.txt` `.json` `.xlsx` |
-| Game text exported by [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) | `.json` |
-| [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` |
-| Game text exported by [Translator++](https://dreamsavior.net/translator-plusplus) | `.xlsx` |
-| Game text exported by the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) | `.xlsx` |
+When you create a project or add files on the `Workbench`, you can select one file or a full folder (including subfolders).
 
-- The `Supported File Formats` list in `Project Home` shows the formats of your current version
+| Type | Formats | Notes |
+|:---|:---|:---|
+| Subtitles | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | Translates the lines and keeps timing and styles |
+| E-books | `.txt` `.epub` | Translates all content |
+| PDF | `.pdf` | AGENT only |
+| Markdown | `.md` | Translates all content |
+| [RPG Maker](https://www.rpgmakerweb.com) games | Game folder | See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| Text exported by [RenPy](https://www.renpy.org) | `.rpy` | |
+| Text exported by [MTool](https://mtool.app) | `.json` | |
+| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.txt` `.json` `.xlsx` | |
+| Text exported by [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) | `.json` | |
+| [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` | |
+| Text exported by [Translator++](https://dreamsavior.net/translator-plusplus) | `.xlsx` | |
+| Text exported by the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) | `.xlsx` | Identified automatically. Import it directly |
 
-## Details
-- The full contents of documents and e-books (`.md`, `.txt`, and `.epub`) are translated
-- `.pdf` files can be translated only with [[AGENT](https://github.com/neavo/LinguaGacha/wiki/AgentEN)]. The `Workbench` marks them with `AGENT`
-  - AGENT writes the translation for each original page and lays it out again. The output can have a different number of pages
-  - You can preview the result page by page on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
-- For Translator++ project files (`.trans`), all untranslated text without a `red` or `blue` tag is translated
-- For RPG Maker games, text is extracted by the engine structure. For what is translated or skipped by default, see [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)]
-- Other formats are processed by the rules below. `<Source text>` marks the content that is translated
+> 💡 The `Supported File Formats` list in `Project Home` shows the formats of your current version
 
-### .srt
+## 📌 What You Need to Know
+
+**Existing translations are kept**
+- In `MTool` `.json` and normal `.xlsx` files, items that already have a translation different from the source are treated as translated
+
+**Some content is not translated by default**
+- `.trans`: items with `red` or `blue` tags in `T++`
+- Tables from the `WOLF official translation tool`: rows that the tool did not mark for translation
+- `RPG Maker` games: notes, comments, plugin parameters, scripts, and more. See the related tutorial
+
+**PDF is AGENT only**
+- The `Workbench` marks PDF files with `AGENT`
+- AGENT lays out each original page again, so the output can have a different number of pages
+- You can preview page by page on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+
+**Name fields**
+- `name` fields in text exported by `SExtractor` or `VNTextPatch` are also translated
+- In some GalGames, names are linked to character images or voice files, and a translated name causes errors. In this case, turn off `Write Translated Name Fields to the Output File` in `Expert Settings`
+
+## 📄 Format Examples
+
+`<Source text>` marks the content that is translated.
+
+<details>
+<summary>Subtitles: .srt / .ass / .ssa / .vtt / .lrc</summary>
+
 ```js
+// .srt
 1
 00:00:08,120 --> 00:00:10,460
 <Source text>
-
-2
-00:00:14,000 --> 00:00:15,880
-<Source text>
 ```
 
-### .ass .ssa
 ```js
-[Script Info]
-; This is an Advanced Sub Station Alpha v4+ script.
-...
-
-[V4+ Styles]
-...
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+// .ass .ssa
 Dialogue: 0,0:00:08.12,0:00:10.46,Default,,0,0,0,,<Source text>
-Dialogue: 0,0:00:14.00,0:00:15.88,Default,,0,0,0,,<Source text>
 ```
 
-### .vtt
 ```js
+// .vtt
 WEBVTT
 
 00:00:08.120 --> 00:00:10.460
 <Source text>
-
-00:00:14.000 --> 00:00:15.880
-<Source text>
 ```
 
-### .lrc
 ```js
+// .lrc
 [ti:<Ignored>]
 [00:08.12]<Source text>
-[00:14.00]<Source text>
 ```
 
-### .rpy
+</details>
+
+<details>
+<summary>RenPy: .rpy</summary>
+
 ```python
-# game/script.rpy:95
 translate piglatin start_636ae3f5:
     # e "<Source text>"
     e "<Ignored>"
@@ -82,34 +86,36 @@ translate None strings:
     new "<Ignored>"
 ```
 
-### .json
-- Type 1: game text exported by [MTool](https://mtool.app). If the translation is different from the source text, the item is treated as translated and the translation is kept
-```json
-  {
-      "<Source text>": "<Translation>",
-      "<Source text>": "<Translation>",
-      "<Source text>": "<Translation>",
-  }
-```
-- Type 2: game text exported by [SExtractor](https://github.com/satan53x/SExtractor) or [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)
-```json
-  [
-      { "name": "<Name>", "message": "<Source text>" },
-      { "name": "<Name>", "message": "<Source text>" },
-      { "name": "<Name>", "message": "<Source text>" },
-  ]
-```
-- `Expert Settings` - `Write Translated Name Fields to the Output File` controls whether translated `name` fields are written to the output file
+</details>
 
-### .xlsx
-- Type 1: a normal two-column table. The first worksheet is read
-  - The first column is the source text, and the second column is the translation
-  - Rows where the second column has content that is different from the source text are treated as translated, and the translation is kept
+<details>
+<summary>JSON: MTool / SExtractor / VNTextPatch</summary>
+
+```json
+// MTool
+{
+    "<Source text>": "<Translation>",
+    "<Source text>": "<Translation>"
+}
+```
+
+```json
+// SExtractor / VNTextPatch
+[
+    { "name": "<Name>", "message": "<Source text>" },
+    { "name": "<Name>", "message": "<Source text>" }
+]
+```
+
+</details>
+
+<details>
+<summary>Tables: .xlsx</summary>
+
 ```js
+// First column: source text. Second column: translation
 <Source text>,<Empty>
 <Source text>,<Existing translation>
-<Source text>,<Empty>
 ```
-- Type 2: a table exported by the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747). The header starts with `code` `flag` `type` `info` …
-  - Column 6 is the source text, and column 7 is the translation
-  - Only rows where the source cell has the tool's marker fill color are translated. Other rows are skipped
+
+</details>

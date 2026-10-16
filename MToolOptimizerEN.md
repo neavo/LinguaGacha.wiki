@@ -1,10 +1,6 @@
-## Foreword
+## ⚡ What It Is
 
-- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
-
-## Feature Description
-
-When exporting text, [[MTool](https://mtool.app)] will split sentences into several clauses or phrases, for example:
+When `MTool` exports text, it also splits a full sentence into short phrases and exports them too:
 
 ```json
 {
@@ -14,63 +10,39 @@ When exporting text, [[MTool](https://mtool.app)] will split sentences into seve
 }
 ```
 
-- If these fragmented phrases are translated directly, the translation quality will be low due to the lack of subjects and other morphemes, often leading to incorrect results.
-- This feature identifies and skips duplicate phrases before translation, translating only complete long sentences.
-- Then, after translation is complete, it restores these phrases using the complete translated sentences.
-- In this way, the quality of the translation is guaranteed.
-- At the same time, because repeated translation of content is avoided, it can significantly reduce `translation time` and `Token consumption`, up to 40%.
+- Short phrases have no subject or other context, so they are easy to translate wrong
+- The same content is translated twice, which costs time and tokens
 
-## How to Enable
+The MTool Optimizer translates only the full sentences, then fills the short phrases with the sentence translation.
 
-- Go to the `Laboratory` page
-- Enable the `MTool Optimizer` toggle
-- Once enabled, the system will automatically perform optimization at the following times:
-  - When creating a new project
-  - When loading a project (if configuration has changed)
-  - After resetting translation
+| | Off | On |
+|:---|:---|:---|
+| Quality | Short phrases are often wrong | Translated as full sentences |
+| Time and tokens | Normal | Up to 40% less |
 
-## How It Works
+## 🔛 Turn It On
 
-### Pre-processing Stage
+1. Open `Laboratory`
+2. Turn on `MTool Optimizer`. It is on by default
 
-1. Identify JSON files exported by MTool (KVJSON type)
-2. Find multi-line text containing line breaks (complete long sentences)
-3. Split multi-line text by lines to create "sub-clauses"
-4. If an entry's original text equals a sub-clause, mark it as skipped and exclude it from translation
+> 💡 It applies only to `.json` files exported by `MTool`. Other formats are not affected
+>
+> 💡 When you open a project and its setting is different, the app updates the project to the current setting automatically
 
-### Post-processing Stage
+## 📌 What You Need to Know
 
-1. After translation is complete, find all complete translations of multi-line text
-2. Split complete translations by lines to correspond with original text
-3. Create new entries for each line, filling in the corresponding translation
-4. Final output includes complete translations and restored short phrase translations
+**Short phrases can get uneven translations**
 
-## Optimization Effects
+The word sequence changes in translation. When short phrases are filled, the full translation can go into the first phrase:
 
-- **Improved Translation Quality**: Avoids translation errors in fragmented phrases
-- **Time and Cost Savings**: Can reduce translation time and Token consumption by up to 40%
-
-## Limitations and Notes
-
-- **Only applicable to JSON files exported by MTool**: Does not work on other formats
-- **Restoration may be misaligned**: When Japanese and translated text word order do not correspond, restored short phrases may be unevenly distributed
-
-### Misalignment Example
-
-``` json
+```json
 {
     "名前も姿ももう知られちゃってる……。": "名字和样子都被知道了……呜呜，好羞耻……",
     "うう、恥ずかしい……。": "　",
 }
 ```
 
-- These two short sentences are split from a complete sentence.
-- After translation, it becomes a complete sentence, and the translation is all mapped to the first line, with no content in the second line.
-- In most cases, these two short sentences are also displayed together, so the actual display effect will not be wrong.
-- If a small number of display misalignment problems do occur, give a screenshot of the problem to AGENT: `The text here is misaligned, here is the screenshot, correct it`
+- In the game, these two phrases usually show together, so it looks correct
+- If the text really shows wrong, give AGENT a screenshot: `The text here is misaligned, here is the screenshot, correct it`
 
-## Warning
-
-- Enabling this feature may cause original text to remain or sentences to be incoherent
-- If translation results are abnormal, try disabling this feature and re-translating
-
+> ⚠️ When it is on, some source text can remain or sentences can be incoherent. If the result is not correct, turn it off and translate again

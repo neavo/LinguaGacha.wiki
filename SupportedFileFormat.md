@@ -1,78 +1,82 @@
-## 概述
-- 创建工程或在 `工作台` 添加文件时，应用会读取所选文件，或所选文件夹（及其子目录）内所有支持的文件：
+## 📂 支持哪些文件
 
-| 类型 | 格式 |
-|:---|:---|
-| 字幕 | `.srt` `.ass` `.ssa` `.vtt` `.lrc` |
-| 电子书 | `.txt` `.epub` `.pdf` |
-| Markdown | `.md` |
-| [RPG Maker](https://www.rpgmakerweb.com) 游戏 | `XP` `VX` `VX Ace` `MV` `MZ` 游戏目录，见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
-| [RenPy](https://www.renpy.org) 导出游戏文本 | `.rpy` |
-| [MTool](https://mtool.app) 导出游戏文本 | `.json` |
-| [SExtractor](https://github.com/satan53x/SExtractor) 导出游戏文本 | `.txt` `.json` `.xlsx` |
-| [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出游戏文本 | `.json` |
-| [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` |
-| [Translator++](https://dreamsavior.net/translator-plusplus) 导出游戏文本 | `.xlsx` |
-| [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出游戏文本 | `.xlsx` |
+创建工程或在 `工作台` 添加文件时，可以选择单个文件，也可以选择整个文件夹（含子文件夹）。
 
-- 应用内 `工程主页` 的 `支持文件格式` 列表以当前版本为准
+| 类型 | 格式 | 说明 |
+|:---|:---|:---|
+| 字幕 | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | 翻译台词，保留时间轴和样式 |
+| 电子书 | `.txt` `.epub` | 翻译全部内容 |
+| PDF | `.pdf` | 只能用 AGENT 翻译 |
+| Markdown | `.md` | 翻译全部内容 |
+| [RPG Maker](https://www.rpgmakerweb.com) 游戏 | 游戏目录 | 见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+| [RenPy](https://www.renpy.org) 导出文本 | `.rpy` | |
+| [MTool](https://mtool.app) 导出文本 | `.json` | |
+| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.txt` `.json` `.xlsx` | |
+| [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 | `.json` | |
+| [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
+| [Translator++](https://dreamsavior.net/translator-plusplus) 导出文本 | `.xlsx` | |
+| [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 | `.xlsx` | 自动识别，直接导入即可 |
 
-## 详述
-- 文档与电子书 `.md` `.txt` `.epub` 会翻译全部内容
-- `.pdf` 文件只能使用 [[AGENT](https://github.com/neavo/LinguaGacha/wiki/Agent)] 翻译，在 `工作台` 中会标记为 `AGENT`
-  - AGENT 按原页整理译稿并重新排版，输出页数可能与原文不同
-  - 可以在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 页面逐页预览
-- Translator++ 项目文件 `.trans` 将翻译所有未翻译且未打上 `红色` `蓝色` 标签的文本
-- RPG Maker 游戏按引擎结构提取文本，默认翻译与默认跳过的范围见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
-- 其他格式按以下说明的规则处理：其中标记为 <原文> 的位置，就是实际会被翻译的内容
+> 💡 应用内 `工程主页` 的 `支持文件格式` 列表以当前版本为准
 
-### .srt
+## 📌 你需要知道的
+
+**已有的译文会保留**
+- `MTool` 的 `.json`、普通 `.xlsx` 中，已经有译文且与原文不同的条目，会被当作已翻译
+
+**有些内容默认不翻译**
+- `.trans`：`T++` 中打了 `红色` `蓝色` 标签的条目
+- `WOLF 官方翻译工具` 的表格：工具没有标记为待翻译的行
+- `RPG Maker` 游戏：备注、注释、插件参数、脚本等，详见对应教程
+
+**PDF 只能用 AGENT**
+- `工作台` 中 PDF 文件会标记为 `AGENT`
+- AGENT 会按原页重新排版，输出的页数可能和原文不同
+- 可以在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 页面逐页预览
+
+**姓名字段**
+- `SExtractor`、`VNTextPatch` 导出文本中的 `name` 字段也会翻译
+- 部分 GalGame 的姓名与立绘、配音绑定，翻译后会报错，此时在 `专家设置` 中关闭 `将姓名字段译文写入输出文件`
+
+## 📄 格式示例
+
+`<原文>` 标出的位置就是会被翻译的内容。
+
+<details>
+<summary>字幕：.srt / .ass / .ssa / .vtt / .lrc</summary>
+
 ```js
+// .srt
 1
 00:00:08,120 --> 00:00:10,460
 <原文>
-
-2
-00:00:14,000 --> 00:00:15,880
-<原文>
 ```
 
-### .ass .ssa
 ```js
-[Script Info]
-; This is an Advanced Sub Station Alpha v4+ script.
-...
-
-[V4+ Styles]
-...
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+// .ass .ssa
 Dialogue: 0,0:00:08.12,0:00:10.46,Default,,0,0,0,,<原文>
-Dialogue: 0,0:00:14.00,0:00:15.88,Default,,0,0,0,,<原文>
 ```
 
-### .vtt
 ```js
+// .vtt
 WEBVTT
 
 00:00:08.120 --> 00:00:10.460
 <原文>
-
-00:00:14.000 --> 00:00:15.880
-<原文>
 ```
 
-### .lrc
 ```js
+// .lrc
 [ti:<无视>]
 [00:08.12]<原文>
-[00:14.00]<原文>
 ```
 
-### .rpy
+</details>
+
+<details>
+<summary>RenPy：.rpy</summary>
+
 ```python
-# game/script.rpy:95
 translate piglatin start_636ae3f5:
     # e "<原文>"
     e "<无视>"
@@ -82,34 +86,36 @@ translate None strings:
     new "<无视>"
 ```
 
-### .json
-- 第一种：[MTool](https://mtool.app) 导出游戏文本，如果译文与原文不一致，则会视为已翻译并保留译文
-```json
-  {
-      "<原文>": "<译文>",
-      "<原文>": "<译文>",
-      "<原文>": "<译文>",
-  }
-```
-- 第二种：[SExtractor](https://github.com/satan53x/SExtractor) 或 [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出游戏文本
-```json
-  [
-      { "name": "<姓名>", "message": "<原文>" },
-      { "name": "<姓名>", "message": "<原文>" },
-      { "name": "<姓名>", "message": "<原文>" },
-  ]
-```
-- `name` 字段的译文是否写入输出文件，由 `专家设置` - `将姓名字段译文写入输出文件` 控制
+</details>
 
-### .xlsx
-- 第一种：普通双列表格，读取第一个工作表
-  - 第一列为原文，第二列为译文
-  - 第二列已有内容且与原文不同的行，会视为已翻译并保留译文
+<details>
+<summary>JSON：MTool / SExtractor / VNTextPatch</summary>
+
+```json
+// MTool
+{
+    "<原文>": "<译文>",
+    "<原文>": "<译文>"
+}
+```
+
+```json
+// SExtractor / VNTextPatch
+[
+    { "name": "<姓名>", "message": "<原文>" },
+    { "name": "<姓名>", "message": "<原文>" }
+]
+```
+
+</details>
+
+<details>
+<summary>表格：.xlsx</summary>
+
 ```js
+// 第一列原文，第二列译文
 <原文>,<空>
 <原文>,<已有译文>
-<原文>,<空>
 ```
-- 第二种：[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出的表格，表头为 `code` `flag` `type` `info` …
-  - 第 6 列为原文，第 7 列为译文
-  - 只翻译原文单元格带有工具标记底色的行，其余行跳过
+
+</details>

@@ -1,41 +1,39 @@
-## Foreword
+## 📖 What It Is
 
-- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
+The glossary tells the AI: **always translate this name this way**. It is the most basic way to keep translation quality.
 
-## Overview
+Without a glossary, the same character can change across the story:
 
-- Glossary is the fundamental guarantee of translation quality
-- AI translations without high-quality glossaries will inevitably produce inferior results
+| | アレイ | アレイさん |
+|:---|:---|:---|
+| ❌ Chapter 1 | Arei (female) | Ms. Arei |
+| ❌ Chapter 5 | Alei (male) | Mr. Alei |
+| ✅ With glossary `アレイ -> Arei #Female name` | Arei | Ms. Arei |
 
-## Feature Description
+## 🚀 How to Make One
 
-- A glossary is a user-defined set of term translations that ensures terminological consistency
-- Terms refer to recurring proper nouns in stories, typically including personal names, locations, and organizational names
-- Due to the probabilistic nature of AI translation, inconsistent rendering of these terms without glossary control will severely degrade reading experience
+**Recommended: let AGENT do it**
 
-## Typical Scenario
+On the `AGENT` page, click `Help me extract terminology`.
 
-- Suppose a character is named `アレイ`. Without glossary constraints, free-form AI translation may:
-  - Render it as `艾蕾` (feminine name) or `埃雷` (masculine name)
-  - Translate `アレイさん` as either `艾蕾小姐` (Ms. Arei) or `埃雷先生` (Mr. Arei)
-  - Resulting in a character that ambiguously shifts gender and name across the narrative
-  - Such inconsistencies create extremely poor reading experiences and negate translation quality
-- Glossary entry: `アレイ` -> `艾蕾` `Female name` enables AI to maintain correct characterization
+- AGENT extracts names, places, and other proper nouns from the source text, and adds descriptions such as gender
+- It asks for approval before it writes, so you can check the result first
 
-## Glossary Creation Methods
+**Other ways**
 
-- We recommend that AGENT makes the glossary: on the `AGENT` page, click `Help me extract terminology`
-  - AGENT uses the `glossary` skill to extract proper nouns from the source text and adds descriptions such as gender
-  - AGENT asks for approval before it writes to the project, so you can first check the result with the criteria below
-- You can also ask AGENT to check and clean up an existing glossary, for example `Check the glossary for entries that should not be in it`
-- If you do not use AGENT, you can also make a glossary manually from the source text
+- Ask AGENT to clean up an existing glossary: `Check the glossary for entries that should not be in it`
+- Import a glossary file. See `Import and Export` below
+- Add terms manually from the source text
 
-## Review the Glossary
+## 🔍 How to Review
 
-- Check automatically generated results carefully, especially character names and genders
-- When you find a problem, tell AGENT how to change it, for example `アレイ is male, update the glossary and review the related translations again`
+After AGENT extracts the terms, check the character names and genders first. If something is wrong, tell AGENT:
 
-### Good Entries
+```text
+アレイ is male, update the glossary and review the related translations again
+```
+
+**Good entries**
 
 | Original | Translation | Description |
 |:--------:|:-----------:|:-----------:|
@@ -43,43 +41,54 @@
 | コリウス | Corvus | Name |
 | エルギア国 | Ergian Kingdom | Location |
 
-### Entries to Change
+**Entries to change**
 
 | Original | Translation | Problem |
-|:--------:|:-----------:|:-------------:|
+|:--------:|:-----------:|:-------:|
 | 春 | Spring | Too common, not a proper noun |
-| アルテさん | Ms. Arté | Avoid honorific control via glossary |
-| 闇の神のマント | Cloak of Dark God | Compound term requiring contextual splitting |
-| そこは、怪我しないように、でしょ | "You should say 'Be careful not to get hurt'" | Never use glossary for full-sentence control |
+| アルテさん | Ms. Arté | Do not control honorifics with the glossary unless necessary |
+| 闇の神のマント | Cloak of Dark God | Compound term, split it |
+| そこは、怪我しないように、でしょ | "You should say 'Be careful not to get hurt'" | Do not control full sentences with the glossary |
 
-## Glossary Page
+## 📌 What You Need to Know
 
 - The switch on the page controls whether the glossary is used during translation
 - You can set each term to `Case-sensitive`
-- The match column shows the number of items that contain the term. Use `Query source` to find them, or `Query subset relations` to find terms that contain each other
+- The `Hits` column shows how many items contain the term
+  - `Query source`: see which items
+  - `Query subset relations`: find terms that contain each other, such as `アレイ` and `アレイさん`
 
-## Presets
+## ✅ Check the Result
 
-You can save frequently used glossary data as presets for quick loading in new projects.
+- After translation, items that did not use the glossary translation are marked `Glossary Not Applied` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+- Tell AGENT `Help me review and correct the translation` to correct them together
 
-- On the glossary page, click `Preset` to `Import` a preset, `Save Preset`, rename it, or delete it
-- After you `Set as Default Preset`, it is loaded automatically when you create a new project
-- Built-in presets:
-  - `Example` - a simple example of how to write a glossary
-  - `Common Menu Text` - common menu text in games
-- Built-in presets are in `builtin/glossary/preset/` in the app folder. User presets are saved in `userdata/glossary/`
+## 💾 Presets
 
-## Import and Export
+Save frequently used terms as a preset, so that new projects can use them directly.
 
-- Supported formats: JSON (`.json`) and Excel (`.xlsx`). You can also drag a file onto the page to import it
-- Two formats are supported for import:
-  - Standard list: `[{"src": "...", "dst": "...", "info": "..."}, ...]`
-  - Key-value dictionary: `{"src": "dst", ...}`
+| Operation | Description |
+|:---|:---|
+| `Save Preset` | Save the current glossary as a preset |
+| `Import` | Add a preset to the current project |
+| `Set as Default Preset` | Load it automatically when you create a project |
+
+Built-in presets: `Example`, `Common Menu Text`.
+
+> 💡 User presets are saved in `userdata/glossary/` in the app folder
+
+## 📤 Import and Export
+
+- `.json` and `.xlsx` are supported. You can also drag a file onto the page
+- Export creates both `.json` and `.xlsx` files
 - If duplicate rules are found during import, you can select how to handle them
-- Export creates both `.xlsx` and `.json` files
 
-## Glossary Check
+`.json` supports two formats:
 
-- After translation, the app checks automatically whether the glossary is applied in the translation
-- Terms that are not applied are marked `Glossary Not Applied` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page, where you can filter them
-- We recommend `Help me review and correct the translation` in AGENT to correct them together
+```json
+[{ "src": "アレイ", "dst": "Arei", "info": "Female name" }]
+```
+
+```json
+{ "アレイ": "Arei" }
+```

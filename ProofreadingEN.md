@@ -1,43 +1,55 @@
-## Preface
-- Before you read the advanced tutorials, read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and complete one translation
+## 🔎 What It Is
 
-## Overview
-- The `Proofreading` page shows all items of the project in a table. Use it to check, search, and edit translations
-- The app checks each translation automatically and marks warnings in the table
-- For large amounts of corrections, we recommend AGENT: `Help me review and correct the translation`. The proofreading page is best for spot checks and manual edits
+The `Proofreading` page lists every text item of the project in a table, so that you can check and edit translations.
 
-## Automatic Checks
-After translation, the app does these checks on the translations:
+> 💡 For many changes, AGENT is easier: `Help me review and correct the translation`. The proofreading page is best for spot checks and small manual edits
 
-| Warning | Description |
+## ⚠️ Automatic Checks
+
+After translation, the app checks each translation automatically and marks problems with warnings:
+
+| Warning | Meaning |
 |:---|:---|
-| `Foreign Character Residue` | The translation still contains characters of the source language |
-| `Text Preserve Failed` | Preserved code segments are missing or changed in the translation. See [[Text Preserve](https://github.com/neavo/LinguaGacha/wiki/TextPreserveEN)] |
-| `Glossary Not Applied` | A glossary term in the source text does not use the glossary translation. See [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] |
-| `High Similarity` | The translation is too similar to the source text and is possibly not translated |
-| `Punctuation Structure Mismatch` | The punctuation structure of the translation is different from the source text |
-| `Line Count Mismatch` | The number of lines in the translation is different from the source text |
+| `Foreign Character Residue` | The translation still has characters of the source language |
+| `Text Preserve Failed` | Code that must stay unchanged was changed. See [[Text Preserve](https://github.com/neavo/LinguaGacha/wiki/TextPreserveEN)] |
+| `Glossary Not Applied` | The glossary translation was not used. See [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] |
+| `High Similarity` | The translation is too similar to the source and is possibly not translated |
+| `Punctuation Structure Mismatch` | The punctuation does not match the source |
+| `Line Count Mismatch` | The number of lines does not match the source |
 
-- Glossary check results are `Glossary Applied`, `Glossary Partially Applied`, or `Glossary Not Applied`
-- If warnings remain when you generate the translation, the app recommends an AGENT review first
+- If warnings remain when you generate the translation, the app reminds you to let AGENT review first
 
-## Filters
-- `Files`: show only the items of specified files
-- `Filter`: filter by translation status and warning type
-  - Three status groups: `Translated`, `Not Complete`, and `Not Required`
-  - `Not Required` includes statuses such as `Excluded`, `Rule Skipped`, `Non-target language`, and `Duplicate Text`
-  - You can filter by warning type, or by glossary terms that are not applied
-- The search box supports `Regex` mode, and you can set the search scope
+## 🧭 Find the Items You Want
 
-## Edit Translations
-- Use `Edit this item` in the context menu to edit a translation. Saving changes also updates the translation status
+| Tool | Use |
+|:---|:---|
+| `Files` | Show only some files |
+| `Filter` | Filter by translation status, warning type, or glossary terms that are not applied |
+| Search box | Supports `Regex` mode. You can select the search scope |
+
+Translation statuses are in three groups:
+
+| Group | Includes |
+|:---|:---|
+| `Translated` | Items that are translated |
+| `Not Complete` | Items that are not translated yet or that failed |
+| `Not Required` | `Excluded`, `Rule Skipped`, `Non-target language`, `Duplicate Text` |
+
+## ✏️ Edit Translations
+
+Right-click items. Multiple selection is supported:
+
+| Operation | Purpose |
+|:---|:---|
+| `Edit this item` | Edit the translation. Saving also updates the status |
+| `Retranslate` | Translate again with the current model |
+| `Clear Translation` | Select `Clear and Keep Status` or `Clear and Reset Status` |
+| `Set Translation Status` | Change the status manually, for example to include `Rule Skipped` items in translation |
+| `Context` | Show the source text around the item |
+| `Raw Data` | Show the item as it is in the source file |
+
 - `Replace All`: replace text in all search results
-- Other operations in the context menu, with multiple selection:
-  - `Retranslate`: translate the selected items again with the current model
-  - `Clear Translation`: select `Clear and Keep Status` or `Clear and Reset Status`
-  - `Set Translation Status`: change the status of the selected items manually, for example to translate `Rule Skipped` items
-- `Context`: show the item in its source context
-- `Raw Data`: show the original content of the item in the source file
 
-## PDF Preview
-- For `PDF` files, use `Open preview` on the proofreading page to check the laid-out translation page by page against the original pages
+## 📄 PDF Preview
+
+For PDF files, click `Open preview` to check the laid-out translation page by page against the original.

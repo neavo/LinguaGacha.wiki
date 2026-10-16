@@ -1,69 +1,55 @@
-## Foreword
+## 🛡️ What It Is
 
-- Before you read the advanced tutorials, read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and complete one translation
+Game text often contains color codes, variables, and control codes that must stay unchanged. Text preserve tells the translator: **do not touch these parts**.
 
-## Feature Description
+| | Text |
+|:---|:---|
+| Source | `\C[9]↑↑攻撃・敏捷\CR / \C[18]↓防御\CR` |
+| ✅ Correct | `\C[9]↑↑Attack・Agility\CR / \C[18]↓Defense\CR` |
+| ❌ Wrong | `\C[nine]↑↑Attack・Agility / C[18]↓Defense` |
 
-- In translation tasks, some text must stay unchanged in the translation
-- For example, in the text below, `\C[9]` and `\C[18]` are color codes and must not be translated
+> ⚠️ A broken code can cause wrong display, or even a game error
 
-```js
-[フォーマルコア]ソウルフォージ・ギアの性能の傾向を変動させる。
-\C[9]↑↑攻撃・敏捷\CR / \C[18]↓防御\CR
+## 🎛️ Three Modes
+
+On the `Text Preserve` page, select the `Text Preserve Mode`:
+
+| Mode | Effect | Use it when |
+|:---|:---|:---|
+| `Smart` | Uses built-in rules automatically for the file format and game engine | Almost always (**default**) |
+| `Custom` | Uses only the rules that you set on this page | The game uses special code formats |
+| `Off` | Uses no rules. The AI decides | Plain text with no code |
+
+> 💡 Built-in rules cover `RPGMaker`, `WOLF`, `RenPy`, `KAG`, and other engines. Whitespace and line breaks are preserved in all modes
+
+## 🧑‍💻 Set Up Custom Rules
+
+**Recommended: let AGENT do it**
+
+1. Switch to `Custom` mode
+2. Tell AGENT:
+
+```text
+Check which control codes in this game must be preserved, and make text preserve rules for them
 ```
 
-```js
-[Formal Core] Changes the performance tendency of Soul Forge Gear.
-\C[9]↑↑攻撃・敏捷\CR / \C[18]↓防御\CR
-```
+3. Check the rules from AGENT, then approve the write
 
-- Use this feature to preserve such text segments, so that they are not translated
+**You can also add rules manually**
 
-## Modes
+- Click `Preset` to import the built-in rules of an engine, then change them as necessary
+- Rules use regular expressions. Matching is not case-sensitive
+- `Remarks` are only reminders for you and have no effect
 
-On the `Text Preserve` page, select the text preserve mode:
+## 📌 What You Need to Know
 
-| Mode | Description |
-|------|-------------|
-| **Off** | No preserve rules are used. The AI decides how to process the text |
-| **Smart** | Selects suitable preserve rules automatically for the text format and game engine (**default**) |
-| **Custom** | Uses the regular expression rules on this page |
+- Content that a rule matches stays unchanged and is not translated
+- Text that is only code is skipped and not sent to the AI
+- The `Hits` column shows which items a rule matches. Use it to check that a rule does not match normal text
+- After you change the mode, the proofreading results need a short time to refresh
 
-- In all modes, basic content such as whitespace and line breaks is always preserved
-- After you change the mode, the app refreshes the proofreading results. After a short time, the new check results show on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+## 🔍 Check the Result
 
-## Smart Rules
-
-- In `Smart` mode, the app uses the built-in rules for the file format automatically
-- Built-in rules are available for `RPGMaker`, `WOLF`, `RenPy`, `KAG`, and other engines. They are in `builtin/text_preserve/preset/` in the app folder
-- `Smart` mode works well for most text formats and game engines. Usually, you do not need custom rules
-
-## Custom Rules
-
-- In `Custom` mode, the rules that you add on this page are used
-- Rules use `JavaScript regular expression` syntax. Matching is not case-sensitive
-- Each rule can have a note. The note is only a reminder and has no effect
-- Use `Preset` to import the built-in rules of an engine and change them as necessary
-
-### Make Rules with AGENT
-
-- We recommend that AGENT makes the rules, for example: `Check which control codes in this game must be preserved, and make text preserve rules for them`
-- AGENT uses the `text-preserve` skill to scan the source text and decide what to preserve. It asks for approval before it writes
-
-### Matching Logic
-
-- The app matches all rules against the `source text` to find the `target segments` to preserve
-- When matches of different rules overlap, the match that starts first wins. If they start at the same position, the earlier rule wins
-- Items that contain only `target segments` are not translated
-- Other `target segments` are added to the prompt as examples, and the model is told to keep them unchanged
-
-## Result Check
-
-- After translation, the app checks whether the preserved segments are unchanged in the translation
-- Items that fail are marked `Text Preserve Failed` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
-- We recommend `Help me review and correct the translation` in AGENT to correct them together
-
-## FAQ
-
-- If a game uses special code formats, switch to `Custom` mode, then ask AGENT to scan the source text and add rules for them
-- After you add rules, use the match column to check whether a rule matches normal text by mistake. You can also ask AGENT: `Check whether these text preserve rules match normal text by mistake`
+- After translation, items that did not keep the preserved content are marked `Text Preserve Failed` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+- Tell AGENT `Help me review and correct the translation` to correct them together
+- If you think a rule matches too much, ask AGENT: `Check whether these text preserve rules match normal text by mistake`

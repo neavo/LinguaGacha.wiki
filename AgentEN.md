@@ -1,120 +1,147 @@
-## Preface
-- Before you read the advanced tutorials, read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and complete one translation
+## 🤖 What It Is
 
-## Overview
-- `AGENT` is the intelligent assistant in `LinguaGacha`. It does terminology extraction, translation, review, rule maintenance, and other tasks through conversation
-- AGENT can read the source text, translations, glossary, text preserve rules, and text replacement rules of the current project. It writes to the project after you approve
-- AGENT loads [Skills](#skills) for each task to get knowledge about translation, terminology, text preserve, game engines, and more
+`AGENT` is the intelligent assistant in `LinguaGacha`. You tell it what to do in a chat, and it does the work.
 
-## Get Started
-- Open a project, then go to the `AGENT` page
-- Select the `AGENT Model` in the bottom action bar. We recommend a flagship model that supports thinking
-  - When model thinking is off, AGENT becomes much less capable. The app warns you before it continues
-- Describe the task in the input box, or click a suggested instruction in an empty conversation:
+- Terminology extraction, translation, and review
+- Maintenance of the glossary, text preserve, text replacement, and other rules
+- Troubleshooting problems in games
+
+> 💡 AGENT can read the source text, translations, and rules of the current project, but it always asks for your approval before it changes the project
+
+## 🚀 Get Started
+
+1. Open a project and go to the `AGENT` page
+2. Select the `AGENT Model` in the bottom action bar. We recommend a flagship model that supports thinking
+3. Click a suggested instruction, or type the task
 
 | Suggested instruction | Purpose |
 |:---|:---|
-| `Introduce your capabilities` | Learn what AGENT can do |
-| `Help me extract terminology` | Extract names, places, and other proper nouns from the source text and make a glossary |
-| `Help me translate the full text` | Translate the text in the project that is not translated yet |
-| `Help me review and correct the translation` | Find and correct errors, missing translations, code problems, and terminology mismatches |
+| `Help me extract terminology` | Extracts names, places, and other proper nouns and makes a glossary |
+| `Help me translate the full text` | Translates the text that is not translated yet |
+| `Help me review and correct the translation` | Finds and corrects errors, missing translations, code problems, and terminology mismatches |
+| `Introduce your capabilities` | Shows what AGENT can do |
 | `Start roleplay` | Talk with a character from the work |
 
-## Common Operations
+> ⚠️ When model thinking is off, AGENT becomes much less capable. The app warns you before it continues
 
-### Mention Files and Skills
-- Type `@` in the input box to select:
-  - `Files`: files in the project workspace, or files that you uploaded
-  - `Skills`: tell AGENT to use a specified skill
-  - `Instructions`: for example `Compact context`
-- Use the `Add files` button or drag and drop to send files and images to AGENT
+## ✍️ How to Get the Best Results
 
-### Write Approval
-- Before AGENT changes project data, it shows a summary of the write, for example the number of items or glossary rules
-- You can switch the approval mode in the bottom action bar:
-  - `Manual approval`: you click `Allow this write` or `Reject` for each write
-  - `Automatic approval`: AGENT writes directly. Use this for long batch tasks that run without supervision
-- You cannot stop the task while project changes are being applied. This keeps the data complete
+- **Give the background first**: the type of work, character settings, and the style you want
+- **Make the scope specific**: `Review only chapter 3`, `Check only the items with glossary terms that are not applied`
+- **Follow the sequence**: extract terminology, then translate the full text, then review
 
-### Batch Translation Model
-- When AGENT translates the full text, it calls the batch translation tool. You can set a different model for this tool
-- The default is `Use the AGENT model`. You can also select a faster, cheaper model for batch translation, and keep the AGENT model for planning and review
+## 📎 Send Files and Screenshots
 
-### Answer Questions
-- When AGENT needs a decision from you, it shows options and starts a countdown
-- Select an option, enter a `Custom` answer, or cancel the question
+- Click `Add files`, or drag files and images into the input box
+- Type `@` to select:
 
-### Edit, Fork, and Annotate
-- `Edit`: edit your message or the model's reply, then continue from that point
-- `Fork`: create a new conversation from a reply, with the earlier context
-- `Annotation`: select text in a reply and add a comment. AGENT responds to that text
+| Group | Content |
+|:---|:---|
+| `Files` | Files in the project workspace, or files that you uploaded |
+| `Skills` | Tell AGENT to use a specified skill |
+| `Instructions` | For example `Compact context` |
 
-### Message Queue
-- You can send messages while AGENT runs. The messages go into a queue and are processed in sequence
-- You can drag to reorder, edit, or delete queued messages, or click `Send now`
+## ✅ Write Approval
 
-### Context Compaction
-- When the conversation becomes too long, AGENT compacts the context automatically. The app shows `Context will be compacted soon` before this
-- You can also compact manually with `@` - `Instructions` - `Compact context`
-- The bottom bar shows input and output usage, cache hit rate, and context window usage
+Before AGENT changes the project, it shows a summary of what it will write. Select the approval mode in the bottom action bar:
 
-### New Task
-- Click `New Task` to start a new conversation. Do this when you change to a task that is not related to the earlier one
+| Mode | Use it when |
+|:---|:---|
+| `Manual approval` | You want to confirm each write with `Allow this write` or `Reject` |
+| `Automatic approval` | A long batch task runs and you do not want to watch it |
 
-## Skills
+> 💡 You cannot stop the task while it writes to the project. This keeps the data complete
 
-- Skills are domain knowledge and work methods that AGENT loads when necessary, for example translation and review workflows, terminology rules, and the text structure of game engines
-- AGENT selects skills automatically for each task. You can also specify a skill with `@` - `Skills` in the input box
+## ⚡ Batch Translation Model
+
+- `Help me translate the full text` calls the batch translation tool. You can set a different model for it
+- The default is `Use the AGENT model`
+- To save money and time, select a cheaper model for batch translation, and keep the AGENT model for planning and review
+
+## 💬 Conversation Operations
+
+| Operation | Purpose |
+|:---|:---|
+| `Edit` | Edit your message or the model's reply, and continue from there |
+| `Fork` | Start a new conversation from a reply, with the earlier context |
+| `Annotation` | Select text in a reply and add a comment. AGENT responds to that text |
+| `New Task` | Start a new conversation that is not related to the earlier one |
+
+- **Answer questions**: when AGENT needs a decision, it shows options and a countdown. Select an option, enter a `Custom` answer, or cancel the question
+- **Message queue**: you can send messages while AGENT works. They wait in a queue. You can drag to reorder, edit, delete, or `Send now`
+- **Context compaction**: long conversations are compacted automatically. You can also use `@` - `Instructions` - `Compact context`. The bottom bar shows usage, cache hit rate, and context usage
+
+## 🧩 Skills
+
+Skills are expert knowledge that AGENT loads when necessary, for example translation workflows, terminology rules, and the text structure of game engines.
+
+- AGENT selects skills automatically for each task
+- You can also specify one with `@` - `Skills`
 - On the `Skills` page, you can view, edit, install, and delete skills
 
 ### Built-in Skills
-- Built-in skills are updated with the app and are marked `Read-only` on the `Skills` page
-- Frequently used built-in skills include:
-  - `translation`: translation, completion, retranslation, and review
-  - `glossary`: terminology extraction, judgment, and maintenance
-  - `text-preserve`: judgment and maintenance of text preserve rules for control codes, tags, and similar content
-  - `rpgmaker`: engine knowledge for `RPG Maker` games
-  - `epub`, `pdf`, `xlsx`: reading and processing of these file formats
-  - `writing-guide`: writing guidelines for creation, polishing, and name selection
-  - `skill-creator`: writing and installing skills
-- The `Skills` page in the app shows the current list of built-in skills
+
+Built-in skills are updated with the app and are marked `Read-only`. Frequently used ones:
+
+| Skill | Purpose |
+|:---|:---|
+| `translation` | Translation, completion, retranslation, and review |
+| `glossary` | Terminology extraction, judgment, and maintenance |
+| `text-preserve` | Text preserve rules for control codes, tags, and similar content |
+| `rpgmaker` | Engine knowledge for `RPG Maker` games |
+| `epub` `pdf` `xlsx` | Processing of these file formats |
+| `writing-guide` | Writing guidelines for creation, polishing, and name selection |
+| `skill-creator` | Writing and installing skills |
+
+> 💡 The `Skills` page in the app shows the current list
 
 ### Personality
+
 - The personality settings on the `Skills` page set the speaking style and character of AGENT
-- You can edit them directly, or reset them to the default at any time
+- You can edit them directly, or reset them at any time
 
 ### Install a Skill
-- In the `Installation guide` on the `Skills` page, enter the skill link and send the generated message to AGENT
-- Or tell AGENT directly: `Please install this skill for me: <skill link>`
+
+Send the skill link to AGENT:
+
+```text
+Please install this skill for me: <skill link>
+```
+
 - GitHub addresses, skill packages, and local files are supported
+- The `Installation guide` on the `Skills` page can make this message for you
 
 ### Write a Skill
-- Tell AGENT what skill you want, for example `Turn the review workflow we just used into a skill`. AGENT uses the `skill-creator` skill to write it
-- You can also create and edit skill files directly on the `Skills` page
-- A skill has at least one `SKILL.md` file:
-  - The `name` at the start is the skill name: up to 64 lowercase letters, digits, and single hyphens
-  - The `description` at the start is a one-line description. AGENT uses it to decide when to use the skill
-  - The body is the content of the skill
-- The skill folder can also contain reference material, scripts, and other related files
 
-### Manage Skills
-- In the skill editor, you can create, rename, and delete files and folders
-- If a file is changed outside the app, the editor shows a version conflict. You can reload the file or overwrite it
+Tell AGENT what you want. It uses the `skill-creator` skill to write it:
 
-## Generate the Translation
-- After AGENT completes translation and review, click `Generate Translation` in the bottom action bar. See the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)]
+```text
+Turn the review workflow we just used into a skill
+```
 
-## Troubleshooting
-- For any problem that you find in the translation or in the game, such as untranslated text, errors, garbled text or boxes, or misaligned text, take a screenshot and give it to AGENT
-- Drag the screenshot into the input box and describe the problem in a few words, for example:
-  - `This text is not translated, here is the screenshot, find it and translate it`
-  - `The game shows an error, here is the screenshot, help me find the translations that cause it`
-  - `This is the game folder, tell me which engine it uses and which tutorial to read`
-- After AGENT corrects the problem, `Generate Translation` again
-- For engine-specific notes, see the related best practice tutorial
+To write one yourself, a skill has at least one `SKILL.md`:
 
-## Recommendations
-- Extract terminology first, then translate the full text, then review. This gives the most stable quality
-- Tell AGENT the background of the work, the character settings, and the style that you want. AGENT follows them in translation and review
-- Make the task scope as specific as possible, for example `Review only chapter 3` or `Check only the items with glossary terms that are not applied`
-- For `RPG Maker` and other games, AGENT loads the related engine skill automatically. See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)]
+| Part | Requirement |
+|:---|:---|
+| `name` | The skill name: up to 64 lowercase letters, digits, and single hyphens |
+| `description` | One line. AGENT uses it to decide when to use the skill |
+| Body | The content of the skill |
+
+- The skill folder can also contain reference material, scripts, and other files
+- If a file is changed outside the app, the editor shows a conflict. You can reload the file or overwrite it
+
+## 📦 Generate the Translation
+
+After translation and review, click `Generate Translation` in the bottom action bar. See the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)].
+
+## 🆘 Troubleshooting
+
+For any problem that you see in the translation or in a game, give AGENT a screenshot and describe it:
+
+| Problem | What to say |
+|:---|:---|
+| Text is not translated | `This text is not translated, here is the screenshot, find it and translate it` |
+| The game shows an error | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
+| Unknown game engine | `This is the game folder, tell me which engine it uses and which tutorial to read` |
+
+After AGENT corrects the problem, `Generate Translation` again. For engine-specific notes, see the related best practice tutorial.

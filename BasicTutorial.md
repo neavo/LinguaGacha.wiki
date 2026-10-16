@@ -1,69 +1,102 @@
-## 综述
-- 本教程预计耗时：十分钟左右，默认您对电脑基本操作比较熟悉
-- 基础教程旨在帮助用户最快地跑通 AI 翻译的流程，体验自助汉化的乐趣
-- 推荐流程是让 `AGENT` 依次完成 `术语提取`、`全文翻译`、`自动审校`，然后生成译文
+## 🎯 你将完成
+
+用 AI 把一份文本完整翻译一遍，大约需要十分钟。
 
 ```mermaid
 flowchart LR
   A(["下载应用"]) --> B("设置模型")
   B --> C("创建工程")
-  C --> D("AGENT 提取术语")
-  D --> E("AGENT 翻译全文")
-  E --> F("AGENT 审校译文")
-  F --> G(["生成译文"])
+  C --> D("AGENT 翻译")
+  D --> E(["生成译文"])
 ```
 
-## 下载应用
-- 从 [[发布页](https://github.com/neavo/LinguaGacha/releases)] 下载最新版本的 `LinguaGacha`
-  - Windows：根据 CPU 类型下载 `*_Windows_x64.zip` 或 `*_Windows_arm64.zip`，解压后双击 `app.exe` 启动
-  - macOS：下载 `*.dmg` 并拖到应用程序文件夹，首次启动前在终端执行 `sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app`
-  - Linux：下载 `*.AppImage`，执行 `chmod +x LinguaGacha*.AppImage` 后运行
+## 🧰 开始前
 
-## 设置模型
-- 打开 `模型管理` 页面，选择一个预设模型并填入 `接口密钥`
-  - 新手推荐 `DeepSeek`，速度快，效果好，无显卡要求，设置方法见 [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)]
-  - 其他模型的设置方法见 [[模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)]
-- 点击 `测试` 确认接口可用
-- 以上步骤只需要设置一次
+- 一台 Windows、macOS 或 Linux 电脑
+- 一个 AI 模型的接口密钥，新手推荐 [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)]
+- 要翻译的文件，支持的格式见 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
 
-## 准备文本
-- `字幕`、`电子书`、`Markdown 文档` 一般不需要预处理，直接使用即可
-- `RPG Maker` 游戏（XP、VX、VX Ace、MV、MZ）可以直接选择游戏目录，详见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
-- 其他游戏需要先用对应工具导出文本，例如 [[MTool](https://mtool.app)]、[[SExtractor](https://github.com/satan53x/SExtractor)]、[[Translator++](https://dreamsavior.net/translator-plusplus)]
-- 全部支持的格式见 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
+> 💡 字幕、电子书、Markdown 可以直接使用。游戏请先看对应的引擎教程，例如 [[RPGMaker](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
 
-## 创建工程
-- 打开 `工程主页`，在 `新建工程` 区域点击或拖入要翻译的文件或文件夹
-- 选择工程文件（`.lg`）的保存位置，点击 `创建工程`
-  - 保存位置的默认行为可以在 `基础设置` - `工程文件保存位置` 中修改
-- 工程创建完成后即不再需要源文件，所有原文、译文与规则都保存在 `.lg` 文件中
-- 以后可以在 `工程主页` 的 `打开工程` 区域继续之前的工作
+## 🚀 步骤
 
-## 设置语言
-- 打开 `基础设置` 页面，设置 `原文语言` 与 `译文语言`，默认为从 `日文` 翻译到 `中文`
+### 1. 下载并启动应用
 
-## 使用 AGENT 翻译
-- 打开 `AGENT` 页面，在底部操作栏选择 `AGENT 模型`
-- 依次点击界面上的预设指令，或直接用自然语言描述任务：
-  - `帮我提取术语`　`👈👈 可选但推荐，对质量很重要`
-  - `帮我翻译全文`
-  - `帮我审校译文`　`👈👈 可选但推荐，对质量很重要`
-- AGENT 在写入工程数据前会请求批准，你可以逐次确认，也可以切换为 `自动批准`
-- 更多用法见 [[AGENT](https://github.com/neavo/LinguaGacha/wiki/Agent)]
+在 [[发布页](https://github.com/neavo/LinguaGacha/releases)] 下载对应系统的版本：
 
-> 不想使用 AGENT 时，也可以在 `工作台` 页面点击 `翻译` - `开始翻译` 直接批量翻译，此时翻译质量依赖于你手动维护的 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 等规则
+| 系统 | 下载 | 启动 |
+|:---|:---|:---|
+| Windows | `*_Windows_x64.zip` 或 `*_Windows_arm64.zip` | 解压后双击 `app.exe` |
+| macOS | `*.dmg` | 拖到应用程序文件夹，首次启动前在终端执行下方命令 |
+| Linux | `*.AppImage` | 执行 `chmod +x LinguaGacha*.AppImage` 后运行 |
 
-## 生成译文
-- 点击 `AGENT` 底部操作栏或 `工作台` 上的 `生成译文` 按钮
-  - 如果仍有校对警告，应用会提示先使用 AGENT 自动审校，你也可以选择继续生成
-- 译文保存在工程文件（`.lg`）所在的目录下：
-  - `{工程名}_译文`：译文文件
-  - `{工程名}_译文_双语对照`：字幕与电子书的双语对照文件
-  - 如果目录已存在，会自动添加时间戳后缀，避免覆盖之前的结果
-- 游戏文本需要用提取时的工具重新导入游戏，例如：
-  - `MTool`：将译文 `ManualTransFile.json` 复制到游戏目录，在 `MTool` 的 `翻译` 标签页点击 `加载翻译文件`
-  - `RPG Maker`：将输出目录中的游戏文件覆盖到游戏目录，详见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
+```bash
+sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
+```
 
-## 下一步
-- 想要人工检查和修改译文，请看 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)]
-- 想要进一步提升质量，请看 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)]、[[文本保护](https://github.com/neavo/LinguaGacha/wiki/TextPreserve)]、[[文本替换](https://github.com/neavo/LinguaGacha/wiki/Replacement)]
+### 2. 设置模型
+
+1. 打开 `模型管理`
+2. 选择一个预设模型，例如 `DeepSeek`
+3. 在 `基础设置` 中填入 `接口密钥`
+4. 点击 `测试`
+
+> ✅ 完成后：测试结果显示成功。这一步以后不用再做
+
+### 3. 创建工程
+
+1. 打开 `工程主页`
+2. 把要翻译的文件或文件夹拖进 `新建工程`
+3. 选择 `.lg` 工程文件的保存位置
+4. 点击 `创建工程`
+
+> ✅ 完成后：应用自动打开工程，`工作台` 中列出了文件
+>
+> 💡 `.lg` 文件保存了原文、译文和所有规则，之后不再需要源文件
+
+### 4. 设置语言
+
+1. 打开 `基础设置`
+2. 选择 `原文语言` 和 `译文语言`，默认是日文翻译到中文
+
+### 5. 让 AGENT 翻译
+
+1. 打开 `AGENT`
+2. 在底部操作栏选择 `AGENT 模型`
+3. 依次点击三条预设指令：
+
+| 顺序 | 指令 | 作用 |
+|:---:|:---|:---|
+| ① | `帮我提取术语` | 统一人名、地名的译法，推荐 |
+| ② | `帮我翻译全文` | 翻译所有文本 |
+| ③ | `帮我审校译文` | 检查并修正错误，推荐 |
+
+> 💡 AGENT 写入数据前会请求批准。嫌麻烦的话，可以在底部操作栏切换为 `自动批准`
+
+### 6. 生成译文
+
+1. 点击 `生成译文`
+2. 到 `.lg` 文件所在的文件夹查看结果：
+
+| 文件夹 | 内容 |
+|:---|:---|
+| `{工程名}_译文` | 译文文件 |
+| `{工程名}_译文_双语对照` | 字幕和电子书的双语对照版 |
+
+> ✅ 完成后：打开译文文件，确认内容已经翻译
+>
+> 💡 游戏文本还需要导回游戏，方法见对应的引擎教程
+
+## 🆘 遇到问题
+
+截图丢给 AGENT，并简单描述问题：
+
+```text
+这段文字没有翻译，截图在这里，帮我找到并翻译它
+```
+
+## 📚 接下来
+
+- 人工检查译文：[[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)]
+- 了解 AGENT 的更多用法：[[AGENT](https://github.com/neavo/LinguaGacha/wiki/Agent)]
+- 不用 AGENT 也能翻译：在 `工作台` 点击 `翻译` - `开始翻译`，质量依赖手动维护的 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 等规则
