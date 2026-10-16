@@ -19,47 +19,6 @@
 - You can set each rule to `Case-sensitive`
 - You can also ask AGENT to maintain rules, for example: `Change every "Senpai" in the translation to "Senior", and add a post-translation rule for it`
 
-## Character Code Restoration
-
-> This section applies only to `RPG Maker MV/MZ` game text that you extracted with tools such as `MTool` or `Translator++`
->
-> Do not use the method in this section with the [[native import](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)]. The native import keeps character codes such as `\N[1]`, and the game puts in the translated character name at runtime
-
-- In `RPG Maker MV/MZ` games, character names often use character codes such as `\nn[1]` instead of plain text, for example:
-
-```python
-あれは、\NN[1]さん……    ->   あれは、小夜月さん……
-```
-
-- Restoring character codes to plain text can improve the translation
-- `Actors.json` is usually in the `data` or `www\data` folder of an `RPG Maker MV/MZ` game
-- Import `Actors.json` directly on the `Pre-translation` page
-- After you import `Actors.json`, these replacement rules are made:
-
-| Field | Generated code | Description |
-|-------|----------------|-------------|
-| `name` | `\n[ID]` and `\N[ID]` | Restores the character name |
-| `nickname` | `\nn[ID]` and `\NN[ID]` | Restores the character nickname |
-
-- The import uses only these fields of `Actors.json`. You can also make the file manually:
-
-``` json
-[
-  {
-    "id": 1,
-    "name": "静叶", // Restores \n[1]
-    "nickname": "小夜月", // Restores \nn[1]
-  },
-]
-```
-
-### Special Handling for Nameable Characters
-
-- If the game has characters that the player can name, special handling is necessary, so that the naming feature continues to work
-- Compare the in-game information with `Actors.json` to find the ID of the nameable character
-- For example, you find that the character with `ID = 1` is a character that the player can name
-- Then delete the `\n[1]`, `\nn[1]`, `\N[1]`, and `\NN[1]` rules from the earlier step before translation
-
 ## Regex Mode
 
 - Turn on the `Regular Expression` option of a rule for more powerful replacements
@@ -103,9 +62,8 @@
 ## Import and Export
 
 - Supported formats: JSON (`.json`) and Excel (`.xlsx`). You can also drag a file onto the page to import it
-- Three formats are supported for import:
+- Two formats are supported for import:
   - Standard list: `[{"src": "...", "dst": "...", "regex": false, "case_sensitive": false}, ...]`
-  - Actors.json (RPG Maker): changed automatically to character code rules
   - Key-value dictionary: `{"src": "dst", ...}`
 - If duplicate rules are found during import, you can select how to handle them
 - Export creates both `.xlsx` and `.json` files

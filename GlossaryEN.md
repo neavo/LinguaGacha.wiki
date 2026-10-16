@@ -45,7 +45,6 @@
   - AGENT uses the `glossary` skill to extract proper nouns from the source text and adds descriptions such as gender
   - AGENT asks for approval before it writes to the project, so you can check the result first
 - You can also ask AGENT to check and clean up an existing glossary, for example `Check the glossary for entries that should not be in it`
-- Command-line users can use the `analyze` command to generate glossaries in batch. See [[CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)]
 - You can also make a glossary manually from the source text
 - **Important**: check automatically generated results carefully, especially character names and genders
 
@@ -69,9 +68,8 @@ You can save frequently used glossary data as presets for quick loading in new p
 ## Import and Export
 
 - Supported formats: JSON (`.json`) and Excel (`.xlsx`). You can also drag a file onto the page to import it
-- Three formats are supported for import:
+- Two formats are supported for import:
   - Standard list: `[{"src": "...", "dst": "...", "info": "..."}, ...]`
-  - Actors.json (RPG Maker): `[{"id": 1, "name": "...", "nickname": "..."}, ...]`
   - Key-value dictionary: `{"src": "dst", ...}`
 - If duplicate rules are found during import, you can select how to handle them
 - Export creates both `.xlsx` and `.json` files

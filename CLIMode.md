@@ -1,18 +1,16 @@
 # CLI 模式
 
 - LinguaGacha 的 CLI 模式面向自动化脚本、批量处理和无头环境
-- 当前 CLI 使用命令式入口：选择 `translate` 或 `analyze`，传入文件 / 目录、输出目录和语言参数，任务完成后从输出目录读取产物
+- CLI 提供 `translate` 命令：传入文件 / 目录、输出目录和语言参数，任务完成后从输出目录读取译文
+- 模型、并发等设置沿用应用中的当前配置，请先在应用的 `模型管理` 中完成设置
 
 ```mermaid
 flowchart TD
-  A["启动 CLI"] --> B{"命令"}
-  B -->|"translate"| C["翻译输入文件 / 目录"]
-  B -->|"analyze"| D["分析输入文件 / 目录"]
-  C --> E["输出翻译产物到 --output-dir"]
-  D --> F["输出 glossary.json / glossary.xlsx 到 --output-dir"]
-  C --> G["stdout 输出 JSONL 状态"]
-  D --> G
-  G --> H["命令结束并返回退出码"]
+  A(["启动 CLI"]) --> B("translate 翻译输入文件 / 目录")
+  B --> C("输出译文到 --output-dir")
+  B --> D("stdout 输出 JSONL 状态")
+  C --> E(["命令结束并返回退出码"])
+  D --> E
 ```
 
 ## 启动方式
@@ -34,19 +32,9 @@ flowchart TD
 
 ```bash
 cli.exe translate --help
-cli.exe analyze --help
 ```
 
-## 命令总览
-
-| 命令 | 用途 | 产物位置 |
-| :--- | :--- | :--- |
-| `translate` | 翻译输入文件 / 目录中的文本 | `--output-dir` |
-| `analyze` | 从输入文件 / 目录中抽取术语候选并导出术语表 | `--output-dir` |
-
-## 通用参数
-
-`translate` 和 `analyze` 都需要这些参数：
+## translate 参数
 
 | 参数 | 必填 | 说明 |
 | :--- | :---: | :--- |
@@ -54,27 +42,23 @@ cli.exe analyze --help
 | `--output-dir <目录>` | 是 | 输出目录，不存在时会自动创建 |
 | `--source-language <语言码>` | 是 | 原文语言，允许 `ALL` |
 | `--target-language <语言码>` | 是 | 译文语言，不允许 `ALL` |
-
-## translate 参数
-
-| 参数 | 格式 | 说明 |
-| :--- | :--- | :--- |
 | `--prompt <文件>` | 否 | `.txt` 自定义提示词 |
-| `--glossary <文件>` | `.json` / `.xlsx` | 本次翻译使用的术语 |
-| `--pre-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译前替换规则 |
-| `--post-replacement <文件>` | `.json` / `.xlsx` | 本次翻译使用的译后替换规则 |
-| `--text-preserve <文件>` | `.json` / `.xlsx` | 本次翻译使用的自定义文本保护规则 |
+| `--glossary <文件>` | 否 | `.json` / `.xlsx` 术语表 |
+| `--pre-replacement <文件>` | 否 | `.json` / `.xlsx` 译前替换规则 |
+| `--post-replacement <文件>` | 否 | `.json` / `.xlsx` 译后替换规则 |
+| `--text-preserve <文件>` | 否 | `.json` / `.xlsx` 自定义文本保护规则 |
 
-## analyze 参数
-
-| 参数 | 格式 | 说明 |
-| :--- | :--- | :--- |
-| `--prompt <文件>` | 否 | `.txt` 自定义提示词 |
+## 输出目录
 
 ```text
-glossary.json
-glossary.xlsx
+<--output-dir>
+  ├── <译文文件>
+  └── bilingual
+      └── <双语对照文件>
 ```
+
+- 译文文件直接写入 `--output-dir`，保留输入文件的相对路径
+- 字幕与电子书的双语对照文件写入 `--output-dir/bilingual`
 
 ## 语言代码
 
@@ -102,27 +86,20 @@ glossary.xlsx
 
 ## 规则与提示词行为
 
-CLI 只使用本次命令显式传入的规则和提示词文件，没有传入时，就使用应用默认行为
-
-```text
-CLI 启动
-  |
-  +-- 校验输入路径和资源文件
-  |
-  +-- 运行 translate 或 analyze
-  |
-  +-- 导出产物到 --output-dir
-```
-
-注意：
-
-- 资源只在本次 CLI 运行中生效
+- CLI 只使用本次命令显式传入的规则和提示词文件，应用中设置的默认预设不会生效
+- 资源只在本次 CLI 运行中生效，任务结束后自动清理临时工程
 - CLI 不会自动打开输出目录
-- 命令总是以全量任务运行，当前命令行接口不提供继续、重置或只重试失败项的参数
+- 命令总是以全量任务运行，不提供继续、重置或只重试失败项的参数
+
+## PDF 文件
+
+- PDF 只能使用 AGENT 翻译，CLI 会跳过输入中的 PDF 文件
+- 被跳过的文件会列在 `finished` 事件的 `excluded_files` 中
+- 输入全部为 PDF 时，不会发起模型请求，也不会生成译文
 
 ## stdout JSONL 状态
 
-执行 job 时，stdout 只输出一行一个 JSON 的状态事件，方便脚本解析。事件类型固定为：
+执行任务时，stdout 只输出一行一个 JSON 的状态事件，方便脚本解析。事件类型固定为：
 
 | 事件 | 说明 |
 | :--- | :--- |
@@ -152,7 +129,7 @@ CLI 启动
 失败时 `finished` 会带 `error.message`：
 
 ```jsonl
-{"type":"finished","command":"analyze","status":"error","timestamp":"2026-05-19T10:00:10.000Z","error":{"message":"Analysis task failed"}}
+{"type":"finished","command":"translate","status":"error","timestamp":"2026-05-19T10:00:10.000Z","error":{"message":"Translation task failed"}}
 ```
 
 ## stderr 与退出码
@@ -160,10 +137,11 @@ CLI 启动
 | 退出码 | 含义 |
 | :--- | :--- |
 | `0` | 成功，或成功显示帮助 / 版本 |
-| `1` | 运行期错误，例如输入文件不存在、任务失败或导出失败 |
-| `2` | 参数错误，例如未知命令、缺少必填参数、扩展名不支持或把翻译专属参数传给 `analyze` |
+| `1` | 运行期错误，例如输入文件不存在、任务失败或译文生成失败 |
+| `2` | 参数错误，例如未知命令、未知参数、缺少必填参数或扩展名不支持 |
 
-stderr 用于输出参数错误、帮助回显和运行期错误，执行任务时，stdout 保持为可解析的 JSONL 状态输出
+- stderr 用于输出启动提示、参数错误和运行期错误，执行任务时 stdout 保持为可解析的 JSONL 状态输出
+- 启动初始化失败时，任务可能尚未开始，此时请检查退出码和 stderr
 
 ## 使用示例
 
@@ -185,18 +163,6 @@ cli.exe translate --input "C:\Games\MyGame\script1.txt" --input "C:\Games\MyGame
 cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH --prompt "C:\Rules\translation-prompt.txt" --glossary "C:\Rules\glossary.xlsx" --pre-replacement "C:\Rules\pre.json" --post-replacement "C:\Rules\post.json" --text-preserve "C:\Rules\preserve.xlsx"
 ```
 
-### 分析术语
-
-```bash
-cli.exe analyze --input "C:\Games\MyGame\game" --output-dir "C:\Output\Glossary" --source-language JA --target-language ZH
-```
-
-### 分析术语并使用自定义提示词
-
-```bash
-cli.exe analyze --input "C:\Games\MyGame\game" --output-dir "C:\Output\Glossary" --source-language ALL --target-language ZH --prompt "C:\Rules\analysis-prompt.txt"
-```
-
 ### macOS 示例
 
 ```bash
@@ -206,7 +172,7 @@ LinguaGacha --cli translate --input ./game --output-dir ./out --source-language 
 ### Linux 示例
 
 ```bash
-LinguaGacha.AppImage --cli analyze --input ./game --output-dir ./glossary --source-language JA --target-language ZH
+LinguaGacha.AppImage --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
 ```
 
 ## 常见错误
@@ -214,10 +180,10 @@ LinguaGacha.AppImage --cli analyze --input ./game --output-dir ./glossary --sour
 | 情况 | 结果 |
 | :--- | :--- |
 | 没有传命令 | 显示全局帮助，退出码为 `0` |
-| 命令名不是 `translate` / `analyze` | 参数错误，退出码为 `2` |
+| 命令名不是 `translate` | 参数错误，退出码为 `2` |
+| 传入未知参数 | 参数错误，退出码为 `2` |
 | 缺少 `--input` / `--output-dir` / `--source-language` / `--target-language` | 参数错误，退出码为 `2` |
 | `--prompt` 不是 `.txt` | 参数错误，退出码为 `2` |
 | 规则文件不是 `.json` / `.xlsx` | 参数错误，退出码为 `2` |
-| `analyze` 使用翻译专属规则参数 | 参数错误，退出码为 `2` |
 | 输入路径或资源文件不存在 | 运行期错误，退出码为 `1` |
 | 任务执行失败 | 运行期错误，退出码为 `1` |
