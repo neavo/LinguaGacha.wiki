@@ -2,7 +2,7 @@
 - 在阅读进阶教程系列之前，请认真阅读 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]，并实际跑通过翻译流程
 
 ## 综述
-- 在 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] 中，我们介绍了使用 [[MTool](https://mtool.app)] 进行傻瓜式游戏汉化的流程
+- 使用 [[MTool](https://mtool.app)] 导出文本是最简单的游戏汉化方式
 - 但是 [[MTool](https://mtool.app)] 在导出文本时，会把语句切分成若干子句或短语，比如：
 ```json
 {

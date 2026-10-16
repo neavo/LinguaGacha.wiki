@@ -2,7 +2,7 @@
 - Before reading the advanced tutorial series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and ensure you have successfully run the translation process.
 
 ## Overview
-- In the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)], we introduced the process of user-friendly game localization using [[MTool](https://mtool.app)].
+- Exporting text with [[MTool](https://mtool.app)] is the easiest way to translate a game.
 - However, when [[MTool](https://mtool.app)] exports text, it splits sentences into several sub-clauses or phrases, for example:
 ```json
 {
@@ -50,12 +50,12 @@
 - Press `Ctrl + S` or click the save button in the upper-left corner of the interface. Name your project file; let's assume it's called `TPP.trans` here.
 
 ## Create Glossary
-- Please refer to the instructions in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossarEN)] to create a glossary.
-- On the `LinguaGacha` -> `Glossary` page, import the created glossary file.
+- In `AGENT`, click `Help me extract terminology`, or make and import a glossary manually as described in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)].
 
 ## Start Translation
-- Copy the `TPP.trans` file to the input folder of `LinguaGacha`.
-- Start the translation and wait for it to complete. The translated `TPP.trans` will be saved in the output folder.
+- In `Project Home`, select `TPP.trans` to create a project.
+- In `AGENT`, click `Help me translate the full text`, then `Help me review and correct the translation`.
+- Click `Generate Translation`. The translated `TPP.trans` is saved in the `{project name}_Translated` folder.
 
 ## Embed Text
 - Open the translated `TPP.trans` file using `T++`.
@@ -90,7 +90,7 @@
       - You can focus your search for targets within these tagged entries.
 - After identifying the targets needing proofreading and correction:
   - Manually correct them directly in `T++`.
-  - Alternatively, tag the text needing correction with the `aqua` label, then place the file back into the input folder for re-translation. The translator will only process these tagged entries.
+  - Alternatively, tag the text needing correction with the `aqua` label, then create a new project from the `.trans` file for re-translation. The translator will only process these tagged entries.
 
 ## Common Issues
 - How to identify the game engine used:
@@ -104,5 +104,6 @@
     - Half-Split Method (Binary Search): Export only half of the files at a time. If the problem is resolved, the problematic text is in the other half. Repeat this process, narrowing down the scope until the specific issue is found.
 
 ## Tutorials in This Series
-- [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLF)
-- [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)
+- [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFEN)
+- [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
+- [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

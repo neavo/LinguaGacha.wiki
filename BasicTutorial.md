@@ -1,45 +1,69 @@
 ## 综述
-- 本教程预计耗时：十五分钟左右，默认您对电脑基本操作比较熟悉
-- 基础教程旨在帮助用户最快的跑通 AI 翻译的流程，体验自助汉化的乐趣
-- 所以不会过多的介绍工作原理和提升翻译效果的细节手段，这些会在后续进阶教程中详细阐述
+- 本教程预计耗时：十分钟左右，默认您对电脑基本操作比较熟悉
+- 基础教程旨在帮助用户最快地跑通 AI 翻译的流程，体验自助汉化的乐趣
+- 推荐流程是让 `AGENT` 依次完成 `术语提取`、`全文翻译`、`自动审校`，然后生成译文
 
-## 获取接口
-- 新手推荐使用 `DeepSeek` 官方提供的 `DeepSeek V3` 接口
-  - 速度快，效果好，无审查
-  - `DeepSeek` 的注册流程请查看 [[接口设置 - DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)]
+```mermaid
+flowchart LR
+  A(["下载应用"]) --> B("设置模型")
+  B --> C("创建工程")
+  C --> D("AGENT 提取术语")
+  D --> E("AGENT 翻译全文")
+  E --> F("AGENT 审校译文")
+  F --> G(["生成译文"])
+```
 
-## 提取文本
-- 如果你要翻译的内容是 `字幕`、`电子书` 或者 `Markdown 文档`，则可以跳过此步骤
-  - `字幕` 指 `.ass` `.srt` 后缀的文件
-  - `电子书` 指 `.txt` `.epub` 后缀的文件
-  - `Markdown 文档` 指 `.md` 后缀的文件
-- 如果你要翻译的内容是游戏，请确认它可以被 [[MTool](https://mtool.app)] 支持，[[MTool](https://mtool.app)] 不支持的游戏将在进阶教程中讨论
-  - 下载 `MTool`，参考其官网的 [[教程](https://mtool.app/tutorial.php)] 启动游戏
-  - 游戏启动完毕后，点击 `翻译` 标签页，点击 `开始新的翻译` 按钮，等待数据加载完毕后，点击 `导出待翻译的原文` 按钮
-  - 游戏目录下的 `ManualTransFile.json` 文件即为该游戏的文本
+## 下载应用
+- 从 [[发布页](https://github.com/neavo/LinguaGacha/releases)] 下载最新版本的 `LinguaGacha`
+  - Windows：根据 CPU 类型下载 `*_Windows_x64.zip` 或 `*_Windows_arm64.zip`，解压后双击 `app.exe` 启动
+  - macOS：下载 `*.dmg` 并拖到应用程序文件夹，首次启动前在终端执行 `sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app`
+  - Linux：下载 `*.AppImage`，执行 `chmod +x LinguaGacha*.AppImage` 后运行
 
-## 下载并设置翻译器
-- 从 [[发布页](https://github.com/neavo/LinguaGacha/releases)] 下载最新版本的 `LinguaGacha`，并解压缩到任意文件夹
-- 双击 `app.exe` 启动应用，然后按照 `获取接口` 步骤中的说明设置接口，并 `激活接口`
-- 在 `项目设置` 页面，设置 `原文语言` 与 `译文语言`，默认为从 `日文` 翻译到 `中文`
-- 在 `基础设置` 页面，将 `并发任务数` 设置为 `32` `👈👈 可选步骤`
+## 设置模型
+- 打开 `模型管理` 页面，选择一个预设模型并填入 `接口密钥`
+  - 新手推荐 `DeepSeek`，速度快，效果好，无显卡要求，设置方法见 [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)]
+  - 其他模型的设置方法见 [[模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)]
+- 点击 `测试` 确认接口可用
 - 以上步骤只需要设置一次
 
+## 准备文本
+- `字幕`、`电子书`、`Markdown 文档` 一般不需要预处理，直接使用即可
+- `RPG Maker` 游戏（XP、VX、VX Ace、MV、MZ）可以直接选择游戏目录，详见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
+- 其他游戏需要先用对应工具导出文本，例如 [[MTool](https://mtool.app)]、[[SExtractor](https://github.com/satan53x/SExtractor)]、[[Translator++](https://dreamsavior.net/translator-plusplus)]
+- 全部支持的格式见 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
+
 ## 创建工程
-- 打开 `开始翻译` 页面，点击 `选择文件` 按钮，选择你要翻译的文件或包含文本的文件夹
-- 在弹出的对话框中选择工程文件的保存位置（`.lg` 文件），建议保存在容易找到的位置
-- 点击 `创建` 按钮，等待工程创建完成
+- 打开 `工程主页`，在 `新建工程` 区域点击或拖入要翻译的文件或文件夹
+- 选择工程文件（`.lg`）的保存位置，点击 `创建工程`
+  - 保存位置的默认行为可以在 `基础设置` - `工程文件保存位置` 中修改
+- 工程创建完成后即不再需要源文件，所有原文、译文与规则都保存在 `.lg` 文件中
+- 以后可以在 `工程主页` 的 `打开工程` 区域继续之前的工作
 
-## 开始翻译
-- 工程创建完成后，会自动加载该工程
-- 点击 `开始` 按钮启动翻译任务，`DeepSeek` 的速度很快，一般几分钟就可以完成翻译
-- 翻译进度会实时显示在界面上，你可以随时查看当前进度
-- 如果翻译的是 `字幕`、`电子书` 或者 `Markdown 文档`，到此已完成
+## 设置语言
+- 打开 `基础设置` 页面，设置 `原文语言` 与 `译文语言`，默认为从 `日文` 翻译到 `中文`
 
-## 导出与载入文本
-- 翻译完成后，点击 `导出` 按钮将翻译结果写入文件
-- 导出的文件会保存在工程文件（`.lg`）所在的目录下，文件夹名为 `{工程名}_译文`
-- 如果该文件夹已存在，系统会自动添加时间戳后缀（如 `_20250203_143052`）以避免覆盖之前的导出结果
-- 将导出的 `ManualTransFile.json` 文件复制到游戏目录，然后使用 `MTool` 启动游戏
-- 游戏启动完毕后，点击 `翻译` 标签页，点击 `加载翻译文件` 按钮，选择翻译后的 JSON 文件
-- 稍等片刻就会加载汉化文本了，以后每次启动游戏也会自动加载汉化文本
+## 使用 AGENT 翻译
+- 打开 `AGENT` 页面，在底部操作栏选择 `AGENT 模型`
+- 依次点击界面上的预设指令，或直接用自然语言描述任务：
+  - `帮我提取术语`　`👈👈 可选但推荐，对质量很重要`
+  - `帮我翻译全文`
+  - `帮我审校译文`　`👈👈 可选但推荐，对质量很重要`
+- AGENT 在写入工程数据前会请求批准，你可以逐次确认，也可以切换为 `自动批准`
+- 更多用法见 [[AGENT](https://github.com/neavo/LinguaGacha/wiki/Agent)]
+
+> 不想使用 AGENT 时，也可以在 `工作台` 页面点击 `翻译` - `开始翻译` 直接批量翻译，此时翻译质量依赖于你手动维护的 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 等规则
+
+## 生成译文
+- 点击 `AGENT` 底部操作栏或 `工作台` 上的 `生成译文` 按钮
+  - 如果仍有校对警告，应用会提示先使用 AGENT 自动审校，你也可以选择继续生成
+- 译文保存在工程文件（`.lg`）所在的目录下：
+  - `{工程名}_译文`：译文文件
+  - `{工程名}_译文_双语对照`：字幕与电子书的双语对照文件
+  - 如果目录已存在，会自动添加时间戳后缀，避免覆盖之前的结果
+- 游戏文本需要用提取时的工具重新导入游戏，例如：
+  - `MTool`：将译文 `ManualTransFile.json` 复制到游戏目录，在 `MTool` 的 `翻译` 标签页点击 `加载翻译文件`
+  - `RPG Maker`：将输出目录中的游戏文件覆盖到游戏目录，详见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
+
+## 下一步
+- 想要人工检查和修改译文，请看 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)]
+- 想要进一步提升质量，请看 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)]、[[文本保护](https://github.com/neavo/LinguaGacha/wiki/TextPreserve)]、[[文本替换](https://github.com/neavo/LinguaGacha/wiki/Replacement)]

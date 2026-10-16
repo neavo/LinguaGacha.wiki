@@ -2,7 +2,7 @@
 - 在阅读进阶教程系列之前，请认真阅读 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]，并实际跑通过翻译流程
 
 ## 综述
-- 在 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)] 中，我们介绍了使用 [[MTool](https://mtool.app)] 进行傻瓜式游戏汉化的流程
+- 使用 [[MTool](https://mtool.app)] 导出文本是最简单的游戏汉化方式
 - 但是 [[MTool](https://mtool.app)] 在导出文本时，会把语句切分成若干子句或短语，比如：
 ```json
 {
@@ -50,12 +50,12 @@
 - 按快捷键 `Ctrl + S` 或点击界面左上角的保留按钮，给项目文件取一个名字，在此我们假设你的项目文件叫 `TPP.trans`
 
 ## 制作术语表
-- 请参考 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 中的说明制作术语表
-- 在 `LinguaGacha` - `术语表` 页面，导入制作完成的术语表文件
+- 在 `AGENT` 中点击 `帮我提取术语`，或参考 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 中的说明手动制作并导入术语表
 
 ## 开始翻译
-- 将 `TPP.trans` 文件复制到 `LinguaGacha` 的输入文件夹
-- 开始翻译，并等待翻译完成，翻译后的 `TPP.trans` 将保存在输出文件夹
+- 在 `工程主页` 选择 `TPP.trans` 创建工程
+- 在 `AGENT` 中依次点击 `帮我翻译全文`、`帮我审校译文`
+- 点击 `生成译文`，翻译后的 `TPP.trans` 将保存在 `{工程名}_译文` 文件夹中
 
 ## 嵌入文本
 - 使用 `T++` 打开翻译后的 `TPP.trans`
@@ -90,7 +90,7 @@
       - 可以重点在这些标签中寻找目标
 - 找到需要校对和修正的目标后：
   - 直接在 `T++` 中手动对其进行修正
-  - 将需要修正的文本打上 `水蓝色 aqua` 标签，然后重新放入输入文件夹进行翻译，翻译器只会翻译这部分文本
+  - 将需要修正的文本打上 `水蓝色 aqua` 标签，然后用该 `.trans` 文件新建工程进行翻译，翻译器只会翻译这部分文本
 
 ## 常见问题
 - 如何识别游戏所使用的引擎：

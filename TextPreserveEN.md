@@ -1,12 +1,11 @@
 ## Foreword
 
-- Before reading the Advanced Tutorial Series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and ensure you have successfully run through the translation process.
+- Before you read the advanced tutorials, read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and complete one translation
 
 ## Feature Description
 
-- This is an expert feature. Please enable `Expert Mode` first.
-- In translation tasks, there are often text segments that need to remain unchanged in the translated text, without requiring translation.
-- For example, in the following text, `\C[9]` and `\C[18]` are color codes and should not be translated.
+- In translation tasks, some text must stay unchanged in the translation
+- For example, in the text below, `\C[9]` and `\C[18]` are color codes and must not be translated
 
 ```js
 [フォーマルコア]ソウルフォージ・ギアの性能の傾向を変動させる。
@@ -14,72 +13,58 @@
 ```
 
 ```js
-[Standard Core]Changes the performance tendency of Soul Forge Gear.
-\C[9]↑↑Attack・Agility\CR / \C[18]↓Defense\CR
+[Formal Core] Changes the performance tendency of Soul Forge Gear.
+\C[9]↑↑攻撃・敏捷\CR / \C[18]↓防御\CR
 ```
 
-- In such cases, this feature can be used to protect these text segments and prevent them from being translated.
+- Use this feature to preserve such text segments, so that they are not translated
 
-## Operating Modes
+## Modes
 
-The text preservation feature provides three operating modes:
+On the `Text Preserve` page, select the text preserve mode:
 
 | Mode | Description |
 |------|-------------|
-| **Off** | Do not use any text preservation rules |
-| **Smart** | Automatically determine text format and game engine based on content, and intelligently select appropriate preservation rules (**Default**) |
-| **Custom** | Use user-defined rules for matching. The UI also provides preset rules for various common game engines |
+| **Off** | No preserve rules are used. The AI decides how to process the text |
+| **Smart** | Selects suitable preserve rules automatically for the text format and game engine (**default**) |
+| **Custom** | Uses the regular expression rules on this page |
+
+- In all modes, basic content such as whitespace and line breaks is always preserved
+- After you change the mode, the app refreshes the proofreading results. After a short time, the new check results show on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
 
 ## Smart Rules
 
-- When `Smart` mode is selected, the system automatically loads corresponding preset rules based on text type and language
-- Preset rule file location: `resource/preset/text_preserve/{language}/{text_type}.json`
-- Supported text types include: General, KAG engine, RenPy engine, RPGMaker, WOLF engine, etc.
+- In `Smart` mode, the app uses the built-in rules for the file format automatically
+- Built-in rules are available for `RPGMaker`, `WOLF`, `RenPy`, `KAG`, and other engines. They are in `builtin/text_preserve/preset/` in the app folder
+- `Smart` mode works well for most text formats and game engines. Usually, you do not need custom rules
 
 ## Custom Rules
 
-- When `Custom` mode is selected, the system directly uses rules added by the user in the UI for matching
-- Custom rules use `Python standard regular expression` syntax
-- Multiple rules can be used simultaneously, and multiple rules will be automatically joined with `|`
+- In `Custom` mode, the rules that you add on this page are used
+- Rules use `JavaScript regular expression` syntax. Matching is not case-sensitive
+- Each rule can have a note. The note is only a reminder and has no effect
+- Use `Preset` to import the built-in rules of an engine and change them as necessary
+
+### Make Rules with AGENT
+
+- We recommend that AGENT makes the rules, for example: `Check which control codes in this game must be preserved, and make text preserve rules for them`
+- AGENT uses the `text-preserve` skill to scan the source text and decide what to preserve. It asks for approval before it writes
 
 ### Matching Logic
 
-- Each rule will be applied sequentially to the `original text` to find `target text segments`
-- If a match is found, different preservation methods will be applied depending on the position of the `target text segment` within the text:
-  - For `target text segments` at the beginning or end of each line in the `original text`, they will be directly removed before translation and reinserted after translation
-  - For other `target text segments`, corresponding prompt combinations will be constructed to instruct the model to preserve them as is during translation
-  - When multiple rules match consecutively, the matched `target text segments` will be merged and processed together
+- The app matches all rules against the `source text` to find the `target segments` to preserve
+- When matches of different rules overlap, the match that starts first wins. If they start at the same position, the earlier rule wins
+- Items that contain only `target segments` are not translated
+- Other `target segments` are added to the prompt as examples, and the model is told to keep them unchanged
 
-### Preset Rules
+## Result Check
 
-In custom mode, the UI provides the following preset rules for common engines:
+- After translation, the app checks whether the preserved segments are unchanged in the translation
+- Items that fail are marked `Text Preserve Failed` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+- We recommend `Help me review and correct the translation` in AGENT to correct them together
 
-- **General**: `\[.+?\]`, `<.+?>` and other common code formats
-- **RPGMaker**: Color codes, variables, control characters, etc.
-- **WOLF**: WOLF engine-specific code formats
-- **RenPy**: RenPy engine tags and codes
-- **KAG**: KAG engine code formats
+## FAQ
 
-## Protection Mechanisms
-
-The text preservation feature ensures protected content is not translated through the following mechanisms:
-
-1. **Prefix/Suffix Processing**: Automatically removes text segments matching preservation rules at line start/end, and reinserts them after translation
-2. **Prompt Guidance**: Provides examples of protected codes in translation prompts, requiring the model to preserve them as is
-3. **Result Checking**: Checks after translation whether protected content has been modified
-4. **Code Repair**: Automatically repairs extra or missing protected code segments in the translated text
-
-## Configuration Options
-
-The following configurations can be adjusted in `Expert Settings`:
-
-- **Auto-process prefix/suffix preserved text** (`auto_process_prefix_suffix_preserved_text`)
-  - Default: `Enabled`
-  - Description: Whether to automatically remove text segments matching preservation rules at line start/end, and reinsert them after translation
-
-## Frequently Asked Questions
-
-- `Smart` mode performs well with most text formats and game engines. If there are no special requirements, custom rules are generally not needed
-- If the game uses special code formats, it is recommended to use `Custom` mode to add corresponding rules
-- When adding rules, it is recommended to test on a small amount of text first to ensure the rule does not accidentally affect normal text
-
+- If a game uses special code formats, use `Custom` mode and add rules for them
+- Test new rules on a small amount of text first, to make sure that they do not match normal text
+- The match column on the rules page shows which items a rule matches

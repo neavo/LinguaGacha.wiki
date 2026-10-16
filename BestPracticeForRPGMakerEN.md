@@ -1,76 +1,75 @@
-## Foreword
-- Before reading the Advanced Tutorials series, please carefully read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and actually run through the translation process.
+## Preface
+- Before you read the advanced tutorials, read the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] and complete one translation
 
 ## Overview
-- In the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)], we introduced the process of using [[MTool](https://mtool.app)] for a straightforward game localization.
-- However, when exporting text, [[MTool](https://mtool.app)] splits sentences into several clauses or phrases, for example:
-```json
-{
-    "名前も姿ももう知られちゃってる……。\nうう、恥ずかしい……。": "……",
-    "名前も姿ももう知られちゃってる……。": "……",
-    "うう、恥ずかしい……。": "……",
-}
+- `LinguaGacha` supports `RPG Maker XP`, `VX`, `VX Ace`, `MV`, and `MZ` games natively. You do not need `MTool` or `Translator++` to extract the text
+- After translation, the app generates game files. Copy them over the game folder to get an embedded translation. The game does not need a translation tool to run
+- With the built-in `rpgmaker` skill, `AGENT` can process control codes, name boxes, choice branches, plugin parameters, and other game-specific text
+
+```mermaid
+flowchart LR
+  A(["Prepare a clean game"]) --> B("Create a project from the game folder")
+  B --> C("AGENT extracts terminology")
+  C --> D("AGENT translates and reviews")
+  D --> E("Generate Translation")
+  E --> F(["Copy over the game folder"])
 ```
-- If these fragmented phrases are translated directly, the translation quality will be low due to the lack of subjects and other morphemes, often leading to incorrect results.
-- This tutorial will introduce another method that can achieve better translation quality and does not require `MTool` to run the game: `Embedded Localization`.
 
-## Extracting Text
-- Download `Translator++` (hereinafter referred to as `T++`), the free version is sufficient. Unzip it to any directory and double-click `Translator++.exe` to run the application.
-- On the start screen, select `Create New Project` - `RPGMaker Parser v2`, navigate to the directory of the game to be translated, and click `Create Project`.
-- Depending on the amount of game content, it takes some time to read the game content. After the progress bar is complete, click the `Close` button.
-- If a prompt box pops up asking `Do you also want to load JavaScript files?`, click the right button `I Know the risk, Proceed!`.
-- Press `Ctrl + S` or click the save button in the upper left corner of the interface to give the project file a name. Here we assume your project file is called `TPP.trans`.
+## Prepare the Game
+- Use a clean copy of the game. Games that `MTool` has injected into, or that are already translated, cannot be used
+- We recommend that you make a full copy of the game folder and work on the copy
+- These game forms are supported without manual unpacking:
+  - `MV`, `MZ`: an unpacked `data` folder (including `www/data`), or a `Game.exe` packed with `Enigma Virtual Box`
+  - `XP`, `VX`, `VX Ace`: an unpacked `Data` folder, or `.rgssad`, `.rgss2a`, or `.rgss3a` archives
 
-## Creating a Glossary
-- Please refer to the instructions in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] to create a glossary.
-- On the `LinguaGacha` - `Glossary` page, import the completed glossary file.
+## Create a Project
+- In `Project Home` - `Create Project`, select the game folder. You can also select the game's `Game.exe`
+  - If the folder has more than one packed entry, select the `.exe` that you want to translate
+- When the project is created, the app:
+  - Creates a `backup_lg` folder in the game folder and keeps the original game files in it
+  - Unpacks packed data when necessary, so that the game can run with the translated data
+- Keep the `backup_lg` folder. It is the source baseline for later imports
+  - If new source files are added to a game folder that was already imported, create the project again from a new game folder
 
-## Importing Character Name Restoration Data
-- If the target game is not `RPGMaker MV/MZ` engine, you can skip this step.
-- Please refer to the instructions in [[Replacement](https://github.com/neavo/LinguaGacha/wiki/ReplacementEN)] to find `Actors.json`.
-- On the `LinguaGacha` - `Pre-translation Replacement` page, import the `Actors.json` file.
+## Make a Glossary
+- In `AGENT`, click `Help me extract terminology`. AGENT extracts proper nouns from actors, maps, items, and other data
+- You can also make or import a glossary manually. See [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)]
+- After extraction, check the actor names and genders
 
-## Start Translation
-- Copy the `TPP.trans` file to the input folder of `LinguaGacha`.
-- Start the translation and wait for it to complete. The translated `TPP.trans` will be saved in the output folder.
+## Translate
+- In `AGENT`, click `Help me translate the full text`, then click `Help me review and correct the translation`
+- AGENT loads the `rpgmaker` skill automatically and processes text by the engine rules:
+  - Translated by default: dialog, scrolling text, choices, database names and descriptions, system terms, map display names, and more
+  - Skipped by default: database `note` fields, event comments, plugin parameters, and strings in scripts
+- Items that are skipped by default can also contain text that the player sees, for example UI text that a plugin draws
+  - You can ask AGENT to check them: `Check the plugin parameters for UI text that needs translation`
+  - You can also filter items with the `Rule Skipped` status on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page and process them manually
+  - Before you release such text for translation, make sure that the program does not use it for comparisons or lookups. If it does, the game can fail
 
-## Embedding Text
-- Open the translated `TPP.trans` with `T++`.
-- Click the `Export Project` button on the toolbar in the upper left corner, select `Export to Folder`, and navigate to the export path.
-  - If there is a subfolder named `www` in the `Game Folder`, select `www` as the export target.
-  - If there is no subfolder named `www` in the `Game Folder`, select the `Game Folder` directly as the export target.
-- Click the `Export Files` button and wait for the progress bar to finish.
-- Enter the game to see if the localization is complete and if it can run normally.
-- Most games made with the `RPGMaker` series engine can run directly after translation. There may be a small amount of UI text that is not translated, but it generally does not affect the overall experience.
-- If you have higher requirements for translation quality, please continue reading.
+## Generate and Embed the Translation
+- Click `Generate Translation`. The translation is saved in the `{project name}_Translated/{game folder name}/` folder
+- Copy all contents of that folder into the game folder and overwrite files with the same names
+- Start the game and check that the translation shows and that the game runs correctly
 
-## Text Proofreading and Translation Correction
-- If you have higher requirements for translation quality, you can use `T++` to proofread and correct the text.
-- The main targets of proofreading include the following categories:
-  - Translation errors: literal meaning.
-  - Code errors:
-    - The biggest peculiarity of game text is that it is mixed with styles or control codes such as `\c[1]` and `\n[2]`.
-    - In most cases, these codes need to be retained as they are in the translation. If there are errors, the text style may be incorrect at best, and the game may not run at worst.
-    - The translator has also made many optimizations in this regard, but due to the randomness of AI translation and the diversity of codes, there will be more or less some omissions.
-  - Untranslated text, divided into two categories:
-    - Text that should be translated but was missed by the model.
-      - Similar to code errors, some text should have been translated, but due to the randomness of AI translation, it was not actually translated.
-    - Text that theoretically does not need to be translated but actually needs to be translated.
-      - To avoid the aforementioned code errors, the translator automatically recognizes and skips some text entries that theoretically do not need to be translated.
-      - However, due to the different coding habits of game developers, sometimes some entries that actually need to be translated are also mixed in.
-      - These entries that `theoretically do not need to be translated` are tagged with `red`, `blue`, or `gold`.
-      - You can focus on finding the target in these tags.
-- Find the target that needs proofreading and correction:
-  - You can choose to manually correct it directly in `T++`.
-  - You can also tag the text that needs to be corrected with `aqua` and put it back into the input folder for translation. The translator will only translate this part of the text.
+## Font Problems
+- The default font of some games has no characters for the target language. Translated text then shows as boxes or blank
+- In this case, replace the font that the game uses. The method depends on the engine and plugins. You can send the game's font settings file to AGENT and ask how to change it
+- You can use [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] as the replacement font
 
-## Frequently Asked Questions
-- How to identify the engine used by the game:
-  - You can refer to the video [[Identifying Several Game Engines (Part 1)](https://www.bilibili.com/video/BV1gx42127SX)].
-- Does the game need `T++` to run?
-  - No, embedded translation directly modifies the original files of the game. Once the translation is complete, the translation tool is no longer needed.
-- After embedding the text, the game does not run normally.
-  - Although `LinguaGacha` can now automatically handle most games, it is normal that a small number of games cannot be fully automatically processed.
-  - This situation is generally caused by some text that should not be translated being translated. Please find the text that caused the problem, restore it, and the problem can be solved.
-  - Finding the problem mainly depends on experience and intuition. There is no general rule, but there is a general method:
-    - The bisection method, that is, export only half of the files at a time. If the problem is solved, then the problematic text is in the other half, and so on, until the specific problem point is found.
+## FAQ
+- How do I identify the game engine?
+  - See the video [[Identifying Several Game Engines (Part 1)](https://www.bilibili.com/video/BV1gx42127SX)]
+- Does the game need `LinguaGacha` or another translation tool to run?
+  - No. The embedded translation changes the game data files directly. After translation, you do not need a translation tool
+- The game does not run correctly after I embed the translation
+  - Usually, text that the program uses was translated, for example an actor name that a conditional branch compares, or a parameter that a plugin reads
+  - Send the error message to AGENT and ask it to check the related items with the `rpgmaker` skill
+  - You can also use the bisection method: copy only half of the data files. If the problem stops, the problem text is in the other half. Continue until you find it
+  - To restore the original game, copy the files from `backup_lg` over the game folder
+- I still use the old `Translator++` workflow
+  - `LinguaGacha` still supports `Translator++` project files (`.trans`), but for `RPG Maker` games we recommend the native import
+
+## Related Tutorials
+- [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFEN)
+- [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
+- [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

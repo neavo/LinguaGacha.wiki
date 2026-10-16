@@ -41,51 +41,43 @@
 
 ## Glossary Creation Methods
 
-- Manually compile terms from source material
-- Use [KeywordGacha](https://github.com/neavo/KeywordGacha) - `AI-powered next-generation tool for generating glossaries` 👈👈
-- **Critical Note**: Even AI-generated glossaries from KeywordGacha require rigorous manual verification
+- We recommend that AGENT makes the glossary: on the `AGENT` page, click `Help me extract terminology`
+  - AGENT uses the `glossary` skill to extract proper nouns from the source text and adds descriptions such as gender
+  - AGENT asks for approval before it writes to the project, so you can check the result first
+- You can also ask AGENT to check and clean up an existing glossary, for example `Check the glossary for entries that should not be in it`
+- Command-line users can use the `analyze` command to generate glossaries in batch. See [[CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)]
+- You can also make a glossary manually from the source text
+- **Important**: check automatically generated results carefully, especially character names and genders
 
-## Auto Glossary (Laboratory Feature)
+## Glossary Page
 
-- **Location**: `Laboratory` -> `Auto Glossary` toggle
-- **Description**: Automatically extracts character names not in the glossary during translation and adds them to the glossary
-- **Limitations**:
-  - Only applicable to non-Sakura models
-  - Only adds entries containing gender information (male/female)
-- **Recommendation**: Use with manual review to ensure accuracy of automatically extracted terms
+- The switch on the page controls whether the glossary is used during translation
+- You can set each term to `Case-sensitive`
+- The match column shows the number of items that contain the term. Use `Query source` to find them, or `Query subset relations` to find terms that contain each other
 
-## Preset Rules
+## Presets
 
-You can save commonly used glossary data as presets for quick loading in new projects.
+You can save frequently used glossary data as presets for quick loading in new projects.
 
-### Preset File Locations
-
-- Chinese presets: `resource/preset/glossary/zh/`
-- English presets: `resource/preset/glossary/en/`
-- User custom presets: `resource/preset/glossary/user/`
-
-### Built-in Presets
-
-- `01_example.json` - Simple example of glossary formatting
-- `02_common_menu_text.json` - Text for commonly used menu items in games
-
-### Custom Presets
-
-- Export your commonly used glossary as a `.json` file
-- Place it in the corresponding language preset folder
-- It will be automatically loaded when creating new projects (if default preset is configured)
+- On the glossary page, click `Preset` to `Import` a preset, `Save Preset`, rename it, or delete it
+- After you `Set as Default Preset`, it is loaded automatically when you create a new project
+- Built-in presets:
+  - `Example` - a simple example of how to write a glossary
+  - `Common Menu Text` - common menu text in games
+- Built-in presets are in `builtin/glossary/preset/` in the app folder. User presets are saved in `userdata/glossary/`
 
 ## Import and Export
 
-- **Supported formats**: JSON (`.json`) and Excel (`.xlsx`)
-- **Import supports three formats**:
-  - Standard dictionary list: `[{"src": "...", "dst": "...", "info": "..."}, ...]`
+- Supported formats: JSON (`.json`) and Excel (`.xlsx`). You can also drag a file onto the page to import it
+- Three formats are supported for import:
+  - Standard list: `[{"src": "...", "dst": "...", "info": "..."}, ...]`
   - Actors.json (RPG Maker): `[{"id": 1, "name": "...", "nickname": "..."}, ...]`
   - Key-value dictionary: `{"src": "dst", ...}`
-- **Export generates both** `.xlsx` and `.json` formats
+- If duplicate rules are found during import, you can select how to handle them
+- Export creates both `.xlsx` and `.json` files
 
-## Glossary Effectiveness Check
+## Glossary Check
 
-- After translation, the system automatically checks if glossary terms were correctly applied in the translated text
-- If glossary terms are not properly translated, a warning will be shown in the result check
-
+- After translation, the app checks automatically whether the glossary is applied in the translation
+- Terms that are not applied are marked `Glossary Not Applied` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page, where you can filter them
+- We recommend `Help me review and correct the translation` in AGENT to correct them together

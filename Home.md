@@ -1,34 +1,47 @@
 ## 中文
-- 综合
+- 入门
   - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
   - [文件格式支持](SupportedFileFormat)
-  - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
-  - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
-  - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
-- 接口设置
+- 模型设置
+  - [模型管理](ModelManagement)
   - [DeepSeek](DeepSeek)
+- AGENT
+  - [AGENT](Agent)
+  - [技能](Skills)
 - 功能说明
+  - [校对](Proofreading)
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
   - [文本替换](Replacement)
   - [MTool 优化器](MToolOptimizer)
   - [命令行模式](CLIMode)
+- 引擎实践
+  - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](BestPracticeForRPGMaker)
+  - [高质量翻译 WOLF 引擎游戏的最佳实践](BestPracticeForWOLF)
+  - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
 - 社区经验
   - [无复杂加密 kirikiri 引擎机翻笔记](https://github.com/neavo/LinguaGacha/discussions/181)
 
 ## English
-- Overall
+- Getting Started
   - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [File Format Support](SupportedFileFormatEN)
-  - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
-  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
-- Provider
+- Model Setup
+  - [Model Management](ModelManagementEN)
   - [DeepSeek](DeepSeekEN)
+- AGENT
+  - [AGENT](AgentEN)
+  - [Skills](SkillsEN)
 - Feature Description
+  - [Proofreading](ProofreadingEN)
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
   - [Text Replacement](ReplacementEN)
   - [MTool Optimizer](MToolOptimizerEN)
   - [CLI Mode](CLIModeEN)
+- Engine Best Practices
+  - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
+  - [Best Practices for High-Quality Translation of WOLF Engine Games](BestPracticeForWOLFEN)
+  - [Best Practices for High-Quality Translation of RenPy Engine Games](BestPracticeForRenPyEN)
 - Video Tutorial
   - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
