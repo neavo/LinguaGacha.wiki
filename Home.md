@@ -5,10 +5,8 @@
 - 模型设置
   - [模型管理](ModelManagement)
   - [DeepSeek](DeepSeek)
-- AGENT
-  - [AGENT](Agent)
-  - [技能](Skills)
 - 功能说明
+  - [AGENT](Agent)
   - [校对](Proofreading)
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
@@ -29,10 +27,8 @@
 - Model Setup
   - [Model Management](ModelManagementEN)
   - [DeepSeek](DeepSeekEN)
-- AGENT
-  - [AGENT](AgentEN)
-  - [Skills](SkillsEN)
 - Feature Description
+  - [AGENT](AgentEN)
   - [Proofreading](ProofreadingEN)
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
