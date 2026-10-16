@@ -104,6 +104,15 @@
 ## Generate the Translation
 - After AGENT completes translation and review, click `Generate Translation` in the bottom action bar. See the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)]
 
+## Troubleshooting
+- For any problem that you find in the translation or in the game, such as untranslated text, errors, garbled text or boxes, or misaligned text, take a screenshot and give it to AGENT
+- Drag the screenshot into the input box and describe the problem in a few words, for example:
+  - `This text is not translated, here is the screenshot, find it and translate it`
+  - `The game shows an error, here is the screenshot, help me find the translations that cause it`
+  - `This is the game folder, tell me which engine it uses and which tutorial to read`
+- After AGENT corrects the problem, `Generate Translation` again
+- For engine-specific notes, see the related best practice tutorial
+
 ## Recommendations
 - Extract terminology first, then translate the full text, then review. This gives the most stable quality
 - Tell AGENT the background of the work, the character settings, and the style that you want. AGENT follows them in translation and review

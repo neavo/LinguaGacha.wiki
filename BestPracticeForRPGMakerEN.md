@@ -41,31 +41,31 @@ flowchart LR
 - AGENT loads the `rpgmaker` skill automatically and processes text by the engine rules:
   - Translated by default: dialog, scrolling text, choices, database names and descriptions, system terms, map display names, and more
   - Skipped by default: database `note` fields, event comments, plugin parameters, and strings in scripts
-- Items that are skipped by default can also contain text that the player sees, for example UI text that a plugin draws
-  - You can ask AGENT to check them: `Check the plugin parameters for UI text that needs translation`
-  - You can also filter items with the `Rule Skipped` status on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page and process them manually
-  - Before you release such text for translation, make sure that the program does not use it for comparisons or lookups. If it does, the game can fail
+- Skipped content can contain text that the player sees, such as UI text that a plugin draws. If you find untranslated text after embedding, see `Troubleshooting` below
 
 ## Generate and Embed the Translation
 - Click `Generate Translation`. The translation is saved in the `{project name}_Translated/{game folder name}/` folder
 - Copy all contents of that folder into the game folder and overwrite files with the same names
 - Start the game and check that the translation shows and that the game runs correctly
 
-## Font Problems
-- The default font of some games has no characters for the target language. Translated text then shows as boxes or blank
-- Drag a screenshot of the display problem into the `AGENT` input box and let AGENT explain how to replace the font. The method depends on the engine and plugins
-- You can use [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)] as the replacement font
+## Troubleshooting
+- For any problem that you find in the game, such as untranslated text, errors, garbled text or boxes, or misaligned text, take a screenshot and give it to AGENT:
+  - Drag the screenshot into the `AGENT` input box and describe the problem in a few words
+  - `This UI text is not translated, here is the screenshot, find it and translate it`
+  - `The game shows an error, here is the screenshot, help me find the translations that cause it`
+  - `The text in the game shows as boxes, here is the screenshot, how do I fix it`
+- With the `rpgmaker` skill, AGENT finds the related items, for example UI text in plugin parameters, or names that conditional branches compare or plugins read, and suggests corrections
+- After AGENT corrects them, `Generate Translation` again and copy it over the game folder
+- Notes:
+  - Text that shows as boxes or blank usually means that the default font of the game has no characters for the target language. Replace the font, for example with [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]
+  - To restore the original game, copy the files from `backup_lg` over the game folder
 
 ## FAQ
 - How do I identify the game engine?
-  - See the video [[Identifying Several Game Engines (Part 1)](https://www.bilibili.com/video/BV1gx42127SX)]
+  - Drag the game folder into `Create Project`. If it is an `RPG Maker` game, the app identifies it automatically
+  - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 - Does the game need `LinguaGacha` or another translation tool to run?
   - No. The embedded translation changes the game data files directly. After translation, you do not need a translation tool
-- The game does not run correctly after I embed the translation
-  - Usually, text that the program uses was translated, for example an actor name that a conditional branch compares, or a parameter that a plugin reads
-  - Drag a screenshot of the error or the abnormal screen into the `AGENT` input box: `The game shows an error, here is the screenshot, help me find the translations that cause it`
-  - With the `rpgmaker` skill, AGENT checks text that the program uses, such as name dependencies, conditional branch comparisons, and plugin parameters, and suggests corrections
-  - To restore the original game, copy the files from `backup_lg` over the game folder
 - I still use the old `Translator++` workflow
   - `LinguaGacha` still supports `Translator++` project files (`.trans`), but for `RPG Maker` games we recommend the native import
 

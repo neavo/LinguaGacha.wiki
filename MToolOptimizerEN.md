@@ -67,7 +67,7 @@ When exporting text, [[MTool](https://mtool.app)] will split sentences into seve
 - These two short sentences are split from a complete sentence.
 - After translation, it becomes a complete sentence, and the translation is all mapped to the first line, with no content in the second line.
 - In most cases, these two short sentences are also displayed together, so the actual display effect will not be wrong.
-- If a small number of display misalignment problems do occur, edit the translation of the related full sentence on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page, or send a screenshot of the problem to AGENT.
+- If a small number of display misalignment problems do occur, give a screenshot of the problem to AGENT: `The text here is misaligned, here is the screenshot, correct it`
 
 ## Warning
 

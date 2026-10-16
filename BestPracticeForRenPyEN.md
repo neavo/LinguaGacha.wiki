@@ -22,7 +22,7 @@
 
 ## FAQ
 - How do I identify the game engine?
-  - See the video [[Identifying Several Game Engines (Part 1)](https://www.bilibili.com/video/BV1gx42127SX)]
+  - Give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 - Does the game need `LinguaGacha` or another translation tool to run?
   - No. The embedded translation changes the original game files directly. After translation, you do not need a translation tool
 
