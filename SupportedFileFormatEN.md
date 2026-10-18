@@ -2,22 +2,31 @@
 
 When you create a project or add files on the `Workbench`, you can select one file or a full folder (including subfolders).
 
+### ✅ Supported Formats
+
 | Type | Formats | Notes |
 |:---|:---|:---|
 | Subtitles | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | Translates the lines and keeps timing and styles |
 | E-books | `.txt` `.epub` | Translates all content |
 | PDF | `.pdf` | AGENT only |
 | Markdown | `.md` | Translates all content |
-| [RPG Maker](https://www.rpgmakerweb.com) games | Game folder | See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 | Text exported by [RenPy](https://www.renpy.org) | `.rpy` | |
 | Text exported by [MTool](https://mtool.app) | `.json` | |
-| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.txt` `.json` `.xlsx` | |
+| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.txt` `.json` | |
 | Text exported by [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) | `.json` | |
-| [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` | |
-| Text exported by [Translator++](https://dreamsavior.net/translator-plusplus) | `.xlsx` | |
-| Text exported by the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) | `.xlsx` | Identified automatically. Import it directly |
+| [WOLF RPG](https://silversecond.com/WolfRPGEditor) games | Game folder | Supports `WOLF RPG 3`. See [[WOLF RPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
+| [RPGMaker](https://www.rpgmakerweb.com) games | Game folder | Supports `XP` `VX` `VX Ace` `MV` `MZ`. See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
-> 💡 The `Supported File Formats` list in `Project Home` shows the formats of your current version
+### ⏳ Formats to Be Discontinued
+
+| Type | Formats | Notes |
+|:---|:---|:---|
+| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.xlsx` | Use `.txt` or `.json` instead |
+| Text exported by [Translator++](https://dreamsavior.net/translator-plusplus) | `.xlsx` | |
+| Text exported by the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) | `.xlsx` | Identified automatically. Importing the game folder is recommended |
+| [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` | |
+
+> 💡 The `Supported File Formats` and `File Formats to Be Discontinued` lists in `Project Home` show the formats of your current version
 
 ## 📌 What You Need to Know
 
@@ -27,7 +36,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 **Some content is not translated by default**
 - `.trans`: items with `red` or `blue` tags in `T++`
 - Tables from the `WOLF official translation tool`: rows that the tool did not mark for translation
-- `RPG Maker` games: notes, comments, plugin parameters, scripts, and more. See the related tutorial
+- `RPGMaker` games: notes, comments, plugin parameters, scripts, and more. See the related tutorial
 
 **PDF is AGENT only**
 - The `Workbench` marks PDF files with `AGENT`

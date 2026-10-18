@@ -2,22 +2,31 @@
 
 创建工程或在 `工作台` 添加文件时，可以选择单个文件，也可以选择整个文件夹（含子文件夹）。
 
+### ✅ 支持的格式
+
 | 类型 | 格式 | 说明 |
 |:---|:---|:---|
 | 字幕 | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | 翻译台词，保留时间轴和样式 |
 | 电子书 | `.txt` `.epub` | 翻译全部内容 |
 | PDF | `.pdf` | 只能用 AGENT 翻译 |
 | Markdown | `.md` | 翻译全部内容 |
-| [RPG Maker](https://www.rpgmakerweb.com) 游戏 | 游戏目录 | 见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 | [RenPy](https://www.renpy.org) 导出文本 | `.rpy` | |
 | [MTool](https://mtool.app) 导出文本 | `.json` | |
-| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.txt` `.json` `.xlsx` | |
+| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.txt` `.json` | |
 | [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 | `.json` | |
-| [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
-| [Translator++](https://dreamsavior.net/translator-plusplus) 导出文本 | `.xlsx` | |
-| [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 | `.xlsx` | 自动识别，直接导入即可 |
+| [WOLF RPG](https://silversecond.com/WolfRPGEditor) 游戏 | 游戏目录 | 支持 `WOLF RPG 3`，见 [[WOLF RPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
+| [RPGMaker](https://www.rpgmakerweb.com) 游戏 | 游戏目录 | 支持 `XP` `VX` `VX Ace` `MV` `MZ`，见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
-> 💡 应用内 `工程主页` 的 `支持文件格式` 列表以当前版本为准
+### ⏳ 即将停止支持的格式
+
+| 类型 | 格式 | 说明 |
+|:---|:---|:---|
+| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.xlsx` | 建议改用 `.txt` 或 `.json` |
+| [Translator++](https://dreamsavior.net/translator-plusplus) 导出文本 | `.xlsx` | |
+| [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 | `.xlsx` | 自动识别，建议直接导入游戏目录 |
+| [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
+
+> 💡 应用内 `工程主页` 的 `支持文件格式` 与 `即将停止支持的文件格式` 列表以当前版本为准
 
 ## 📌 你需要知道的
 
@@ -27,7 +36,7 @@
 **有些内容默认不翻译**
 - `.trans`：`T++` 中打了 `红色` `蓝色` 标签的条目
 - `WOLF 官方翻译工具` 的表格：工具没有标记为待翻译的行
-- `RPG Maker` 游戏：备注、注释、插件参数、脚本等，详见对应教程
+- `RPGMaker` 游戏：备注、注释、插件参数、脚本等，详见对应教程
 
 **PDF 只能用 AGENT**
 - `工作台` 中 PDF 文件会标记为 `AGENT`
