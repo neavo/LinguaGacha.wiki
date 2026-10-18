@@ -39,5 +39,3 @@
   - [Best Practices for High-Quality Translation of RenPy Engine Games](BestPracticeForRenPyEN)
   - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](BestPracticeForRPGMakerEN)
   - [Best Practices for High-Quality Translation of WOLF RPG Engine Games](BestPracticeForWOLFRPGEN)
-- Video Tutorial
-  - [How to Translate RPGMV with LinguaGacha and Translator++ By Honuel](https://www.youtube.com/watch?v=NbpyL2fMgDc)
