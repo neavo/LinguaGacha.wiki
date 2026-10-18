@@ -27,8 +27,10 @@ Download the version for your system from the [[Releases page](https://github.co
 | System | Download | Start |
 |:---|:---|:---|
 | Windows | `*_Windows_x64.zip` or `*_Windows_arm64.zip` | Extract, then double-click `app.exe` |
-| macOS | `*.dmg` | Drag to Applications. Before the first start, run the command below in Terminal |
+| macOS | `*.dmg` | Drag to `Applications`, then double-click it |
 | Linux | `*.AppImage` | Run `chmod +x LinguaGacha*.AppImage`, then start it |
+
+> 🍎 Before the first start on macOS, run this command in Terminal:
 
 ```bash
 sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app

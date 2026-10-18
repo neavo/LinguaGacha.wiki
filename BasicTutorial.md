@@ -27,8 +27,10 @@ flowchart LR
 | 系统 | 下载 | 启动 |
 |:---|:---|:---|
 | Windows | `*_Windows_x64.zip` 或 `*_Windows_arm64.zip` | 解压后双击 `app.exe` |
-| macOS | `*.dmg` | 拖到应用程序文件夹，首次启动前在终端执行下方命令 |
+| macOS | `*.dmg` | 拖到 `应用程序` 文件夹后双击 |
 | Linux | `*.AppImage` | 执行 `chmod +x LinguaGacha*.AppImage` 后运行 |
+
+> 🍎 macOS 首次启动前，先在终端执行：
 
 ```bash
 sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
