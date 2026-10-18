@@ -1,6 +1,6 @@
 ## 🎯 你将完成
 
-用 AI 把一份文本完整翻译一遍，大约需要十分钟。
+用 AI 把一份文本完整翻译一遍。第一次配置大约需要十分钟。
 
 ```mermaid
 flowchart LR
@@ -10,13 +10,19 @@ flowchart LR
   D --> E(["生成译文"])
 ```
 
+## 🧭 先选对教程
+
+| 要翻译的是 | 看这里 |
+|:---|:---|
+| 字幕、电子书、PDF、Markdown、导出的游戏文本 | 继续往下看 👇 |
+| RPGMaker 游戏 | [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+| WOLF RPG 游戏 | [[WOLF RPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
+| RenPy 游戏 | [[RenPy 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
+
 ## 🧰 开始前
 
-- 一台 Windows、macOS 或 Linux 电脑
 - 一个 AI 模型的接口密钥，新手推荐 [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)]
 - 要翻译的文件，支持的格式见 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
-
-> 💡 字幕、电子书、Markdown 可以直接使用。游戏请先看对应的引擎教程，例如 [[RPGMaker](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)]
 
 ## 🚀 步骤
 
@@ -55,13 +61,10 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 > ✅ 完成后：应用自动打开工程，`工作台` 中列出了文件
 >
 > 💡 `.lg` 文件保存了原文、译文和所有规则，之后不再需要源文件
+>
+> 💡 默认是日文翻译到中文，需要其它语言的话，在 `基础设置` 中修改 `原文语言` 和 `译文语言`
 
-### 4. 设置语言
-
-1. 打开 `基础设置`
-2. 选择 `原文语言` 和 `译文语言`，默认是日文翻译到中文
-
-### 5. 让 AGENT 翻译
+### 4. 让 AGENT 翻译
 
 1. 打开 `AGENT`
 2. 在底部操作栏选择 `AGENT 模型`
@@ -75,7 +78,7 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 > 💡 AGENT 写入数据前会请求批准。嫌麻烦的话，可以在底部操作栏切换为 `自动批准`
 
-### 6. 生成译文
+### 5. 生成译文
 
 1. 点击 `生成译文`
 2. 到 `.lg` 文件所在的文件夹查看结果：
@@ -87,7 +90,7 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 > ✅ 完成后：打开译文文件，确认内容已经翻译
 >
-> 💡 游戏文本还需要导回游戏，方法见对应的引擎教程
+> 💡 导出的游戏文本还需要用原来的导出工具导回游戏
 
 ## 🆘 遇到问题
 

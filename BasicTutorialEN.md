@@ -1,6 +1,6 @@
 ## 🎯 What You Will Do
 
-Translate a text completely with AI. This takes about ten minutes.
+Translate a text completely with AI. The first setup takes about ten minutes.
 
 ```mermaid
 flowchart LR
@@ -10,13 +10,19 @@ flowchart LR
   D --> E(["Generate Translation"])
 ```
 
+## 🧭 Select the Correct Tutorial
+
+| What you translate | Where to go |
+|:---|:---|
+| Subtitles, e-books, PDF, Markdown, or exported game text | Continue below 👇 |
+| RPGMaker games | [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| WOLF RPG games | [[WOLF RPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
+| RenPy games | [[RenPy Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+
 ## 🧰 Before You Start
 
-- A Windows, macOS, or Linux computer
 - An API key for an AI model. For beginners, we recommend [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeekEN)]
 - The files to translate. For supported formats, see [[File Format Support](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN)]
-
-> 💡 Subtitles, e-books, and Markdown can be used directly. For games, read the related engine tutorial first, for example [[RPGMaker](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)]
 
 ## 🚀 Steps
 
@@ -55,13 +61,10 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 > ✅ Result: the app opens the project, and the files show on the `Workbench`
 >
 > 💡 The `.lg` file keeps the source text, translations, and all rules. You do not need the source files after this
+>
+> 💡 The default is Japanese to Chinese. For other languages, change the `Source Language` and `Target Language` in `Basic Settings`
 
-### 4. Set the Languages
-
-1. Open `Basic Settings`
-2. Select the `Source Language` and `Target Language`. The default is Japanese to Chinese
-
-### 5. Translate with AGENT
+### 4. Translate with AGENT
 
 1. Open `AGENT`
 2. Select the `AGENT Model` in the bottom action bar
@@ -75,7 +78,7 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 > 💡 AGENT asks for approval before it writes data. To skip this, switch to `Automatic approval` in the bottom action bar
 
-### 6. Generate the Translation
+### 5. Generate the Translation
 
 1. Click `Generate Translation`
 2. Open the folder of the `.lg` file to see the result:
@@ -87,7 +90,7 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 > ✅ Result: the translated files contain the translation
 >
-> 💡 Game text must also go back into the game. See the related engine tutorial
+> 💡 Exported game text must also go back into the game. Use the tool that exported it
 
 ## 🆘 Troubleshooting
 
