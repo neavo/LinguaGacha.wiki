@@ -22,8 +22,6 @@
 | XLSX 游戏文本 | `.xlsx` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[Translator++](https://dreamsavior.net/translator-plusplus)、[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 |
 | [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
 
-> 💡 应用内 `工程主页` 的 `支持文件格式` 与 `即将停止支持的文件格式` 列表以当前版本为准
-
 ## 📌 你需要知道的
 
 **已有的译文会保留**
