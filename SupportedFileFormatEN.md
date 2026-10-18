@@ -19,7 +19,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 
 | Type | Formats | Notes |
 |:---|:---|:---|
-| XLSX game text | `.xlsx` | Supports text exported by [SExtractor](https://github.com/satan53x/SExtractor), [Translator++](https://dreamsavior.net/translator-plusplus), and the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747)<br>For `SExtractor`, use `.txt` or `.json` instead. For `WOLF RPG`, import the game folder instead |
+| XLSX game text | `.xlsx` | Supports text exported by [SExtractor](https://github.com/satan53x/SExtractor), [Translator++](https://dreamsavior.net/translator-plusplus), and the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) |
 | [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` | |
 
 > 💡 The `Supported File Formats` and `File Formats to Be Discontinued` lists in `Project Home` show the formats of your current version

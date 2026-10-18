@@ -19,7 +19,7 @@
 
 | 类型 | 格式 | 说明 |
 |:---|:---|:---|
-| XLSX 游戏文本 | `.xlsx` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[Translator++](https://dreamsavior.net/translator-plusplus)、[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本<br>`SExtractor` 建议改用 `.txt` 或 `.json`，`WOLF RPG` 建议直接导入游戏目录 |
+| XLSX 游戏文本 | `.xlsx` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[Translator++](https://dreamsavior.net/translator-plusplus)、[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 |
 | [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
 
 > 💡 应用内 `工程主页` 的 `支持文件格式` 与 `即将停止支持的文件格式` 列表以当前版本为准
