@@ -11,9 +11,8 @@
 | PDF | `.pdf` | 只能用 AGENT 翻译 |
 | Markdown | `.md` | 翻译全部内容 |
 | [RenPy](https://www.renpy.org) 导出文本 | `.rpy` | |
-| [MTool](https://mtool.app) 导出文本 | `.json` | |
-| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.txt` `.json` | |
-| [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 | `.json` | |
+| JSON 游戏文本 | `.json` | 支持 [MTool](https://mtool.app)、[SExtractor](https://github.com/satan53x/SExtractor)、[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 |
+| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.txt` | |
 | [WOLF RPG](https://silversecond.com/WolfRPGEditor) 游戏 | 游戏目录 | 支持 `WOLF RPG 3`，见 [[WOLF RPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
 | [RPGMaker](https://www.rpgmakerweb.com) 游戏 | 游戏目录 | 支持 `XP` `VX` `VX Ace` `MV` `MZ`，见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
@@ -21,9 +20,7 @@
 
 | 类型 | 格式 | 说明 |
 |:---|:---|:---|
-| [SExtractor](https://github.com/satan53x/SExtractor) 导出文本 | `.xlsx` | 建议改用 `.txt` 或 `.json` |
-| [Translator++](https://dreamsavior.net/translator-plusplus) 导出文本 | `.xlsx` | |
-| [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 | `.xlsx` | 自动识别，建议直接导入游戏目录 |
+| XLSX 游戏文本 | `.xlsx` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[Translator++](https://dreamsavior.net/translator-plusplus)、[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本<br>`SExtractor` 建议改用 `.txt` 或 `.json`，`WOLF RPG` 建议直接导入游戏目录 |
 | [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
 
 > 💡 应用内 `工程主页` 的 `支持文件格式` 与 `即将停止支持的文件格式` 列表以当前版本为准

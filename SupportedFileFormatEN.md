@@ -11,9 +11,8 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | PDF | `.pdf` | AGENT only |
 | Markdown | `.md` | Translates all content |
 | Text exported by [RenPy](https://www.renpy.org) | `.rpy` | |
-| Text exported by [MTool](https://mtool.app) | `.json` | |
-| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.txt` `.json` | |
-| Text exported by [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) | `.json` | |
+| JSON game text | `.json` | Supports text exported by [MTool](https://mtool.app), [SExtractor](https://github.com/satan53x/SExtractor), and [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) |
+| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.txt` | |
 | [WOLF RPG](https://silversecond.com/WolfRPGEditor) games | Game folder | Supports `WOLF RPG 3`. See [[WOLF RPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
 | [RPGMaker](https://www.rpgmakerweb.com) games | Game folder | Supports `XP` `VX` `VX Ace` `MV` `MZ`. See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
@@ -21,9 +20,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 
 | Type | Formats | Notes |
 |:---|:---|:---|
-| Text exported by [SExtractor](https://github.com/satan53x/SExtractor) | `.xlsx` | Use `.txt` or `.json` instead |
-| Text exported by [Translator++](https://dreamsavior.net/translator-plusplus) | `.xlsx` | |
-| Text exported by the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) | `.xlsx` | Identified automatically. Importing the game folder is recommended |
+| XLSX game text | `.xlsx` | Supports text exported by [SExtractor](https://github.com/satan53x/SExtractor), [Translator++](https://dreamsavior.net/translator-plusplus), and the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747)<br>For `SExtractor`, use `.txt` or `.json` instead. For `WOLF RPG`, import the game folder instead |
 | [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` | |
 
 > 💡 The `Supported File Formats` and `File Formats to Be Discontinued` lists in `Project Home` show the formats of your current version
