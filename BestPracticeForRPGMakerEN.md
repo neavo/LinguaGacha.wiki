@@ -15,6 +15,7 @@ flowchart LR
 - You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
 - A clean copy of the game: not injected by `MTool` and not translated
 - `XP`, `VX`, `VX Ace`, `MV`, and `MZ` are supported. Encrypted or packed games also work directly
+- For `MV` and `MZ` games: download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 
 > ⚠️ We recommend that you make a full copy of the game folder and work on the copy
 
@@ -55,6 +56,17 @@ In `AGENT`, click in sequence:
 
 > ✅ Result: the game shows the translation and runs correctly
 
+## 🔤 Extra Step: Change the Font
+
+> 💡 Only `MV` and `MZ` games are supported
+
+1. Extract `LGBaseFont.ttf` from `LGBaseFont.zip`
+2. Open `Toolbox` - `Modify Game Font`
+3. Drag in the game folder and `LGBaseFont.ttf`, then click `Modify`
+4. Start the game
+
+> ✅ Result: the game shows the translation with `LGBaseFont`
+
 ## 🆘 Troubleshooting
 
 For any problem that you see in the game, give AGENT a screenshot:
@@ -65,9 +77,9 @@ For any problem that you see in the game, give AGENT a screenshot:
 | The game shows an error | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
 | Text shows as boxes | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
 
-After AGENT corrects the problem, do step 3 again.
+After AGENT corrects the problem, do step 3 again. If you changed the font, do the extra step again.
 
-> 💡 Text that shows as boxes usually means that the game font does not support the target language. You can replace it with [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
+> 💡 Text that shows as boxes usually means that the game font does not support the target language. For `MV` and `MZ` games, do the extra step
 >
 > 💡 To restore the original game, copy the files from `backup_lg` over the game folder
 
