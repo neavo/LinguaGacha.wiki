@@ -67,7 +67,7 @@ For any problem that you see in the game, give AGENT a screenshot:
 
 After AGENT corrects the problem, do step 3 again.
 
-> 💡 Text that shows as boxes usually means that the game font does not support the target language. You can replace it with [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]
+> 💡 Text that shows as boxes usually means that the game font does not support the target language. You can replace it with [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 >
 > 💡 To restore the original game, copy the files from `backup_lg` over the game folder
 
@@ -86,5 +86,5 @@ After AGENT corrects the problem, do step 3 again.
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RPGMaker Series Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)
-- [Best Practices for High-Quality Translation of WOLF Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFEN)
+- [Best Practices for High-Quality Translation of WOLF RPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)

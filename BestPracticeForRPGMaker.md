@@ -67,7 +67,7 @@ flowchart LR
 
 AGENT 修好以后，重复步骤 3 即可。
 
-> 💡 文字变成方块，一般是游戏字体不支持中文，可以换成 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF)]
+> 💡 文字变成方块，一般是游戏字体不支持中文，可以换成 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 >
 > 💡 想恢复原版游戏，用 `backup_lg` 里的文件覆盖游戏目录即可
 
@@ -86,5 +86,5 @@ AGENT 修好以后，重复步骤 3 即可。
 ## 📚 同系列教程
 
 - [高质量翻译 RPGMaker 系列引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)
-- [高质量翻译 WOLF 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLF)
+- [高质量翻译 WOLF RPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)
 - [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
