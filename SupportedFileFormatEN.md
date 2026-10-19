@@ -11,7 +11,8 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | PDF | `.pdf` | AGENT only |
 | Markdown | `.md` | Translates all content |
 | Text exported by [RenPy](https://www.renpy.org) | `.rpy` | |
-| JSON game text | `.json` | Supports text exported by [MTool](https://mtool.app), [SExtractor](https://github.com/satan53x/SExtractor), and [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) |
+| KV-JSON game text | `.json` | Supports text exported by [MTool](https://mtool.app) and [SExtractor](https://github.com/satan53x/SExtractor) |
+| Message-JSON game text | `.json` | Supports text exported by [SExtractor](https://github.com/satan53x/SExtractor) and [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) |
 | [WOLF RPG](https://silversecond.com/WolfRPGEditor) games | Game folder | Supports `WOLF RPG 3`. See [[WOLF RPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
 | [RPGMaker](https://www.rpgmakerweb.com) games | Game folder | Supports `XP` `VX` `VX Ace` `MV` `MZ`. See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
@@ -25,7 +26,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 ## 📌 What You Need to Know
 
 **Existing translations are kept**
-- In `MTool` `.json` and normal `.xlsx` files, items that already have a translation different from the source are treated as translated
+- In `KV-JSON` and normal `.xlsx` files, items that already have a translation different from the source are treated as translated
 
 **Some content is not translated by default**
 - `.trans`: items with `red` or `blue` tags in `T++`
@@ -38,7 +39,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 - You can preview page by page on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
 
 **Name fields**
-- `name` fields in text exported by `SExtractor` or `VNTextPatch` are also translated
+- `name` fields in `Message-JSON` are also translated
 - In some GalGames, names are linked to character images or voice files, and a translated name causes errors. In this case, turn off `Write Translated Name Fields to the Output File` in `Expert Settings`
 
 ## 📄 Format Examples
@@ -92,10 +93,10 @@ translate None strings:
 </details>
 
 <details>
-<summary>JSON: MTool / SExtractor / VNTextPatch</summary>
+<summary>JSON: KV-JSON / Message-JSON</summary>
 
 ```json
-// MTool
+// KV-JSON: MTool / SExtractor
 {
     "<Source text>": "<Translation>",
     "<Source text>": "<Translation>"
@@ -103,7 +104,7 @@ translate None strings:
 ```
 
 ```json
-// SExtractor / VNTextPatch
+// Message-JSON: SExtractor / VNTextPatch
 [
     { "name": "<Name>", "message": "<Source text>" },
     { "name": "<Name>", "message": "<Source text>" }

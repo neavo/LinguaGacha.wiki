@@ -11,7 +11,8 @@
 | PDF | `.pdf` | 只能用 AGENT 翻译 |
 | Markdown | `.md` | 翻译全部内容 |
 | [RenPy](https://www.renpy.org) 导出文本 | `.rpy` | |
-| JSON 游戏文本 | `.json` | 支持 [MTool](https://mtool.app)、[SExtractor](https://github.com/satan53x/SExtractor)、[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 |
+| KV-JSON 游戏文本 | `.json` | 支持 [MTool](https://mtool.app)、[SExtractor](https://github.com/satan53x/SExtractor) 导出文本 |
+| Message-JSON 游戏文本 | `.json` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 |
 | [WOLF RPG](https://silversecond.com/WolfRPGEditor) 游戏 | 游戏目录 | 支持 `WOLF RPG 3`，见 [[WOLF RPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
 | [RPGMaker](https://www.rpgmakerweb.com) 游戏 | 游戏目录 | 支持 `XP` `VX` `VX Ace` `MV` `MZ`，见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
@@ -25,7 +26,7 @@
 ## 📌 你需要知道的
 
 **已有的译文会保留**
-- `MTool` 的 `.json`、普通 `.xlsx` 中，已经有译文且与原文不同的条目，会被当作已翻译
+- `KV-JSON`、普通 `.xlsx` 中，已经有译文且与原文不同的条目，会被当作已翻译
 
 **有些内容默认不翻译**
 - `.trans`：`T++` 中打了 `红色` `蓝色` 标签的条目
@@ -38,7 +39,7 @@
 - 可以在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 页面逐页预览
 
 **姓名字段**
-- `SExtractor`、`VNTextPatch` 导出文本中的 `name` 字段也会翻译
+- `Message-JSON` 中的 `name` 字段也会翻译
 - 部分 GalGame 的姓名与立绘、配音绑定，翻译后会报错，此时在 `专家设置` 中关闭 `将姓名字段译文写入输出文件`
 
 ## 📄 格式示例
@@ -92,10 +93,10 @@ translate None strings:
 </details>
 
 <details>
-<summary>JSON：MTool / SExtractor / VNTextPatch</summary>
+<summary>JSON：KV-JSON / Message-JSON</summary>
 
 ```json
-// MTool
+// KV-JSON：MTool / SExtractor
 {
     "<原文>": "<译文>",
     "<原文>": "<译文>"
@@ -103,7 +104,7 @@ translate None strings:
 ```
 
 ```json
-// SExtractor / VNTextPatch
+// Message-JSON：SExtractor / VNTextPatch
 [
     { "name": "<姓名>", "message": "<原文>" },
     { "name": "<姓名>", "message": "<原文>" }
