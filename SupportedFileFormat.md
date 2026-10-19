@@ -6,22 +6,22 @@
 
 | 类型 | 格式 | 说明 |
 |:---|:---|:---|
-| 字幕 | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | 翻译台词，保留时间轴和样式 |
-| 电子书 | `.txt` `.epub` | 翻译全部内容 |
-| PDF | `.pdf` | 只能用 AGENT 翻译 |
-| Markdown | `.md` | 翻译全部内容 |
-| [RenPy](https://www.renpy.org) 导出文本 | `.rpy` | |
-| KV-JSON 游戏文本 | `.json` | 支持 [MTool](https://mtool.app)、[SExtractor](https://github.com/satan53x/SExtractor) 导出文本 |
-| Message-JSON 游戏文本 | `.json` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) 导出文本 |
-| [WOLF RPG](https://silversecond.com/WolfRPGEditor) 游戏 | 游戏目录 | 支持 `WOLF RPG 3`，见 [[WOLF RPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
-| [RPGMaker](https://www.rpgmakerweb.com) 游戏 | 游戏目录 | 支持 `XP` `VX` `VX Ace` `MV` `MZ`，见 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+| 字幕 | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | - |
+| 电子书 | `.txt` `.pdf` `.epub` | - |
+| Markdown | `.md` | - |
+| `KV-JSON` 游戏文本 | `.json` | 来源 [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
+| `Message-JSON` 游戏文本 | `.json` | 来源 [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
+| `RenPy` 游戏文本 | `.rpy` | 教程 [[高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
+| `WOLFRPG 3` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[WOLFRPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
+| `RPGMaker MV/MZ` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+| `RPGMaker XP/VX/VXAce` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
 ### ⏳ 即将停止支持的格式
 
 | 类型 | 格式 | 说明 |
 |:---|:---|:---|
-| XLSX 游戏文本 | `.xlsx` | 支持 [SExtractor](https://github.com/satan53x/SExtractor)、[Translator++](https://dreamsavior.net/translator-plusplus)、[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747) 导出文本 |
-| [Translator++](https://dreamsavior.net/translator-plusplus) 项目文件 | `.trans` | |
+| `TRAN` 项目文件 | `.trans` | 来源 [[Translator++](https://dreamsavior.net/translator-plusplus)] |
+| `XLSX` 游戏文本 | `.xlsx` | 来源 [[SExtractor](https://github.com/satan53x/SExtractor)] [[Translator++](https://dreamsavior.net/translator-plusplus)] [[WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747)] |
 
 ## 📌 你需要知道的
 
