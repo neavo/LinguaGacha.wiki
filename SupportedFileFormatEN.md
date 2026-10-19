@@ -6,22 +6,22 @@ When you create a project or add files on the `Workbench`, you can select one fi
 
 | Type | Formats | Notes |
 |:---|:---|:---|
-| Subtitles | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | Translates the lines and keeps timing and styles |
-| E-books | `.txt` `.epub` | Translates all content |
-| PDF | `.pdf` | AGENT only |
-| Markdown | `.md` | Translates all content |
-| Text exported by [RenPy](https://www.renpy.org) | `.rpy` | |
-| KV-JSON game text | `.json` | Supports text exported by [MTool](https://mtool.app) and [SExtractor](https://github.com/satan53x/SExtractor) |
-| Message-JSON game text | `.json` | Supports text exported by [SExtractor](https://github.com/satan53x/SExtractor) and [VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools) |
-| [WOLF RPG](https://silversecond.com/WolfRPGEditor) games | Game folder | Supports `WOLF RPG 3`. See [[WOLF RPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
-| [RPGMaker](https://www.rpgmakerweb.com) games | Game folder | Supports `XP` `VX` `VX Ace` `MV` `MZ`. See [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| Subtitles | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | - |
+| E-books | `.txt` `.pdf` `.epub` | - |
+| Markdown | `.md` | - |
+| `KV-JSON` game text | `.json` | Sources [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
+| `Message-JSON` game text | `.json` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
+| `RenPy` game text | `.rpy` | Tutorial [[Best Practices for High-Quality Translation of RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+| `WOLFRPG 3` game files | `.exe` or game folder | Tutorial [[WOLFRPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
+| `RPGMaker MV/MZ` game files | `.exe` or game folder | Tutorial [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `RPGMaker XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
 ### ⏳ Formats to Be Discontinued
 
 | Type | Formats | Notes |
 |:---|:---|:---|
-| XLSX game text | `.xlsx` | Supports text exported by [SExtractor](https://github.com/satan53x/SExtractor), [Translator++](https://dreamsavior.net/translator-plusplus), and the [WOLF official translation tool](https://silversecond.booth.pm/items/5151747) |
-| [Translator++](https://dreamsavior.net/translator-plusplus) project files | `.trans` | |
+| `TRAN` project files | `.trans` | Source [[Translator++](https://dreamsavior.net/translator-plusplus)] |
+| `XLSX` game text | `.xlsx` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[Translator++](https://dreamsavior.net/translator-plusplus)] [[WOLF official translation tool](https://silversecond.booth.pm/items/5151747)] |
 
 ## 📌 What You Need to Know
 
