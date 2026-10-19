@@ -11,10 +11,10 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | Markdown | `.md` | - |
 | `KV-JSON` game text | `.json` | Sources [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
 | `Message-JSON` game text | `.json` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
-| `RenPy` game text | `.rpy` | Tutorial [[Best Practices for High-Quality Translation of RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
-| `WOLFRPG 3` game files | `.exe` or game folder | Tutorial [[WOLFRPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
-| `RPGMaker MV/MZ` game files | `.exe` or game folder | Tutorial [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
-| `RPGMaker XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `RenPy` game text | `.rpy` | Tutorial [[Best Practices for RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+| `WOLFRPG 3` game files | `.exe` or game folder | Tutorial [[Best Practices for WOLFRPG Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
+| `RPGMaker MV/MZ` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMaker Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `RPGMaker XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMaker Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
 ### ⏳ Formats to Be Discontinued
 
