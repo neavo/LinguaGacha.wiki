@@ -11,10 +11,10 @@
 | Markdown | `.md` | - |
 | `KV-JSON` 游戏文本 | `.json` | 来源 [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
 | `Message-JSON` 游戏文本 | `.json` | 来源 [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
-| `RenPy` 游戏文本 | `.rpy` | 教程 [[高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
-| `WOLFRPG 3` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[WOLFRPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
-| `RPGMaker MV/MZ` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
-| `RPGMaker XP/VX/VXAce` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+| `RenPy` 游戏文本 | `.rpy` | 教程 [[RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
+| `WOLFRPG 3` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
+| `RPGMaker MV/MZ` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[RPGMaker 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+| `RPGMaker XP/VX/VXAce` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[RPGMaker 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
 ### ⏳ 即将停止支持的格式
 
