@@ -21,10 +21,14 @@ flowchart LR
 
 ## 🚀 Steps
 
+> 🔍 Check whether you need an upgrade
+>
+> Right-click `Game.exe`, select `Properties` - `Details`, and check `File version`:
+> - Starts with 3: skip steps 1 and 2, and start from `3. Create a Project`
+> - Does not start with 3: complete steps 1 and 2 in order
+
 ### 1. Unpack the Data
 
-> 💡 Only games that need the engine upgrade need this step, meaning games whose `File version` does not start with 3 (see step 2)
->
 > 💡 If the game folder already has a `Data` folder, skip this step
 
 1. Extract `UberWolf_0.6.4.zip` and open `UberWolf.exe`
@@ -38,7 +42,7 @@ flowchart LR
 
 ### 2. Upgrade the Engine
 
-> 💡 Right-click `Game.exe`, select `Properties` - `Details`, and look at `File version`. If it starts with 3, skip this step
+> 💡 Only run this step when the check above says an upgrade is needed
 
 1. Extract `WOLF_RPG_Editor3_Pro` into the game folder and overwrite files with the same names
 2. Double-click `EditorPro.exe` and click the data conversion button
