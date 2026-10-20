@@ -17,6 +17,8 @@
 | `RPGMAKER MV/MZ` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 | `RPGMAKER XP/VX/VXAce` 游戏文件 | `.exe` 或 游戏目录 | 教程 [[高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
+原生游戏格式统一通过游戏目录或 `.exe` 导入，扩展名大小写不敏感。有效的资源目录无需包含 `.exe`。应用会自动识别目录内的配置和数据包，请勿直接选择 `.pck`、`Game.ini`、RGSS 归档等文件。这条入口规则也适用于追加导入、CLI 和修改游戏字体。
+
 ### ⏳ 即将停止支持的格式
 
 | 类型 | 格式 | 说明 |

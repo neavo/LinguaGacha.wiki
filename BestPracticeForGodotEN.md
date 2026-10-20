@@ -26,8 +26,10 @@ flowchart LR
 ### 1. Create a Project
 
 1. Open `Project Home`
-2. Drag the game folder into `Create Project`
+2. Drag the game folder or `.exe` into `Create Project`
 3. Click `Create Project`
+
+The app identifies external and embedded `.pck` files in the folder automatically. Do not select a `.pck` file directly. A valid extracted resource folder does not need an `.exe` file. If the folder contains more than one package, selecting an `.exe` still gives a conflict. Check that you selected the correct game folder.
 
 > ✅ Result: the game resources are extracted into the game folder, and the original `.pck` or `.exe` moves to the `backup_lg` folder
 >
@@ -62,7 +64,7 @@ In `AGENT`, click in sequence:
 
 1. Extract `LGBaseFont.ttf` from `LGBaseFont.zip`
 2. Open `Toolbox` - `Modify Game Font`
-3. Drag in the game folder and `LGBaseFont.ttf`, then click `Modify`
+3. Drag in the game folder or `.exe`, then `LGBaseFont.ttf`, and click `Modify`
 4. Start the game
 
 > ✅ Result: the game shows the translation with `LGBaseFont`

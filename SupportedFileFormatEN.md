@@ -17,6 +17,8 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | `RPGMAKER MV/MZ` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 | `RPGMAKER XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
+For native game formats, select the game folder or an `.exe` file. The file extension is not case-sensitive. A valid resource folder does not need an `.exe` file. The app identifies configuration files and data packages in the folder automatically. Do not select `.pck`, `Game.ini`, or RGSS archives directly. This input rule also applies when you add files, use the CLI, or change the game font.
+
 ### ⏳ Formats to Be Discontinued
 
 | Type | Formats | Notes |

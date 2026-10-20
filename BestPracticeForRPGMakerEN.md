@@ -24,14 +24,16 @@ flowchart LR
 ### 1. Create a Project
 
 1. Open `Project Home`
-2. Drag the game folder into `Create Project`
+2. Drag the game folder or `.exe` into `Create Project`
 3. Click `Create Project`
+
+The app reads `Game.ini` and RGSS archives in `XP`, `VX`, and `VX Ace` game folders automatically. Do not select configuration files or archives directly. A valid data folder does not need an `.exe` file.
 
 > ✅ Result: the game folder has a new `backup_lg` folder
 >
 > ⚠️ `backup_lg` contains the original game files. Do not delete it
 >
-> 💡 If the game folder has more than one `.exe`, select the `.exe` that you want to translate instead
+> 💡 If an `MV` or `MZ` game folder has more than one game executable packed with EVB, select the `.exe` that you want to translate. For `XP`, `VX`, and `VX Ace`, a folder with more than one RGSS archive still gives a conflict. Check that you selected the correct game folder
 
 ### 2. Translate with AGENT
 
@@ -62,7 +64,7 @@ In `AGENT`, click in sequence:
 
 1. Extract `LGBaseFont.ttf` from `LGBaseFont.zip`
 2. Open `Toolbox` - `Modify Game Font`
-3. Drag in the game folder and `LGBaseFont.ttf`, then click `Modify`
+3. Drag in the game folder or `.exe`, then `LGBaseFont.ttf`, and click `Modify`
 4. Start the game
 
 > ✅ Result: the game shows the translation with `LGBaseFont`
