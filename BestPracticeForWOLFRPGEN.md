@@ -23,6 +23,8 @@ flowchart LR
 
 ### 1. Unpack the Data
 
+> 💡 Only games that need the engine upgrade need this step, meaning games whose `File version` does not start with 3 (see step 2)
+>
 > 💡 If the game folder already has a `Data` folder, skip this step
 
 1. Extract `UberWolf_0.6.4.zip` and open `UberWolf.exe`
