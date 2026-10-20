@@ -1,6 +1,6 @@
 ## 🎯 你将完成
 
-把 `WOLF RPG` 引擎游戏翻译成中文，并直接嵌入游戏。完成后游戏可以独立运行，不需要任何翻译工具。
+把 `WOLFRPG` 引擎游戏翻译成中文，并直接嵌入游戏。完成后游戏可以独立运行，不需要任何翻译工具。
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,7 @@ flowchart LR
 
 - 已经跑通过一次 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]
 - 一份干净的游戏：没有被 `MTool` 注入过，也没有被汉化过
-- 从 [[WOLF RPG 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)] 下载 `UberWolf_0.6.4.zip` 和 `WOLF_RPG_Editor3_Pro_3.732_ZH.zip`，后者也可以换成 `_EN` 版
+- 从 [[WOLFRPG 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)] 下载 `UberWolf_0.6.4.zip` 和 `WOLF_RPG_Editor3_Pro_3.732_ZH.zip`，后者也可以换成 `_EN` 版
 - 从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip`
 
 > ⚠️ 建议先把游戏目录完整复制一份，在副本上操作
@@ -113,7 +113,7 @@ AGENT 修好以后，重复步骤 5。修改过字体的话，再做一次额外
 
 ## ❓ 常见问题
 
-**怎么判断游戏是不是 WOLF RPG？**
+**怎么判断游戏是不是 WOLFRPG？**
 - 直接把游戏目录拖进 `新建工程`，能识别的就是
 - 也可以截一张游戏文件夹的截图问 AGENT：`这是游戏目录，帮我判断是什么引擎，应该看哪个教程`
 
@@ -121,10 +121,10 @@ AGENT 修好以后，重复步骤 5。修改过字体的话，再做一次额外
 - 不需要，译文已经写进游戏文件了
 
 **我还在用 Translator++ 的旧流程，还能用吗？**
-- 能用，`LinguaGacha` 仍然支持 `.trans` 文件，但 `WOLF RPG` 游戏更推荐上面的原生流程
+- 能用，`LinguaGacha` 仍然支持 `.trans` 文件，但 `WOLFRPG` 游戏更推荐上面的原生流程
 
 ## 📚 同系列教程
 
 - [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
 - [高质量翻译 RPGMaker 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)
-- [高质量翻译 WOLF RPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)
+- [高质量翻译 WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)

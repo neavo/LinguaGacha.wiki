@@ -16,7 +16,7 @@ flowchart LR
 |:---|:---|
 | 字幕、电子书、PDF、Markdown、导出的游戏文本 | 继续往下看 👇 |
 | RPGMaker 游戏 | [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
-| WOLF RPG 游戏 | [[WOLF RPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
+| WOLFRPG 游戏 | [[WOLFRPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
 | RenPy 游戏 | [[RenPy 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
 
 ## 🧰 开始前

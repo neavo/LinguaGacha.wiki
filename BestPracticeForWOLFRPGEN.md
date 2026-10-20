@@ -1,6 +1,6 @@
 ## 🎯 What You Will Do
 
-Translate a `WOLF RPG` engine game and embed the translation into the game. After that, the game runs without any translation tool.
+Translate a `WOLFRPG` engine game and embed the translation into the game. After that, the game runs without any translation tool.
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,7 @@ flowchart LR
 
 - You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
 - A clean copy of the game: not injected by `MTool` and not translated before
-- Download `UberWolf_0.6.4.zip` and `WOLF_RPG_Editor3_Pro_3.732_EN.zip` from the [[WOLF RPG Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)]. You can also use the `_ZH` version of the editor
+- Download `UberWolf_0.6.4.zip` and `WOLF_RPG_Editor3_Pro_3.732_EN.zip` from the [[WOLFRPG Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)]. You can also use the `_ZH` version of the editor
 - Download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 
 > ⚠️ We recommend that you make a full copy of the game folder and work on the copy
@@ -113,18 +113,18 @@ After AGENT corrects the problem, do step 5 again. If you changed the font, do t
 
 ## ❓ FAQ
 
-**How do I know if a game is WOLF RPG?**
-- Drag the game folder into `Create Project`. If the app identifies it, it is WOLF RPG
+**How do I know if a game is WOLFRPG?**
+- Drag the game folder into `Create Project`. If the app identifies it, it is WOLFRPG
 - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 
 **Does the translated game still need LinguaGacha?**
 - No. The translation is written into the game files
 
 **I still use the old Translator++ workflow. Does it still work?**
-- Yes. `LinguaGacha` still supports `.trans` files, but for `WOLF RPG` games we recommend the native workflow above
+- Yes. `LinguaGacha` still supports `.trans` files, but for `WOLFRPG` games we recommend the native workflow above
 
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
 - [Best Practices for High-Quality Translation of RPGMaker Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)
-- [Best Practices for High-Quality Translation of WOLF RPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
+- [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
