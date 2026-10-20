@@ -88,7 +88,7 @@ AGENT 修改工程前，会显示这次要写入的内容摘要。在底部操�
 | `translation` | 翻译、补译、重译与审校 |
 | `glossary` | 术语提取、判定与整理 |
 | `text-preserve` | 控制符、标签等文本保护规则 |
-| `rpgmaker` | `RPG Maker` 游戏的引擎知识 |
+| `rpgmaker` | `RPGMAKER` 游戏的引擎知识 |
 | `epub` `pdf` `xlsx` | 对应文件格式的处理 |
 | `writing-guide` | 创作、润色与译名选择的写作准则 |
 | `skill-creator` | 编写与安装技能 |

@@ -20,7 +20,7 @@ On the `Text Preserve` page, select the `Text Preserve Mode`:
 | `Custom` | Uses only the rules that you set on this page | The game uses special code formats |
 | `Off` | Uses no rules. The AI decides | Plain text with no code |
 
-> 💡 Built-in rules cover `RPGMaker`, `WOLF`, `RenPy`, `KAG`, and other engines. Whitespace and line breaks are preserved in all modes
+> 💡 Built-in rules cover `RenPy`, `WOLFRPG`, `RPGMAKER`, `KAG`, and other engines. Whitespace and line breaks are preserved in all modes
 
 ## 🧑‍💻 Set Up Custom Rules
 

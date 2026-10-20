@@ -15,9 +15,9 @@ flowchart LR
 | What you translate | Where to go |
 |:---|:---|
 | Subtitles, e-books, PDF, Markdown, or exported game text | Continue below 👇 |
-| RPGMaker games | [[RPGMaker Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
-| WOLFRPG games | [[WOLFRPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
 | RenPy games | [[RenPy Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+| WOLFRPG games | [[WOLFRPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
+| RPGMAKER games | [[RPGMAKER Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
 ## 🧰 Before You Start
 

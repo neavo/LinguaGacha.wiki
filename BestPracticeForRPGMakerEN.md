@@ -1,6 +1,6 @@
 ## 🎯 What You Will Do
 
-Translate an `RPG Maker` game and embed the translation into the game. After that, the game runs without any translation tool.
+Translate an `RPGMAKER` game and embed the translation into the game. After that, the game runs without any translation tool.
 
 ```mermaid
 flowchart LR
@@ -85,18 +85,18 @@ After AGENT corrects the problem, do step 3 again. If you changed the font, do t
 
 ## ❓ FAQ
 
-**How do I know if a game is RPG Maker?**
-- Drag the game folder into `Create Project`. If the app identifies it, it is RPG Maker
+**How do I know if a game is RPGMAKER?**
+- Drag the game folder into `Create Project`. If the app identifies it, it is RPGMAKER
 - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 
 **Does the translated game still need LinguaGacha?**
 - No. The translation is written into the game files
 
 **I still use the old Translator++ workflow. Does it still work?**
-- Yes. `LinguaGacha` still supports `.trans` files, but for `RPG Maker` games we recommend the native workflow above
+- Yes. `LinguaGacha` still supports `.trans` files, but for `RPGMAKER` games we recommend the native workflow above
 
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
-- [Best Practices for High-Quality Translation of RPGMaker Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)
 - [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
+- [Best Practices for High-Quality Translation of RPGMAKER Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

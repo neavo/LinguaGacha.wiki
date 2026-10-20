@@ -15,9 +15,9 @@ flowchart LR
 | 要翻译的是 | 看这里 |
 |:---|:---|
 | 字幕、电子书、PDF、Markdown、导出的游戏文本 | 继续往下看 👇 |
-| RPGMaker 游戏 | [[RPGMaker 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
-| WOLFRPG 游戏 | [[WOLFRPG 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
-| RenPy 游戏 | [[RenPy 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
+| RenPy 游戏 | [[高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
+| WOLFRPG 游戏 | [[高质量翻译 WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
+| RPGMAKER 游戏 | [[高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 
 ## 🧰 开始前
 

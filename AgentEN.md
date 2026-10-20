@@ -88,7 +88,7 @@ Built-in skills are updated with the app and are marked `Read-only`. Frequently 
 | `translation` | Translation, completion, retranslation, and review |
 | `glossary` | Terminology extraction, judgment, and maintenance |
 | `text-preserve` | Text preserve rules for control codes, tags, and similar content |
-| `rpgmaker` | Engine knowledge for `RPG Maker` games |
+| `rpgmaker` | Engine knowledge for `RPGMAKER` games |
 | `epub` `pdf` `xlsx` | Processing of these file formats |
 | `writing-guide` | Writing guidelines for creation, polishing, and name selection |
 | `skill-creator` | Writing and installing skills |

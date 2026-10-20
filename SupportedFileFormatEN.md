@@ -13,8 +13,8 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | `Message-JSON` game text | `.json` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
 | `RenPy` game text | `.rpy` | Tutorial [[Best Practices for RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
 | `WOLFRPG 3` game files | `.exe` or game folder | Tutorial [[Best Practices for WOLFRPG Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
-| `RPGMaker MV/MZ` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMaker Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
-| `RPGMaker XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMaker Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `RPGMAKER MV/MZ` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `RPGMAKER XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 
 ### ⏳ Formats to Be Discontinued
 
@@ -31,7 +31,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 **Some content is not translated by default**
 - `.trans`: items with `red` or `blue` tags in `T++`
 - Tables from the `WOLF official translation tool`: rows that the tool did not mark for translation
-- `RPGMaker` games: notes, comments, plugin parameters, scripts, and more. See the related tutorial
+- `RPGMAKER` games: notes, comments, plugin parameters, scripts, and more. See the related tutorial
 
 **PDF is AGENT only**
 - The `Workbench` marks PDF files with `AGENT`
