@@ -1,0 +1,112 @@
+## 🎯 What You Will Do
+
+Translate a `Godot` engine game and embed the translation into the game. After that, the game runs without any translation tool.
+
+```mermaid
+flowchart LR
+  A(["Copy the game"]) --> B("Create a project")
+  B --> C("Translate with AGENT")
+  C --> D("Generate Translation")
+  D --> E(["Copy back into the game"])
+```
+
+## 🧰 Before You Start
+
+- You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
+- A clean copy of the game: not translated
+- Games exported with `Godot 4` are supported. The `.pck` can be a separate file or embedded in the `.exe`. For `ACTION GAME MAKER` games, which are based on `Godot 4`, also use this tutorial
+- Download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
+
+> ⚠️ We recommend that you make a full copy of the game folder and work on the copy
+>
+> ⚠️ `Godot 3` and earlier versions are not supported. Encrypted `.pck` files are not supported
+
+## 🚀 Steps
+
+### 1. Create a Project
+
+1. Open `Project Home`
+2. Drag the game folder into `Create Project`
+3. Click `Create Project`
+
+> ✅ Result: the game resources are extracted into the game folder, and the original `.pck` or `.exe` moves to the `backup_lg` folder
+>
+> ⚠️ `backup_lg` contains the original game files. Do not delete it
+>
+> 💡 After extraction, the game reads the resources directly from the folder. You can start the game one time to make sure that it still runs correctly
+
+### 2. Translate with AGENT
+
+In `AGENT`, click in sequence:
+
+| Step | Instruction | Purpose |
+|:---:|:---|:---|
+| ① | `Help me extract terminology` | Keeps character, place, and item names consistent |
+| ② | `Help me translate the full text` | Translates the game text |
+| ③ | `Help me review and correct the translation` | Finds errors and code problems |
+
+> 💡 AGENT loads the `godot` skill automatically and processes text by the engine rules. No extra setup is necessary
+>
+> 💡 After terminology extraction, check the character names and genders
+
+### 3. Generate and Embed the Translation
+
+1. Click `Generate Translation`
+2. Open the `{project name}_Translated/{game folder name}/` folder
+3. Copy all of its contents into the game folder and overwrite files with the same names
+4. Start the game
+
+> ✅ Result: the game shows the translation and runs correctly
+
+## 🔤 Extra Step: Change the Font
+
+1. Extract `LGBaseFont.ttf` from `LGBaseFont.zip`
+2. Open `Toolbox` - `Modify Game Font`
+3. Drag in the game folder and `LGBaseFont.ttf`, then click `Modify`
+4. Start the game
+
+> ✅ Result: the game shows the translation with `LGBaseFont`
+
+## 🆘 Troubleshooting
+
+For any problem that you see in the game, give AGENT a screenshot:
+
+| Problem | What to say |
+|:---|:---|
+| Text is not translated | `This UI text is not translated, here is the screenshot, find it and translate it` |
+| The game shows an error or a function stops working | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
+| Text shows as boxes | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
+
+After AGENT corrects the problem, do step 3 again. If you changed the font, do the extra step again.
+
+> 💡 The code of a Godot game can compare text directly. Some translated text can cause buttons, dialogs, or saves to stop working. You can also give AGENT a screenshot of these problems
+>
+> 💡 Text that shows as boxes usually means that the game font does not support the target language. Do the extra step
+>
+> 💡 To restore the original game, copy the files from `backup_lg` over the game folder
+
+## ❓ FAQ
+
+**How do I know if a game is Godot?**
+- The game folder usually has a `.pck` file with the same name as the `.exe`
+- Drag the game folder into `Create Project`. If the app identifies it, it is Godot
+- You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
+
+**The game has more than one language. Which one is translated?**
+- Only one language is translated. Usually, this is the default language of the game
+- If the game changes to a different language because of the system language or the language menu, it shows the original text of that language. Change back to the default language in the game
+
+**Which content is not translated?**
+- Game code written in `C#`
+- Text-format `.tscn` and `.tres` files, and custom data files such as `JSON` and `CSV`
+- Text in images
+
+**Does the translated game still need LinguaGacha?**
+- No. The translation is written into the game files
+
+## 📚 Related Tutorials
+
+- [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
+- [Best Practices for High-Quality Translation of Godot Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)
+- [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
+- [Best Practices for High-Quality Translation of RPGMAKER Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

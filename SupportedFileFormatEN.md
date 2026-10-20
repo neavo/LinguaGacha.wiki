@@ -12,6 +12,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | `KV-JSON` game text | `.json` | Sources [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
 | `Message-JSON` game text | `.json` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
 | `RenPy` game text | `.rpy` | Tutorial [[Best Practices for RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+| `Godot 4` game files | `.exe` or game folder | Tutorial [[Best Practices for Godot Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] |
 | `WOLFRPG 3` game files | `.exe` or game folder | Tutorial [[Best Practices for WOLFRPG Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
 | `RPGMAKER MV/MZ` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 | `RPGMAKER XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
@@ -32,6 +33,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 - `.trans`: items with `red` or `blue` tags in `T++`
 - Tables from the `WOLF official translation tool`: rows that the tool did not mark for translation
 - `RPGMAKER` games: notes, comments, plugin parameters, scripts, and more. See the related tutorial
+- `Godot` games: text that the code uses for comparison or lookup, translation tables of languages that are not selected, and more. See the related tutorial
 
 **PDF is AGENT only**
 - The `Workbench` marks PDF files with `AGENT`
