@@ -32,7 +32,7 @@ flowchart LR
 3. 点击 `处理/解包`，等日志显示 `完成`
 4. 把 `Data.wolf` 等所有 `.wolf` 文件删除或移到别处，避免游戏重复加载
 
-![解包数据](https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg)
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg" alt="解包数据" width="600">
 
 > ✅ 完成后：游戏目录里有 `Data` 文件夹，不再有 `.wolf` 文件
 
@@ -45,7 +45,7 @@ flowchart LR
 3. 弹出确认框时选 `否`
 4. 转换完成后关闭编辑器，把 `Backup_Before_Ver3` 和 `Data\Backup_Before_Ver3` 删除或移到别处
 
-![升级引擎](https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg)
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg" alt="升级引擎" width="600">
 
 > ✅ 完成后：之后都用 `GamePro.exe` 启动游戏
 

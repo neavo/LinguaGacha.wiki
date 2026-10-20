@@ -32,7 +32,7 @@ flowchart LR
 3. Click the unpack button and wait until the log shows that the unpack is complete
 4. Delete `Data.wolf` and all other `.wolf` files, or move them somewhere else. If you keep them, the game loads the data two times
 
-![Unpack the data](https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg)
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg" alt="Unpack the data" width="600">
 
 > ✅ Result: the game folder has a `Data` folder and no `.wolf` files
 
@@ -45,7 +45,7 @@ flowchart LR
 3. When a confirmation prompt shows, select `No`
 4. After the conversion completes, close the editor. Delete `Backup_Before_Ver3` and `Data\Backup_Before_Ver3`, or move them somewhere else
 
-![Upgrade the engine](https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg)
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg" alt="Upgrade the engine" width="600">
 
 > ✅ Result: from now on, start the game with `GamePro.exe`
 
