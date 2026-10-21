@@ -1,58 +1,76 @@
-## Application Proxy
+## 🌐 Application Proxy
 
-- Set the `LG_PROXY` environment variable to give LinguaGacha one proxy. Model requests, AGENT network access, and in-app web pages all go through it
-- Without `LG_PROXY`, the app follows the system proxy settings
-- Both the GUI and [CLI Mode](CLIModeEN) read `LG_PROXY`. Restart the app after changing it
+### What It Is
 
-### Proxy Address Format
+By default, LinguaGacha follows the system proxy. To give LinguaGacha its own proxy without changing the system settings, set the `LG_PROXY` environment variable.
 
-| Type | Example |
-| :--- | :--- |
-| HTTP proxy | `http://127.0.0.1:7890` |
-| HTTPS proxy | `https://proxy.example.com:8443` |
-| SOCKS5 proxy | `socks5://127.0.0.1:1080` |
-| IPv6 address | `http://[::1]:7890` |
+| Case | How the network goes |
+|:---|:---|
+| `LG_PROXY` is not set | Follows the system proxy |
+| `LG_PROXY` is set | Model requests, AGENT network access, and in-app web pages all use this proxy |
+| Local addresses, such as a local model | Always connect directly, not affected by the proxy |
 
-- Use exactly one proxy address made of a scheme, a host, and an optional port. A trailing `/` is allowed
-- Without a port, `http://`, `https://`, and `socks5://` use `80`, `443`, and `1080`
-- Usernames, passwords, paths, and query strings are not supported
-- With an invalid address, the GUI shows `LinguaGacha 启动失败` and exits, and the CLI exits with an error
+> 💡 Both the GUI and [[CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)] read `LG_PROXY`
 
-### Behavior
+### Set It Up
 
-- Loopback addresses such as `localhost`, `127.0.0.0/8`, and `[::1]` always connect directly, so local models are not affected by the proxy
-- When the proxy cannot be reached, requests fail instead of silently falling back to a direct connection
+**Windows**
 
-### Setup
-
-The app only reads the environment variables it inherits at startup.
-
-#### Windows
-
-Set it for the current user. Apps started from File Explorer or shortcuts pick it up afterwards:
+1. Open `PowerShell`
+2. Run this command. Replace the address with your proxy address:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('LG_PROXY', 'http://127.0.0.1:7890', 'User')
 ```
 
-Remove the user setting:
+3. Fully quit LinguaGacha, then open it again
+
+> ✅ Result: LinguaGacha uses this proxy every time you open it from the desktop, the Start menu, or File Explorer
+
+To stop using it, run this command, then open the app again:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('LG_PROXY', $null, 'User')
 ```
 
-For a single launch, set it in PowerShell and start the app from the same terminal:
+To use it only once, set it in `PowerShell` and start the app from the same window:
 
 ```powershell
 $env:LG_PROXY = 'http://127.0.0.1:7890'
 & 'C:\Apps\LinguaGacha\app.exe'
 ```
 
-#### macOS / Linux
+> 💡 Replace `C:\Apps\LinguaGacha` with the folder where you extracted the app
 
-Set it for a single launch from a terminal:
+**macOS / Linux**
+
+When you start the app from a terminal, put `LG_PROXY` before the command:
 
 ```bash
 LG_PROXY='http://127.0.0.1:7890' /Applications/LinguaGacha.app/Contents/MacOS/LinguaGacha
+```
+
+```bash
 LG_PROXY='socks5://127.0.0.1:1080' ./LinguaGacha.AppImage
 ```
+
+### Write the Proxy Address
+
+| Proxy type | Example |
+|:---|:---|
+| HTTP | `http://127.0.0.1:7890` |
+| SOCKS5 | `socks5://127.0.0.1:1080` |
+| HTTPS | `https://proxy.example.com:8443` |
+
+> 💡 If you use proxy software on this computer, find its `HTTP port` or `SOCKS port` in its settings, and write it in the format above
+
+- Use only one proxy, in the format `scheme://address:port`, with nothing else
+- Without a port, `http`, `https`, and `socks5` use `80`, `443`, and `1080`
+- Put IPv6 addresses in square brackets, for example `http://[::1]:7890`
+- Proxies that need a username and password are not supported
+
+### 📌 What You Need to Know
+
+- After you change or remove the setting, fully quit and open the app again
+- When the proxy cannot be reached, requests fail instead of switching to a direct connection. If you see network errors, first make sure that your proxy software is running
+- With a wrong address, the app shows a startup error (`LinguaGacha 启动失败`) with the reason, and CLI mode exits with an error. Correct the address or remove the setting, then open the app again
