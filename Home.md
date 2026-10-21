@@ -13,6 +13,7 @@
   - [文本替换](Replacement)
   - [MTool 优化器](MToolOptimizer)
   - [命令行模式](CLIMode)
+  - [高级功能](AdvancedFeatures)
 - 引擎实践
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
   - [高质量翻译 Godot 引擎游戏的最佳实践](BestPracticeForGodot)
@@ -36,6 +37,7 @@
   - [Text Replacement](ReplacementEN)
   - [MTool Optimizer](MToolOptimizerEN)
   - [CLI Mode](CLIModeEN)
+  - [Advanced Features](AdvancedFeaturesEN)
 - Engine Best Practices
   - [Best Practices for High-Quality Translation of RenPy Engine Games](BestPracticeForRenPyEN)
   - [Best Practices for High-Quality Translation of Godot Engine Games](BestPracticeForGodotEN)
