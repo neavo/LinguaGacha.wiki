@@ -19,8 +19,6 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | `.xlsx` game text | `.xlsx` | Source: [SExtractor](https://github.com/satan53x/SExtractor) [Translator++](https://dreamsavior.net/translator-plusplus) [WOLF Official Translation Tool](https://silversecond.booth.pm/items/5151747)　`👈 Support ending soon` |
 | `.trans` project files | `.trans` | Source: [Translator++](https://dreamsavior.net/translator-plusplus)　`👈 Support ending soon` |
 
-For native game formats, select the game folder or an `.exe` file. The file extension is not case-sensitive. A valid resource folder does not need an `.exe` file. The app identifies configuration files and data packages in the folder automatically. Do not select `.pck`, `Game.ini`, or RGSS archives directly. This input rule also applies when you add files, use the CLI, or change the game font.
-
 ## 📌 What You Need to Know
 
 **Existing translations are kept**

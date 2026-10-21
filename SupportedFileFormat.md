@@ -19,8 +19,6 @@
 | `.xlsx` 游戏文本 | `.xlsx` | 来源 [SExtractor](https://github.com/satan53x/SExtractor) [Translator++](https://dreamsavior.net/translator-plusplus) [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747)　`👈 即将停止支持` |
 | `.trans` 项目文件 | `.trans` | 来源 [Translator++](https://dreamsavior.net/translator-plusplus)　`👈 即将停止支持` |
 
-原生游戏格式统一通过游戏目录或 `.exe` 导入，扩展名大小写不敏感。有效的资源目录无需包含 `.exe`。应用会自动识别目录内的配置和数据包，请勿直接选择 `.pck`、`Game.ini`、RGSS 归档等文件。这条入口规则也适用于追加导入、CLI 和修改游戏字体。
-
 ## 📌 你需要知道的
 
 **已有的译文会保留**
