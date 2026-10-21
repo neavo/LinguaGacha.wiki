@@ -1,5 +1,3 @@
-# Advanced Features
-
 ## Application Proxy
 
 - Set the `LG_PROXY` environment variable to give LinguaGacha one proxy. Model requests, AGENT network access, and in-app web pages all go through it
