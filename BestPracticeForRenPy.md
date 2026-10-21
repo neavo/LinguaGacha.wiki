@@ -11,7 +11,7 @@
 
 ## 🚀 步骤
 
-请跟着视频教程操作：[RenPy 引擎游戏 AI 汉化视频教程（中文）](https://space.bilibili.com/631729629/lists/4832968)
+请跟着视频教程操作：[RenPy 引擎游戏 AI 汉化视频教程（中文）](https://space.bilibili.com/631729629/lists)
 
 ## 🆘 遇到问题
 

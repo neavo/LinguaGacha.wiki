@@ -11,7 +11,7 @@ Translate a `RenPy` engine game and embed the translation into the game. After t
 
 ## 🚀 Steps
 
-Follow the video tutorial: [AI Translation of RenPy Engine Games (Chinese)](https://space.bilibili.com/631729629/lists/4832968)
+Follow the video tutorial: [AI Translation of RenPy Engine Games (Chinese)](https://space.bilibili.com/631729629/lists)
 
 ## 🆘 Troubleshooting
 
