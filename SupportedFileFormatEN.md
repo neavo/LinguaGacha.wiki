@@ -4,27 +4,22 @@ When you create a project or add files on the `Workbench`, you can select one fi
 
 ### ✅ Supported Formats
 
-| Type | Formats | Notes |
+| Type | Format | Notes |
 |:---|:---|:---|
 | Subtitles | `.srt` `.ass` `.ssa` `.vtt` `.lrc` | - |
 | E-books | `.txt` `.pdf` `.epub` | - |
 | Markdown | `.md` | - |
-| `KV-JSON` game text | `.json` | Sources [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
-| `Message-JSON` game text | `.json` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
-| `RenPy` game text | `.rpy` | Tutorial [[Best Practices for RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
-| `Godot 4` game files | `.exe` or game folder | Tutorial [[Best Practices for Godot Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] |
-| `WOLFRPG 3` game files | `.exe` or game folder | Tutorial [[Best Practices for WOLFRPG Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
-| `RPGMAKER MV/MZ` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
-| `RPGMAKER XP/VX/VXAce` game files | `.exe` or game folder | Tutorial [[Best Practices for RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `KV-JSON` game text | `.json` | Source: [[MTool](https://mtool.app)] [[SExtractor](https://github.com/satan53x/SExtractor)] |
+| `Message-JSON` game text | `.json` | Source: [[SExtractor](https://github.com/satan53x/SExtractor)] [[VNTextPatch](https://github.com/arcusmaximus/VNTranslationTools)] |
+| `RenPy` game text | `.rpy` | Guide: [[Best Practices for High-Quality Translation of RenPy Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+| `Godot 4` game files | `.exe` or game directory | Guide: [[Best Practices for High-Quality Translation of Godot Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] |
+| `WOLFRPG 3` game files | `.exe` or game directory | Guide: [[Best Practices for High-Quality Translation of WOLFRPG Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
+| `RPGMAKER MV/MZ` game files | `.exe` or game directory | Guide: [[Best Practices for High-Quality Translation of RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `RPGMAKER XP/VX/VXAce` game files | `.exe` or game directory | Guide: [[Best Practices for High-Quality Translation of RPGMAKER Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+| `.xlsx` game text | `.xlsx` | Source: [SExtractor](https://github.com/satan53x/SExtractor) [Translator++](https://dreamsavior.net/translator-plusplus) [WOLF Official Translation Tool](https://silversecond.booth.pm/items/5151747)　`👈 Support ending soon` |
+| `.trans` project files | `.trans` | Source: [Translator++](https://dreamsavior.net/translator-plusplus)　`👈 Support ending soon` |
 
 For native game formats, select the game folder or an `.exe` file. The file extension is not case-sensitive. A valid resource folder does not need an `.exe` file. The app identifies configuration files and data packages in the folder automatically. Do not select `.pck`, `Game.ini`, or RGSS archives directly. This input rule also applies when you add files, use the CLI, or change the game font.
-
-### ⏳ Formats to Be Discontinued
-
-| Type | Formats | Notes |
-|:---|:---|:---|
-| `TRAN` project files | `.trans` | Source [[Translator++](https://dreamsavior.net/translator-plusplus)] |
-| `XLSX` game text | `.xlsx` | Sources [[SExtractor](https://github.com/satan53x/SExtractor)] [[Translator++](https://dreamsavior.net/translator-plusplus)] [[WOLF official translation tool](https://silversecond.booth.pm/items/5151747)] |
 
 ## 📌 What You Need to Know
 
