@@ -18,7 +18,6 @@ flowchart LR
 - 已经跑通过一次 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]
 - 一份干净的游戏：没有被 `MTool` 注入过，也没有被汉化过
 - 游戏目录里同时有 `game`、`renpy`、`lib` 三个文件夹，`.rpa` 归档可以直接使用
-- 准备一个支持目标语言的 `.ttf` 字体，翻译成中文时从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip`
 
 > ⚠️ 建议先把游戏目录完整复制一份，在副本上操作
 >
@@ -66,7 +65,7 @@ flowchart LR
 
 > ⚠️ 这一步不能跳过。`RenPy` 游戏自带的字体大多不支持目标语言，不修改字体时译文会显示成方块
 
-1. 准备字体：翻译成中文时，把 `LGBaseFont.zip` 里的 `LGBaseFont.ttf` 解压出来，其他语言使用自己准备的 `.ttf` 字体
+1. 准备字体：翻译成中文时，从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip` 并解压出 `LGBaseFont.ttf`，其他语言使用自己准备的 `.ttf` 字体
 2. 打开 `百宝箱` - `修改游戏字体`
 3. 拖入游戏目录或 `.exe`，再拖入字体文件，点击 `开始修改`
 4. 启动游戏

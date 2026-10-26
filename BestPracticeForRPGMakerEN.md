@@ -15,7 +15,6 @@ flowchart LR
 - You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
 - A clean copy of the game: not injected by `MTool` and not translated
 - `XP`, `VX`, `VX Ace`, `MV`, and `MZ` are supported. Encrypted or packed games also work directly
-- For `MV` and `MZ` games: prepare a `.ttf` font that supports the target language. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 
 > ⚠️ We recommend that you make a full copy of the game folder and work on the copy
 
@@ -62,7 +61,7 @@ In `AGENT`, click in sequence:
 
 > 💡 Only `MV` and `MZ` games are supported
 
-1. Prepare the font. For Chinese, extract `LGBaseFont.ttf` from `LGBaseFont.zip`. For other languages, use your own `.ttf` font
+1. Prepare the font. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
 2. Open `Toolbox` - `Modify Game Font`
 3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
 4. Start the game

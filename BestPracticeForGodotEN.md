@@ -15,7 +15,6 @@ flowchart LR
 - You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
 - A clean copy of the game: not translated
 - Games exported with `Godot 4` are supported. The `.pck` can be a separate file or embedded in the `.exe`. For `ACTION GAME MAKER` games, which are based on `Godot 4`, also use this tutorial
-- Prepare a `.ttf` font that supports the target language. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 
 > ⚠️ We recommend that you make a full copy of the game folder and work on the copy
 >
@@ -62,7 +61,7 @@ In `AGENT`, click in sequence:
 
 ## 🔤 Extra Step: Change the Font
 
-1. Prepare the font. For Chinese, extract `LGBaseFont.ttf` from `LGBaseFont.zip`. For other languages, use your own `.ttf` font
+1. Prepare the font. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
 2. Open `Toolbox` - `Modify Game Font`
 3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
 4. Start the game

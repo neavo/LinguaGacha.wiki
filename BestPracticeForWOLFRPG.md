@@ -15,7 +15,6 @@ flowchart LR
 - 已经跑通过一次 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]
 - 一份干净的游戏：没有被 `MTool` 注入过，也没有被汉化过
 - 从 [[WOLFRPG 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)] 下载 `UberWolf_0.6.4.zip` 和 `WOLF_RPG_Editor3_Pro_3.732_ZH.zip`，后者也可以换成 `_EN` 版
-- 准备一个支持目标语言的 `.ttf` 字体，翻译成中文时从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip`
 
 > ⚠️ 建议先把游戏目录完整复制一份，在副本上操作
 
@@ -88,7 +87,7 @@ flowchart LR
 
 ## 🔤 额外步骤：修改字体
 
-1. 准备字体：翻译成中文时，把 `LGBaseFont.zip` 里的 `LGBaseFont.ttf` 解压出来，其他语言使用自己准备的 `.ttf` 字体
+1. 准备字体：翻译成中文时，从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip` 并解压出 `LGBaseFont.ttf`，其他语言使用自己准备的 `.ttf` 字体
 2. 打开 `百宝箱` - `修改游戏字体`
 3. 拖入游戏目录和字体文件，点击 `开始修改`
 4. 启动游戏

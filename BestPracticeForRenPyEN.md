@@ -18,7 +18,6 @@ flowchart LR
 - You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
 - A clean copy of the game: not injected by `MTool` and not translated
 - The game folder has the `game`, `renpy`, and `lib` folders. Games with `.rpa` archives are supported
-- Prepare a `.ttf` font that supports the target language. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
 
 > ⚠️ We recommend that you make a full copy of the game folder and work on the copy
 >
@@ -66,7 +65,7 @@ In `AGENT`, click in sequence:
 
 > ⚠️ Do not skip this step. Most fonts included with `RenPy` games do not support the target language, and the text shows as boxes until you change the font
 
-1. Prepare the font. For Chinese, extract `LGBaseFont.ttf` from `LGBaseFont.zip`. For other languages, use your own `.ttf` font
+1. Prepare the font. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
 2. Open `Toolbox` - `Modify Game Font`
 3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
 4. Start the game
