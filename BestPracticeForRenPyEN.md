@@ -71,7 +71,7 @@ In `AGENT`, click in sequence:
 3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
 4. Start the game
 
-> ✅ Result: the game shows the translation with the new font
+> ✅ Result: the game shows the translation with the new font and runs correctly
 >
 > 💡 `LGBaseFont` is a Chinese font. It contains only English and CJK characters. For other target languages, find a `.ttf` font that supports your language
 >
