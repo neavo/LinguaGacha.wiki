@@ -15,7 +15,7 @@ flowchart LR
 - 已经跑通过一次 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]
 - 一份干净的游戏：没有被汉化过
 - 支持 `Godot 4` 导出的游戏，`.pck` 单独存放或内嵌在 `.exe` 里都可以，基于 `Godot 4` 的 `ACTION GAME MAKER` 游戏也按本教程操作
-- 从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip`
+- 准备一个支持目标语言的 `.ttf` 字体，翻译成中文时从 [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] 下载 `LGBaseFont.zip`
 
 > ⚠️ 建议先把游戏目录完整复制一份，在副本上操作
 >
@@ -62,12 +62,14 @@ flowchart LR
 
 ## 🔤 额外步骤：修改字体
 
-1. 把 `LGBaseFont.zip` 里的 `LGBaseFont.ttf` 解压出来
+1. 准备字体：翻译成中文时，把 `LGBaseFont.zip` 里的 `LGBaseFont.ttf` 解压出来，其他语言使用自己准备的 `.ttf` 字体
 2. 打开 `百宝箱` - `修改游戏字体`
-3. 拖入游戏目录或 `.exe`，再拖入 `LGBaseFont.ttf`，点击 `开始修改`
+3. 拖入游戏目录或 `.exe`，再拖入字体文件，点击 `开始修改`
 4. 启动游戏
 
-> ✅ 完成后：游戏使用 `LGBaseFont` 显示中文
+> ✅ 完成后：游戏使用新字体显示译文
+>
+> 💡 `LGBaseFont` 是中文字体，只包含英文和中日韩字符。翻译成其他语言时，请自行寻找支持目标语言的 `.ttf` 字体
 
 ## 🆘 遇到问题
 
@@ -83,7 +85,7 @@ AGENT 修好以后，重复步骤 3。修改过字体的话，再做一次额外
 
 > 💡 Godot 游戏的代码可能直接比较文本，个别文字翻译后会导致按钮、对话或存档失效，这类问题也可以截图交给 AGENT
 >
-> 💡 文字变成方块，一般是游戏字体不支持中文，做一下额外步骤就好
+> 💡 文字变成方块，一般是游戏字体不支持目标语言，做一下额外步骤就好
 >
 > 💡 想恢复原版游戏，用 `backup_lg` 里的文件覆盖游戏目录即可
 
