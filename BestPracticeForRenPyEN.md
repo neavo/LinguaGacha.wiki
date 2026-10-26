@@ -2,16 +2,78 @@
 
 Translate a `RenPy` engine game and embed the translation into the game. After that, the game runs without any translation tool.
 
+```mermaid
+flowchart LR
+  A(["Copy the game"]) --> B("Create a project")
+  B --> C("Translate with AGENT")
+  C --> D("Generate Translation")
+  D --> E("Copy back into the game")
+  E --> F(["Change the font"])
+```
+
 > 💡 Compared with text exported by `MTool`, this method translates full sentences, so the quality is better
 
 ## 🧰 Before You Start
 
 - You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
-- A clean copy of the game
+- A clean copy of the game: not injected by `MTool` and not translated
+- The game folder has the `game`, `renpy`, and `lib` folders. Games with `.rpa` archives are supported
+- Download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)]
+
+> ⚠️ We recommend that you make a full copy of the game folder and work on the copy
+>
+> ⚠️ Games with protected extensions such as `.rpe` and `.rpi` are not supported
 
 ## 🚀 Steps
 
-Follow the video tutorial: [AI Translation of RenPy Engine Games (Chinese)](https://space.bilibili.com/631729629/lists)
+### 1. Create a Project
+
+1. Open `Project Home`
+2. Drag the game folder, the `game` folder, or the `.exe` into `Create Project`
+3. Click `Create Project`
+
+The app extracts `.rpa` archives and moves the `.rpy` source files out automatically. Do not select an archive or a script file directly.
+
+> ✅ Result: the game folder has a new `backup_lg` folder
+>
+> ⚠️ `backup_lg` contains the original game files. Do not delete it
+>
+> 💡 If the app says that the game has no compiled scripts, start the original game one time, then create the project again
+
+### 2. Translate with AGENT
+
+In `AGENT`, click in sequence:
+
+| Step | Instruction | Purpose |
+|:---:|:---|:---|
+| ① | `Help me extract terminology` | Keeps character, place, and item names consistent |
+| ② | `Help me translate the full text` | Translates the game text |
+| ③ | `Help me review and correct the translation` | Finds errors and code problems |
+
+> 💡 AGENT loads the `renpy` skill automatically and processes text by the engine rules. No extra setup is necessary
+>
+> 💡 After terminology extraction, check the character names and genders
+
+### 3. Generate and Embed the Translation
+
+1. Click `Generate Translation`
+2. Open the `{project name}_Translated/{game folder name}/` folder
+3. Copy all of its contents into the game folder and overwrite files with the same names
+
+> ✅ Result: the translation is written into the game files
+
+### 4. Change the Font
+
+> ⚠️ Do not skip this step. Most fonts included with `RenPy` games do not support the target language, and the text shows as boxes until you change the font
+
+1. Extract `LGBaseFont.ttf` from `LGBaseFont.zip`
+2. Open `Toolbox` - `Modify Game Font`
+3. Drag in the game folder or `.exe`, then `LGBaseFont.ttf`, and click `Modify`
+4. Start the game
+
+> ✅ Result: the game shows the translation with `LGBaseFont` and runs correctly
+>
+> 💡 This step also changes the line-break rules, so long sentences wrap correctly
 
 ## 🆘 Troubleshooting
 
@@ -19,16 +81,35 @@ For any problem that you see in the game, give AGENT a screenshot:
 
 | Problem | What to say |
 |:---|:---|
-| Text is not translated | `This text is not translated, here is the screenshot, find it and translate it` |
+| Text is not translated | `This UI text is not translated, here is the screenshot, find it and translate it` |
 | The game shows an error | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
+| Text shows as boxes | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
+
+After AGENT corrects the problem, do step 3 and step 4 again.
+
+> 💡 Text that shows as boxes usually means that you did not change the font yet. Do step 4
+>
+> 💡 To restore the original game, copy the files from `backup_lg` over the game folder
 
 ## ❓ FAQ
 
 **How do I know if a game is RenPy?**
-- Give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
+- The game folder usually has the `game`, `renpy`, and `lib` folders
+- Drag the game folder into `Create Project`. If the app identifies it, it is RenPy
+- You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
+
+**The game has more than one language. Which one is translated?**
+- Only the default language of the game is translated. After you embed the translation, the game always shows the translation of this language
+- If you change to a different language in the game settings, the game shows the original text of that language
+
+**Which content is not translated?**
+- Text in images
 
 **Does the translated game still need LinguaGacha?**
 - No. The translation is written into the game files
+
+**Is there a video tutorial?**
+- Yes. You can watch it together with this page: [AI Translation of RenPy Engine Games (Chinese)](https://space.bilibili.com/631729629/lists)
 
 ## 📚 Related Tutorials
 
