@@ -108,9 +108,6 @@ AGENT 修好以后，重复步骤 3 和步骤 4。
 **翻译后的游戏还需要 LinguaGacha 吗？**
 - 不需要，译文已经写进游戏文件了
 
-**有视频教程吗？**
-- 有，可以配合观看：[RenPy 引擎游戏 AI 汉化视频教程（中文）](https://space.bilibili.com/631729629/lists)
-
 ## 📚 同系列教程
 
 - [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)

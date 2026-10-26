@@ -108,9 +108,6 @@ After AGENT corrects the problem, do step 3 and step 4 again.
 **Does the translated game still need LinguaGacha?**
 - No. The translation is written into the game files
 
-**Is there a video tutorial?**
-- Yes. You can watch it together with this page: [AI Translation of RenPy Engine Games (Chinese)](https://space.bilibili.com/631729629/lists)
-
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
