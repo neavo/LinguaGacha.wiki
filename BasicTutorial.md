@@ -93,7 +93,7 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 >
 > 💡 导出的游戏文本还需要用原来的导出工具导回游戏
 
-## 🆘 遇到问题
+## 🔧 遇到问题
 
 截图丢给 AGENT，并简单描述问题：
 

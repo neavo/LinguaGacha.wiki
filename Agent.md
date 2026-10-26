@@ -134,7 +134,7 @@ AGENT 修改工程前，会显示这次要写入的内容摘要。在底部操�
 
 翻译和审校完成后，点击底部操作栏的 `生成译文`，详见 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]。
 
-## 🆘 遇到问题
+## 🔧 遇到问题
 
 在译文或游戏里看到任何问题，都截图丢给 AGENT，并简单描述：
 

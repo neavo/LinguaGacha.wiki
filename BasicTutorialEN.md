@@ -93,7 +93,7 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 >
 > 💡 Exported game text must also go back into the game. Use the tool that exported it
 
-## 🆘 Troubleshooting
+## 🔧 Troubleshooting
 
 Give AGENT a screenshot and describe the problem in a few words:
 

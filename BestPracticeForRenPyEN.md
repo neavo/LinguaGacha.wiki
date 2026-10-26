@@ -76,7 +76,7 @@ In `AGENT`, click in sequence:
 >
 > 💡 This step also changes the line-break rules, so long sentences wrap correctly
 
-## 🆘 Troubleshooting
+## 🔧 Troubleshooting
 
 For any problem that you see in the game, give AGENT a screenshot:
 

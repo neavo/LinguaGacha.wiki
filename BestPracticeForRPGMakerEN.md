@@ -70,7 +70,7 @@ In `AGENT`, click in sequence:
 >
 > 💡 `LGBaseFont` is a Chinese font. It contains only English and CJK characters. For other target languages, find a `.ttf` font that supports your language
 
-## 🆘 Troubleshooting
+## 🔧 Troubleshooting
 
 For any problem that you see in the game, give AGENT a screenshot:
 

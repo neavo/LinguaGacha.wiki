@@ -134,7 +134,7 @@ To write one yourself, a skill has at least one `SKILL.md`:
 
 After translation and review, click `Generate Translation` in the bottom action bar. See the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)].
 
-## 🆘 Troubleshooting
+## 🔧 Troubleshooting
 
 For any problem that you see in the translation or in a game, give AGENT a screenshot and describe it:
 
