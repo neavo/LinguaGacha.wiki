@@ -2,6 +2,7 @@
 - 入门
   - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
   - [文件格式支持](SupportedFileFormat)
+  - [常见问题](FAQ)
 - 模型设置
   - [模型管理](ModelManagement)
   - [DeepSeek](DeepSeek)
@@ -26,6 +27,7 @@
 - Getting Started
   - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
   - [File Format Support](SupportedFileFormatEN)
+  - [FAQ](FAQEN)
 - Model Setup
   - [Model Management](ModelManagementEN)
   - [DeepSeek](DeepSeekEN)
