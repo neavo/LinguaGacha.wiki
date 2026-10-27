@@ -10,8 +10,6 @@ A game or novel got an update. You want the new file, but not to lose existing t
 4. When `Use completed translations to fill the imported files` appears, choose `Fill`
 5. Click `Start Translation` to translate the entries that were not filled
 
-> 💡 The old and new files must have the same name to be replaced (case-insensitive)
-
 ### How Filling Works
 
 | Rule | When | Result |
