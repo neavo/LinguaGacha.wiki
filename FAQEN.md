@@ -1,23 +1,32 @@
 ## ❓ How to Update a File and Keep Its Translations
 
-When a game or novel gets an update, source text may be added or changed. To swap in the new file without losing the translations you already have:
+A game or novel got an update. You want the new file, but not to lose existing translations.
 
-1. Open the existing project, click `Add` on the `Workbench`, and choose the new file
-2. When `N files with the same name were detected` appears, choose `Replace`
-3. When `Use completed translations to fill the imported files` appears, choose `Fill`
-4. After the import finishes, click `Start Translation`. Only the entries that could not be filled are translated
+### Steps
 
-> 💡 The new file must have the same name as the old file in the project (case-insensitive) to go through the replace flow
+1. Open the existing project
+2. On the `Workbench`, click `Add` and choose the new file
+3. When `N files with the same name were detected` appears, choose `Replace`
+4. When `Use completed translations to fill the imported files` appears, choose `Fill`
+5. Click `Start Translation` to translate the entries that were not filled
 
-Filling follows these rules:
+> 💡 The old and new files must have the same name to be replaced (case-insensitive)
 
-| Rule | Description |
-|:---|:---|
-| Context match | Within the same file, if a line and the lines before and after it all have the same source text (including the speaker name) as in the old version, the old translation is reused |
-| Text match | When the context does not match, the project's completed translations are searched for an entry with exactly the same source text (including the speaker name). If there are several different translations, the most common one is used |
+### How Filling Works
 
-- Only completed translations are used. Untranslated entries and failed entries are ignored
-- A line with even one changed character counts as a new line and is translated again
-- Replacing deletes every entry of the old file and rebuilds it from the new file. Old translations that are not filled in are lost, so back up the project file (`.lg`) first
-- Choosing `Skip` in step 2 keeps the old file and does not import the same-name new file
-- Choosing `Do Not Fill` in step 3 translates the whole new file from scratch
+| Rule | When | Result |
+|:---|:---|:---|
+| Context match | The line and the lines around it are unchanged | Reuse this line's old translation |
+| Text match | The context does not match | Reuse an old translation of the same source text |
+
+- Source text comparison includes the speaker name
+- If the same text has several translations, the most common one wins
+- Only completed translations are used, not untranslated or failed ones
+- A line with even one changed character counts as new
+
+### Notes
+
+- Replacing deletes every entry of the old file
+- Old translations that are not filled are lost, so back up the `.lg` project file first
+- `Skip` in step 3: keeps the old file and does not import the new one
+- `Do Not Fill` in step 4: translates the whole new file from scratch
