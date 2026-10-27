@@ -30,9 +30,9 @@ flowchart LR
 
 应用会自动识别目录内的外置或内嵌 `.pck`，请勿直接选择 `.pck` 文件。已有的有效资源目录无需包含 `.exe`。如果目录内存在多个载体，选择 `.exe` 仍会报告冲突，需要先确认正确的游戏目录。
 
-> ✅ 完成后：游戏资源被展开到游戏目录中，原来的 `.pck` 或 `.exe` 移到了 `backup_lg` 文件夹
+> ✅ 完成后：游戏资源被展开到游戏目录中，游戏不再读取原来的 `.pck`
 >
-> ⚠️ `backup_lg` 里是游戏的原始文件，请不要删除
+> ⚠️ 创建工程前，应用会提示先备份游戏目录，确认后才会修改游戏文件
 >
 > 💡 展开后游戏直接读取目录中的资源，可以先启动一次，确认游戏仍能正常运行
 
@@ -86,7 +86,7 @@ AGENT 修好以后，重复步骤 3。修改过字体的话，再做一次额外
 >
 > 💡 文字变成方块，一般是游戏字体不支持目标语言，做一下额外步骤就好
 >
-> 💡 想恢复原版游戏，用 `backup_lg` 里的文件覆盖游戏目录即可
+> 💡 想恢复原版游戏，用开始前备份的游戏目录覆盖即可
 
 ## ❓ 常见问题
 
@@ -110,6 +110,7 @@ AGENT 修好以后，重复步骤 3。修改过字体的话，再做一次额外
 ## 📚 同系列教程
 
 - [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
+- [高质量翻译 Tyrano 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)
 - [高质量翻译 Godot 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)
 - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)
 - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)

@@ -16,6 +16,7 @@ flowchart LR
 |:---|:---|
 | Subtitles, e-books, PDF, Markdown, or exported game text | Continue below 👇 |
 | RenPy games | [[RenPy Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
+| Tyrano games | [[Tyrano Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)] |
 | Godot games | [[Godot Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] |
 | WOLFRPG games | [[WOLFRPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
 | RPGMAKER games | [[RPGMAKER Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |

@@ -28,9 +28,7 @@ flowchart LR
 
 应用会自动读取 `XP`、`VX`、`VX Ace` 游戏目录中的 `Game.ini` 和 RGSS 归档，请勿直接选择配置或归档文件。有效的数据目录无需包含 `.exe`。
 
-> ✅ 完成后：游戏目录里多了一个 `backup_lg` 文件夹
->
-> ⚠️ `backup_lg` 里是游戏的原始文件，请不要删除
+> ⚠️ 创建工程前，应用会提示先备份游戏目录，确认后才会修改游戏文件
 >
 > 💡 `MV`、`MZ` 游戏目录中存在多个 EVB 封装的游戏程序时，请选择要翻译的那个 `.exe`。`XP`、`VX`、`VX Ace` 的多归档冲突仍需先确认正确的游戏目录
 
@@ -84,7 +82,7 @@ AGENT 修好以后，重复步骤 3。修改过字体的话，再做一次额外
 
 > 💡 文字变成方块，一般是游戏字体不支持目标语言，`MV` `MZ` 游戏做一下额外步骤就好
 >
-> 💡 想恢复原版游戏，用 `backup_lg` 里的文件覆盖游戏目录即可
+> 💡 想恢复原版游戏，用开始前备份的游戏目录覆盖即可
 
 ## ❓ 常见问题
 
@@ -101,6 +99,7 @@ AGENT 修好以后，重复步骤 3。修改过字体的话，再做一次额外
 ## 📚 同系列教程
 
 - [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
+- [高质量翻译 Tyrano 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)
 - [高质量翻译 Godot 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)
 - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)
 - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)

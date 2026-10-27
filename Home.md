@@ -17,6 +17,7 @@
   - [高级功能](AdvancedFeatures)
 - 引擎实践
   - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
+  - [高质量翻译 Tyrano 引擎游戏的最佳实践](BestPracticeForTyrano)
   - [高质量翻译 Godot 引擎游戏的最佳实践](BestPracticeForGodot)
   - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](BestPracticeForWOLFRPG)
   - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](BestPracticeForRPGMaker)
@@ -42,6 +43,7 @@
   - [Advanced Features](AdvancedFeaturesEN)
 - Engine Best Practices
   - [Best Practices for High-Quality Translation of RenPy Engine Games](BestPracticeForRenPyEN)
+  - [Best Practices for High-Quality Translation of Tyrano Engine Games](BestPracticeForTyranoEN)
   - [Best Practices for High-Quality Translation of Godot Engine Games](BestPracticeForGodotEN)
   - [Best Practices for High-Quality Translation of WOLFRPG Engine Games](BestPracticeForWOLFRPGEN)
   - [Best Practices for High-Quality Translation of RPGMAKER Engine Games](BestPracticeForRPGMakerEN)

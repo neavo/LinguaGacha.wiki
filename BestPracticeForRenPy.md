@@ -33,9 +33,7 @@ flowchart LR
 
 应用会自动解开 `.rpa` 归档并移出 `.rpy` 源码，请勿直接选择归档或脚本文件。
 
-> ✅ 完成后：游戏目录里多了一个 `backup_lg` 文件夹
->
-> ⚠️ `backup_lg` 里是游戏的原始文件，请不要删除
+> ⚠️ 创建工程前，应用会提示先备份游戏目录，确认后才会修改游戏文件
 >
 > 💡 提示游戏里没有编译脚本时，先启动一次原版游戏，再重新创建工程
 
@@ -90,7 +88,7 @@ AGENT 修好以后，重复步骤 3 和步骤 4。
 
 > 💡 文字变成方块，一般是还没修改字体，做一下步骤 4 就好
 >
-> 💡 想恢复原版游戏，用 `backup_lg` 里的文件覆盖游戏目录即可
+> 💡 想恢复原版游戏，用开始前备份的游戏目录覆盖即可
 
 ## ❓ 常见问题
 
@@ -112,6 +110,7 @@ AGENT 修好以后，重复步骤 3 和步骤 4。
 ## 📚 同系列教程
 
 - [高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
+- [高质量翻译 Tyrano 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)
 - [高质量翻译 Godot 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)
 - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)
 - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)

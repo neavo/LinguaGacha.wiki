@@ -30,9 +30,9 @@ flowchart LR
 
 The app identifies external and embedded `.pck` files in the folder automatically. Do not select a `.pck` file directly. A valid extracted resource folder does not need an `.exe` file. If the folder contains more than one package, selecting an `.exe` still gives a conflict. Check that you selected the correct game folder.
 
-> ✅ Result: the game resources are extracted into the game folder, and the original `.pck` or `.exe` moves to the `backup_lg` folder
+> ✅ Result: the game resources are extracted into the game folder, and the game no longer reads the original `.pck`
 >
-> ⚠️ `backup_lg` contains the original game files. Do not delete it
+> ⚠️ Before the project is created, the app asks you to back up the game folder. The app changes the game files only after you confirm
 >
 > 💡 After extraction, the game reads the resources directly from the folder. You can start the game one time to make sure that it still runs correctly
 
@@ -86,7 +86,7 @@ After AGENT corrects the problem, do step 3 again. If you changed the font, do t
 >
 > 💡 Text that shows as boxes usually means that the game font does not support the target language. Do the extra step
 >
-> 💡 To restore the original game, copy the files from `backup_lg` over the game folder
+> 💡 To restore the original game, copy your backup of the game folder back over it
 
 ## ❓ FAQ
 
@@ -110,6 +110,7 @@ After AGENT corrects the problem, do step 3 again. If you changed the font, do t
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
+- [Best Practices for High-Quality Translation of Tyrano Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)
 - [Best Practices for High-Quality Translation of Godot Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)
 - [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
 - [Best Practices for High-Quality Translation of RPGMAKER Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

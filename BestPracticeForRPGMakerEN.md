@@ -28,9 +28,7 @@ flowchart LR
 
 The app reads `Game.ini` and RGSS archives in `XP`, `VX`, and `VX Ace` game folders automatically. Do not select configuration files or archives directly. A valid data folder does not need an `.exe` file.
 
-> ✅ Result: the game folder has a new `backup_lg` folder
->
-> ⚠️ `backup_lg` contains the original game files. Do not delete it
+> ⚠️ Before the project is created, the app asks you to back up the game folder. The app changes the game files only after you confirm
 >
 > 💡 If an `MV` or `MZ` game folder has more than one game executable packed with EVB, select the `.exe` that you want to translate. For `XP`, `VX`, and `VX Ace`, a folder with more than one RGSS archive still gives a conflict. Check that you selected the correct game folder
 
@@ -84,7 +82,7 @@ After AGENT corrects the problem, do step 3 again. If you changed the font, do t
 
 > 💡 Text that shows as boxes usually means that the game font does not support the target language. For `MV` and `MZ` games, do the extra step
 >
-> 💡 To restore the original game, copy the files from `backup_lg` over the game folder
+> 💡 To restore the original game, copy your backup of the game folder back over it
 
 ## ❓ FAQ
 
@@ -101,6 +99,7 @@ After AGENT corrects the problem, do step 3 again. If you changed the font, do t
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
+- [Best Practices for High-Quality Translation of Tyrano Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)
 - [Best Practices for High-Quality Translation of Godot Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)
 - [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
 - [Best Practices for High-Quality Translation of RPGMAKER Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)

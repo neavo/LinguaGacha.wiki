@@ -58,9 +58,7 @@ flowchart LR
 2. Drag the game folder into `Create Project`
 3. Click `Create Project`
 
-> ✅ Result: the game folder has a new `backup_lg` folder
->
-> ⚠️ `backup_lg` contains the original game files. Do not delete it
+> ⚠️ Before the project is created, the app asks you to back up the game folder. The app changes the game files only after you confirm
 
 ### 4. Translate with AGENT
 
@@ -110,7 +108,7 @@ After AGENT corrects the problem, do step 5 again. If you changed the font, do t
 
 > 💡 Text that shows as boxes usually means that you did not change the font yet. Do the extra step
 >
-> 💡 To restore the original game, copy the files from `backup_lg` over the game folder
+> 💡 To restore the original game, copy your backup of the game folder back over it
 
 ## ❓ FAQ
 
@@ -127,6 +125,7 @@ After AGENT corrects the problem, do step 5 again. If you changed the font, do t
 ## 📚 Related Tutorials
 
 - [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
+- [Best Practices for High-Quality Translation of Tyrano Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)
 - [Best Practices for High-Quality Translation of Godot Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)
 - [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
 - [Best Practices for High-Quality Translation of RPGMAKER Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)
