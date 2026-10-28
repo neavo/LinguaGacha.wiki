@@ -61,7 +61,7 @@ In `AGENT`, click in sequence:
 
 ## 🔤 Extra Step: Change the Font
 
-1. Prepare the font. For Chinese, download `LGBaseFont.zip` from [[LGBaseFont](https://github.com/neavo/LinguaGachaAssets/releases/tag/LGBaseFont)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
+1. Prepare the font. For Chinese, download [[LGBaseFont_20261028.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261028.zip)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
 2. Open `Toolbox` - `Modify Game Font`
 3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
 4. Start the game
