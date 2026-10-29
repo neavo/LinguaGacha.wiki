@@ -31,9 +31,8 @@ When the whole thing changed, create a new project from the new content, then tr
 
 - Neither original project is changed; the result is saved as a new project
 
-### Matching Rules
-
-Both methods use the same rules.
+<details>
+<summary>Matching rules (shared by both methods)</summary>
 
 | Rule | When | Result |
 |:---|:---|:---|
@@ -44,3 +43,5 @@ Both methods use the same rules.
 - If the same text has several translations, the most common one wins
 - Only completed translations are used, not untranslated or failed ones
 - A line with even one changed character counts as new
+
+</details>
