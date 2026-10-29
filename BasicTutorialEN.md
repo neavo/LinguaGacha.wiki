@@ -57,14 +57,15 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 1. Open `Project Home`
 2. Drag the files or folder into `Create Project`
-3. Select where to save the `.lg` project file
-4. Click `Create Project`
+3. Click `Create Project`
+4. In `Project Languages`, confirm the `Source Language` and `Target Language`. The default is Japanese to Chinese
+5. Select where to save the `.lg` project file
 
 > ✅ Result: the app opens the project, and the files show on the `Workbench`
 >
 > 💡 The `.lg` file keeps the source text, translations, and all rules. You do not need the source files after this
 >
-> 💡 The default is Japanese to Chinese. For other languages, change the `Source Language` and `Target Language` in `Basic Settings`
+> 💡 To change the languages or save locations later, see [[Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN)]
 
 ### 4. Translate with AGENT
 

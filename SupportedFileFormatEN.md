@@ -38,7 +38,8 @@ When you create a project or add files on the `Workbench`, you can select one fi
 
 **Name fields**
 - `name` fields in `Message-JSON` are also translated
-- In some GalGames, names are linked to character images or voice files, and a translated name causes errors. In this case, turn off `Write Translated Name Fields to the Output File` in `Expert Settings`
+- When translations are generated, entries with a translated name use it. Entries with an empty translated name keep the original name
+- In some GalGames, names are linked to character images or voice files, and a translated name causes errors. In this case, clear the translated names of those entries on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page, or ask AGENT to clear them
 
 ## 📄 Format Examples
 

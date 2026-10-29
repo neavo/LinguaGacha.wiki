@@ -49,12 +49,13 @@ Turn on the `Regular Expression` option of a rule for more flexible replacements
 
 > 💡 If a rule is not valid, the page shows `Invalid regular expression`
 
-## 🈁 Ruby Text Cleaning
+## 🈁 Ruby Text
 
-Some games contain ruby codes such as `\r[漢字,かんじ]` or `[ruby text="かんじ"]`. Usually, the ruby part is not necessary for translation.
+Some games contain ruby codes such as `\r[漢字,かんじ]` or `[ruby text="かんじ"]`.
 
-- This is not a replacement rule. It is the `Clean Ruby Text` switch in `Expert Settings`
-- When it is on, ruby codes are removed and only the base text stays
+- The app does not remove ruby text automatically. It goes to the model together with the base text
+- When AGENT translates, it checks what the ruby does: ruby that only shows the reading stays as is, and ruby with a special meaning is translated or merged into the base text
+- To remove a kind of ruby before translation, add a regex pre-translation replacement, for example `\\r\[([^,\]]*),[^\]]*\]` -> `\1`
 
 ## 💾 Presets
 

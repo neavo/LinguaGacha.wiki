@@ -9,6 +9,7 @@
 - 功能说明
   - [AGENT](Agent)
   - [校对](Proofreading)
+  - [功能设置](Settings)
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
   - [文本替换](Replacement)
@@ -35,6 +36,7 @@
 - Feature Description
   - [AGENT](AgentEN)
   - [Proofreading](ProofreadingEN)
+  - [Function Settings](SettingsEN)
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
   - [Text Replacement](ReplacementEN)
