@@ -12,10 +12,6 @@ When only a few files changed, replace them in the existing project.
 4. When `Use completed translations to fill the imported files` appears, choose `Fill`
 5. Click `Start Translation` to translate the entries that were not filled
 
-- Replacing deletes every entry of the old files, and old translations that are not filled are lost, so back up the `.lg` project file first
-- `Skip` in step 3: keeps the old files and does not import the new ones
-- `Do Not Fill` in step 4: translates the new files from scratch
-
 ### Project-Level Update
 
 When the whole thing changed, create a new project from the new content, then transfer the old project's translations into it.
@@ -29,7 +25,11 @@ When the whole thing changed, create a new project from the new content, then tr
 5. Click `Generate New Project` and choose where to save it
 6. Open the generated project and click `Start Translation` to translate the unmatched entries
 
-- Neither original project is changed; the result is saved as a new project
+### Notes
+
+- File-level update: replacing deletes every entry of the old files, and old translations that are not filled are lost, so back up the `.lg` project file first
+- File-level update: `Skip` in step 3 keeps the old files and does not import the new ones; `Do Not Fill` in step 4 translates the new files from scratch
+- Project-level update: neither original project is changed; the result is saved as a new project
 
 <details>
 <summary>Matching rules (shared by both methods)</summary>
