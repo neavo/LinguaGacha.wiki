@@ -63,7 +63,7 @@ In `AGENT`, click in sequence:
 
 > ⚠️ Do not skip this step. Most fonts included with `RenPy` games do not support the target language, and the text shows as boxes until you change the font
 
-1. Prepare the font. For Chinese, download [[LGBaseFont_20261028.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261028.zip)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
+1. Prepare the font. For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
 2. Open `Toolbox` - `Modify Game Font`
 3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
 4. Start the game

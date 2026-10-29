@@ -85,7 +85,7 @@ flowchart LR
 
 ## 🔤 额外步骤：修改字体
 
-1. 准备字体：翻译成中文时，下载 [[LGBaseFont_20261028.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261028.zip)] 并解压出 `LGBaseFont.ttf`，其他语言使用自己准备的 `.ttf` 字体
+1. 准备字体：翻译成中文时，下载 [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] 并解压出 `LGBaseFont.ttf`，其他语言使用自己准备的 `.ttf` 字体
 2. 打开 `百宝箱` - `修改游戏字体`
 3. 拖入游戏目录和字体文件，点击 `开始修改`
 4. 启动游戏
