@@ -1,16 +1,39 @@
-## ❓ How to Update a File and Keep Its Translations
+## ❓ How to Keep Translations After a Content Update
 
-A game or novel got an update. You want the new file, but not to lose existing translations.
+A game or novel got an update. You want the new content, but not to lose existing translations. Pick a method based on how much changed.
 
-### Steps
+### File-Level Update
+
+When only a few files changed, replace them in the existing project.
 
 1. Open the existing project
-2. On the `Workbench`, click `Add` and choose the new file
+2. On the `Workbench`, click `Add` and choose the new files
 3. When `N files with the same name were detected` appears, choose `Replace`
 4. When `Use completed translations to fill the imported files` appears, choose `Fill`
 5. Click `Start Translation` to translate the entries that were not filled
 
-### How Filling Works
+- Replacing deletes every entry of the old files, and old translations that are not filled are lost, so back up the `.lg` project file first
+- `Skip` in step 3: keeps the old files and does not import the new ones
+- `Do Not Fill` in step 4: translates the new files from scratch
+
+### Project-Level Update
+
+When the whole thing changed, create a new project from the new content, then transfer the old project's translations into it.
+
+1. Create a new project from the new content
+2. Open `Toolbox` - `Translation Transfer`
+3. Set `Source Project` to the old project and `Base Project` to the new one
+4. Choose a `Transfer Mode`
+   - `Fill`: on conflict, keep the translation in the base project
+   - `Overwrite`: on conflict, use the translation from the source project
+5. Click `Generate New Project` and choose where to save it
+6. Open the generated project and click `Start Translation` to translate the unmatched entries
+
+- Neither original project is changed; the result is saved as a new project
+
+### Matching Rules
+
+Both methods use the same rules.
 
 | Rule | When | Result |
 |:---|:---|:---|
@@ -21,10 +44,3 @@ A game or novel got an update. You want the new file, but not to lose existing t
 - If the same text has several translations, the most common one wins
 - Only completed translations are used, not untranslated or failed ones
 - A line with even one changed character counts as new
-
-### Notes
-
-- Replacing deletes every entry of the old file
-- Old translations that are not filled are lost, so back up the `.lg` project file first
-- `Skip` in step 3: keeps the old file and does not import the new one
-- `Do Not Fill` in step 4: translates the whole new file from scratch
