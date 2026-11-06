@@ -15,6 +15,7 @@ flowchart LR
 | What you translate | Where to go |
 |:---|:---|
 | Subtitles, e-books, PDF, Markdown, or exported game text | Continue below 👇 |
+| Other games or formats, for example `Unity` `Kirikiri` `Bakin` | Continue below 👇. AGENT identifies and processes them automatically |
 | Godot games | [[Godot Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] |
 | RenPy games | [[RenPy Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
 | Tyrano games | [[Tyrano Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)] |
@@ -55,35 +56,36 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 ### 3. Create a Project
 
-1. Open `Project Home`
-2. Drag the files or folder into `Create Project`
-3. Click `Create Project`
-4. In `Project Languages`, confirm the `Source Language` and `Target Language`. The default is Japanese to Chinese
-5. Select where to save the `.lg` project file
+1. Open `AGENT`. The app starts on this page
+2. Drag the files or folder onto the page
+3. In `Project Languages`, confirm the `Source Language` and `Target Language`. The default is Japanese to Chinese
+4. Select where to save the `.lg` project file
 
-> ✅ Result: the app opens the project, and the files show on the `Workbench`
+> ✅ Result: the app opens the project, and the AGENT input box already contains the import paths and the translation steps
 >
 > 💡 The `.lg` file keeps the source text, translations, and all rules. You do not need the source files after this
 >
-> 💡 To change the languages or save locations later, see [[Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN)]
+> 💡 If another project is open, first click `Instructions` - `Close` below the input box
+>
+> 💡 To change the languages later, click the language button in the bottom action bar, for example `JA->ZH`. To change the save locations, see [[Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN)]
 
 ### 4. Translate with AGENT
 
-1. Open `AGENT`
-2. Select the `AGENT Model` in the bottom action bar
-3. Click the three suggested instructions in sequence:
+1. Select the `AGENT Model` in the bottom action bar. We recommend a flagship model that supports thinking
+2. Press Enter. AGENT does these steps in sequence:
 
 | Step | Instruction | Purpose |
 |:---:|:---|:---|
-| ① | `Help me extract terminology` | Keeps names and places consistent. Recommended |
-| ② | `Help me translate the full text` | Translates all text |
-| ③ | `Help me review and correct the translation` | Finds and corrects errors. Recommended |
+| ① | Import the files | Finds the translatable content and adds it to the project |
+| ② | `Extract terminology` | Keeps names and places consistent |
+| ③ | `Translate the full text` | Translates all text |
+| ④ | `Review the translation` | Finds and corrects errors |
 
 > 💡 AGENT asks for approval before it writes data. To skip this, switch to `Automatic approval` in the bottom action bar
 
 ### 5. Generate the Translation
 
-1. Click `Generate Translation`
+1. Click `Instructions` - `Generate Translation`, or click `Generate Translation` on the `Workbench`
 2. Open the folder of the `.lg` file to see the result:
 
 | Folder | Content |
@@ -94,6 +96,8 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 > ✅ Result: the translated files contain the translation
 >
 > 💡 Exported game text must also go back into the game. Use the tool that exported it
+>
+> 💡 For formats that the app cannot process directly, AGENT writes its own programs to extract and write back the text. For these projects, tell AGENT `Help me generate all translations`
 
 ## 🔧 Troubleshooting
 
@@ -107,4 +111,4 @@ This text is not translated, here is the screenshot, find it and translate it
 
 - Check translations manually: [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)]
 - Learn more about AGENT: [[AGENT](https://github.com/neavo/LinguaGacha/wiki/AgentEN)]
-- Translate without AGENT: on the `Workbench`, click `Translation` - `Start Translation`. The quality then depends on rules that you maintain, such as the [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)]
+- Translate without AGENT: on the `Workbench`, click `Translation` - `Start Translation`, then select `Translate Directly`. The quality then depends on rules that you maintain, such as the [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)]

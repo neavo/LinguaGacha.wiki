@@ -20,6 +20,14 @@
 | `.xlsx` 游戏文本 | `.xlsx` | 来源 [SExtractor](https://github.com/satan53x/SExtractor) [Translator++](https://dreamsavior.net/translator-plusplus) [WOLF 官方翻译工具](https://silversecond.booth.pm/items/5151747)　`👈 即将停止支持` |
 | `.trans` 项目文件 | `.trans` | 来源 [Translator++](https://dreamsavior.net/translator-plusplus)　`👈 即将停止支持` |
 
+### 🧩 其它格式
+
+不在上表中的游戏、字幕和电子书也支持，例如 `Unity` `Kirikiri` `Bakin` `RealLive` `Escude` 引擎的游戏。
+
+- 把文件、文件夹或游戏拖给 `AGENT`，它会自己写程序提取和写回文本
+- 写回验证成功后，AGENT 会把经验整理成技能，下次遇到同类格式直接复用
+- 这类工程需要由 AGENT 生成译文，对它说 `帮我生成全部译文`
+
 ## 📌 你需要知道的
 
 **已有的译文会保留**
@@ -32,7 +40,7 @@
 - `Godot` 游戏：代码中用于比较或查找的文本、未选中语言的语言表等，详见对应教程
 
 **PDF 只能用 AGENT**
-- `工作台` 中 PDF 文件会标记为 `AGENT`
+- 在 `工作台` 点击 `开始翻译` 时，应用会提示交给 AGENT 处理
 - AGENT 会按原页重新排版，输出的页数可能和原文不同
 - 可以在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 页面逐页预览
 

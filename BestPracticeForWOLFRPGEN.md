@@ -54,21 +54,21 @@ flowchart LR
 
 ### 3. Create a Project
 
-1. Open `Project Home`
-2. Drag the game folder into `Create Project`
-3. Click `Create Project`
+1. Open `AGENT` and click `Create Project`
+2. Drag the game folder into the dialog
+3. Click `Create Project`, confirm the `Project Languages`, and select where to save the `.lg` project file
 
 > ⚠️ Before the project is created, the app asks you to back up the game folder. The app changes the game files only after you confirm
 
 ### 4. Translate with AGENT
 
-In `AGENT`, click in sequence:
+After the project is created, the app opens `AGENT` with these steps already in the input box. Press Enter:
 
 | Step | Instruction | Purpose |
 |:---:|:---|:---|
-| ① | `Help me extract terminology` | Keeps character, place, and item names consistent |
-| ② | `Help me translate the full text` | Translates the game text |
-| ③ | `Help me review and correct the translation` | Finds errors and code problems |
+| ① | `Extract terminology` | Keeps character, place, and item names consistent |
+| ② | `Translate the full text` | Translates the game text |
+| ③ | `Review the translation` | Finds errors and code problems |
 
 > 💡 AGENT loads the `wolfrpg` skill automatically and processes text by the engine rules. No extra setup is necessary
 >
@@ -113,7 +113,7 @@ After AGENT corrects the problem, do step 5 again. If you changed the font, do t
 ## ❓ FAQ
 
 **How do I know if a game is WOLFRPG?**
-- Drag the game folder into `Create Project`. If the app identifies it, it is WOLFRPG
+- Drag the game folder into the `Create Project` dialog. If the app identifies it, it is WOLFRPG
 - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 
 **Does the translated game still need LinguaGacha?**

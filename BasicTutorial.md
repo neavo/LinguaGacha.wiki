@@ -15,6 +15,7 @@ flowchart LR
 | 要翻译的是 | 看这里 |
 |:---|:---|
 | 字幕、电子书、PDF、Markdown、导出的游戏文本 | 继续往下看 👇 |
+| 其他游戏或格式，例如 `Unity` `Kirikiri` `Bakin` | 继续往下看 👇，AGENT 会自动识别和处理 |
 | Godot 游戏 | [[高质量翻译 Godot 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)] |
 | RenPy 游戏 | [[高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
 | Tyrano 游戏 | [[高质量翻译 Tyrano 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)] |
@@ -55,35 +56,36 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 ### 3. 创建工程
 
-1. 打开 `工程主页`
-2. 把要翻译的文件或文件夹拖进 `新建工程`
-3. 点击 `创建工程`
-4. 在弹出的 `工程语言` 中确认 `原文语言` 和 `译文语言`，默认是日文翻译到中文
-5. 选择 `.lg` 工程文件的保存位置
+1. 打开 `AGENT`，启动应用后默认就在这里
+2. 把要翻译的文件或文件夹拖到页面上
+3. 在弹出的 `工程语言` 中确认 `原文语言` 和 `译文语言`，默认是日文翻译到中文
+4. 选择 `.lg` 工程文件的保存位置
 
-> ✅ 完成后：应用自动打开工程，`工作台` 中列出了文件
+> ✅ 完成后：应用自动打开工程，AGENT 输入框里已经填好导入路径和翻译步骤
 >
 > 💡 `.lg` 文件保存了原文、译文和所有规则，之后不再需要源文件
 >
-> 💡 创建后还想改语言或保存位置，见 [[功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings)]
+> 💡 已经打开了其他工程时，先点击输入框下方的 `常用指令` - `关闭工程`
+>
+> 💡 之后想改语言，点击底部操作栏的语言按钮，例如 `日->中`。想改保存位置，见 [[功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings)]
 
 ### 4. 让 AGENT 翻译
 
-1. 打开 `AGENT`
-2. 在底部操作栏选择 `AGENT 模型`
-3. 依次点击三条预设指令：
+1. 在底部操作栏选择 `AGENT 模型`，推荐支持思考的旗舰模型
+2. 按下回车，AGENT 会依次完成：
 
-| 顺序 | 指令 | 作用 |
+| 顺序 | 步骤 | 作用 |
 |:---:|:---|:---|
-| ① | `帮我提取术语` | 统一人名、地名的译法，推荐 |
-| ② | `帮我翻译全文` | 翻译所有文本 |
-| ③ | `帮我审校译文` | 检查并修正错误，推荐 |
+| ① | 导入文件 | 识别可翻译的内容并加入工程 |
+| ② | `提取术语` | 统一人名、地名的译法 |
+| ③ | `翻译全文` | 翻译所有文本 |
+| ④ | `审校译文` | 检查并修正错误 |
 
 > 💡 AGENT 写入数据前会请求批准。嫌麻烦的话，可以在底部操作栏切换为 `自动批准`
 
 ### 5. 生成译文
 
-1. 点击 `生成译文`
+1. 点击 `常用指令` - `生成译文`，也可以在 `工作台` 点击 `生成译文`
 2. 到 `.lg` 文件所在的文件夹查看结果：
 
 | 文件夹 | 内容 |
@@ -94,6 +96,8 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 > ✅ 完成后：打开译文文件，确认内容已经翻译
 >
 > 💡 导出的游戏文本还需要用原来的导出工具导回游戏
+>
+> 💡 应用不能直接处理的格式，AGENT 会自己写程序提取和写回。这类工程需要对 AGENT 说 `帮我生成全部译文`
 
 ## 🔧 遇到问题
 
@@ -107,4 +111,4 @@ sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
 
 - 人工检查译文：[[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)]
 - 了解 AGENT 的更多用法：[[AGENT](https://github.com/neavo/LinguaGacha/wiki/Agent)]
-- 不用 AGENT 也能翻译：在 `工作台` 点击 `翻译` - `开始翻译`，质量依赖手动维护的 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 等规则
+- 不用 AGENT 也能翻译：在 `工作台` 点击 `翻译` - `开始翻译`，再选择 `直接翻译`，质量依赖手动维护的 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 等规则

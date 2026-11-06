@@ -24,9 +24,9 @@ flowchart LR
 
 ### 1. Create a Project
 
-1. Open `Project Home`
-2. Drag the game folder or `.exe` into `Create Project`
-3. Click `Create Project`
+1. Open `AGENT` and click `Create Project`
+2. Drag the game folder or `.exe` into the dialog
+3. Click `Create Project`, confirm the `Project Languages`, and select where to save the `.lg` project file
 
 The app identifies the `resources/app.asar` archive or the loose `data` and `tyrano` folders automatically. Do not select an archive or a `.ks` script file directly.
 
@@ -40,13 +40,13 @@ The app identifies the `resources/app.asar` archive or the loose `data` and `tyr
 
 ### 2. Translate with AGENT
 
-In `AGENT`, click in sequence:
+After the project is created, the app opens `AGENT` with these steps already in the input box. Press Enter:
 
 | Step | Instruction | Purpose |
 |:---:|:---|:---|
-| ① | `Help me extract terminology` | Keeps character, place, and item names consistent |
-| ② | `Help me translate the full text` | Translates the game text |
-| ③ | `Help me review and correct the translation` | Finds errors and code problems |
+| ① | `Extract terminology` | Keeps character, place, and item names consistent |
+| ② | `Translate the full text` | Translates the game text |
+| ③ | `Review the translation` | Finds errors and code problems |
 
 > 💡 AGENT loads the `tyrano` skill automatically and processes text by the engine rules. No extra setup is necessary
 >
@@ -101,7 +101,7 @@ After AGENT corrects the problem, do step 3 again. You do not need to change the
 **How do I know if a game is Tyrano?**
 - An `.exe` game folder usually has `resources/app.asar`, or `resources/app` has the `data` and `tyrano` folders
 - A web or loose game folder has the `data` and `tyrano` folders directly
-- Drag the game folder into `Create Project`. If the app identifies it, it is Tyrano
+- Drag the game folder into the `Create Project` dialog. If the app identifies it, it is Tyrano
 - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 
 **The game has more than one language. Can it be translated?**

@@ -2,6 +2,16 @@
 
 A game or novel got an update. You want the new content, but not to lose existing translations. Pick a method based on how much changed.
 
+### Update with AGENT
+
+The easiest method. It works for both file-level and project-level updates.
+
+1. Open the existing project and go to `AGENT`
+2. Click `Instructions` - `Update files`
+3. Enter the paths of the new files, or drag the files into the input box, then press Enter
+
+AGENT adds the new files, carries over the existing translations, and corrects the changed entries. Then it asks whether to delete the old files and whether to translate the new content. The old files stay until you decide, so you can compare them.
+
 ### File-Level Update
 
 When only a few files changed, replace them in the existing project.

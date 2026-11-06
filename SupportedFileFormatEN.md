@@ -20,6 +20,14 @@ When you create a project or add files on the `Workbench`, you can select one fi
 | `.xlsx` game text | `.xlsx` | Source: [SExtractor](https://github.com/satan53x/SExtractor) [Translator++](https://dreamsavior.net/translator-plusplus) [WOLF Official Translation Tool](https://silversecond.booth.pm/items/5151747)　`👈 Support ending soon` |
 | `.trans` project files | `.trans` | Source: [Translator++](https://dreamsavior.net/translator-plusplus)　`👈 Support ending soon` |
 
+### 🧩 Other Formats
+
+Games, subtitles, and e-books that are not in the table above are supported too, for example games made with `Unity`, `Kirikiri`, `Bakin`, `RealLive`, or `Escude`.
+
+- Drag the files, folder, or game into `AGENT`. AGENT writes its own programs to extract and write back the text
+- After the write-back is verified, AGENT saves the experience as a skill and uses it again for similar formats
+- AGENT must generate the translation for these projects. Tell it `Help me generate all translations`
+
 ## 📌 What You Need to Know
 
 **Existing translations are kept**
@@ -32,7 +40,7 @@ When you create a project or add files on the `Workbench`, you can select one fi
 - `Godot` games: text that the code uses for comparison or lookup, translation tables of languages that are not selected, and more. See the related tutorial
 
 **PDF is AGENT only**
-- The `Workbench` marks PDF files with `AGENT`
+- When you click `Start Translation` on the `Workbench`, the app asks you to hand the task to AGENT
 - AGENT lays out each original page again, so the output can have a different number of pages
 - You can preview page by page on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
 

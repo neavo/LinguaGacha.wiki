@@ -27,9 +27,9 @@ flowchart LR
 
 ### 1. Create a Project
 
-1. Open `Project Home`
-2. Drag the game folder, the `game` folder, or the `.exe` into `Create Project`
-3. Click `Create Project`
+1. Open `AGENT` and click `Create Project`
+2. Drag the game folder, the `game` folder, or the `.exe` into the dialog
+3. Click `Create Project`, confirm the `Project Languages`, and select where to save the `.lg` project file
 
 The app extracts `.rpa` archives and moves the `.rpy` source files out automatically. Do not select an archive or a script file directly.
 
@@ -39,13 +39,13 @@ The app extracts `.rpa` archives and moves the `.rpy` source files out automatic
 
 ### 2. Translate with AGENT
 
-In `AGENT`, click in sequence:
+After the project is created, the app opens `AGENT` with these steps already in the input box. Press Enter:
 
 | Step | Instruction | Purpose |
 |:---:|:---|:---|
-| ① | `Help me extract terminology` | Keeps character, place, and item names consistent |
-| ② | `Help me translate the full text` | Translates the game text |
-| ③ | `Help me review and correct the translation` | Finds errors and code problems |
+| ① | `Extract terminology` | Keeps character, place, and item names consistent |
+| ② | `Translate the full text` | Translates the game text |
+| ③ | `Review the translation` | Finds errors and code problems |
 
 > 💡 AGENT loads the `renpy` skill automatically and processes text by the engine rules. No extra setup is necessary
 >
@@ -94,7 +94,7 @@ After AGENT corrects the problem, do step 3 and step 4 again.
 
 **How do I know if a game is RenPy?**
 - The game folder usually has the `game`, `renpy`, and `lib` folders
-- Drag the game folder into `Create Project`. If the app identifies it, it is RenPy
+- Drag the game folder into the `Create Project` dialog. If the app identifies it, it is RenPy
 - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 
 **The game has more than one language. Which one is translated?**

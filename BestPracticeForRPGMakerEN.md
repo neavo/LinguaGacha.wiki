@@ -22,9 +22,9 @@ flowchart LR
 
 ### 1. Create a Project
 
-1. Open `Project Home`
-2. Drag the game folder or `.exe` into `Create Project`
-3. Click `Create Project`
+1. Open `AGENT` and click `Create Project`
+2. Drag the game folder or `.exe` into the dialog
+3. Click `Create Project`, confirm the `Project Languages`, and select where to save the `.lg` project file
 
 The app reads `Game.ini` and RGSS archives in `XP`, `VX`, and `VX Ace` game folders automatically. Do not select configuration files or archives directly. A valid data folder does not need an `.exe` file.
 
@@ -34,13 +34,13 @@ The app reads `Game.ini` and RGSS archives in `XP`, `VX`, and `VX Ace` game fold
 
 ### 2. Translate with AGENT
 
-In `AGENT`, click in sequence:
+After the project is created, the app opens `AGENT` with these steps already in the input box. Press Enter:
 
 | Step | Instruction | Purpose |
 |:---:|:---|:---|
-| ① | `Help me extract terminology` | Keeps character, place, and item names consistent |
-| ② | `Help me translate the full text` | Translates the game text |
-| ③ | `Help me review and correct the translation` | Finds errors and code problems |
+| ① | `Extract terminology` | Keeps character, place, and item names consistent |
+| ② | `Translate the full text` | Translates the game text |
+| ③ | `Review the translation` | Finds errors and code problems |
 
 > 💡 AGENT loads the `rpgmaker` skill automatically and processes text by the engine rules. No extra setup is necessary
 >
@@ -87,7 +87,7 @@ After AGENT corrects the problem, do step 3 again. If you changed the font, do t
 ## ❓ FAQ
 
 **How do I know if a game is RPGMAKER?**
-- Drag the game folder into `Create Project`. If the app identifies it, it is RPGMAKER
+- Drag the game folder into the `Create Project` dialog. If the app identifies it, it is RPGMAKER
 - You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
 
 **Does the translated game still need LinguaGacha?**

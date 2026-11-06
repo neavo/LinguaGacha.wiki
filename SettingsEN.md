@@ -1,6 +1,6 @@
 ## 🧠 What It Is
 
-`Function Settings` collects global settings for languages, requests, and save locations. Changes are saved automatically.
+`Function Settings` collects global settings for requests and save locations. Changes are saved automatically.
 
 > 💡 Model settings, such as the API key, token limits, and concurrency, are in [[Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)]
 
@@ -8,8 +8,6 @@
 
 | Setting | Default | Description |
 |:---|:---|:---|
-| `Source Language` | Japanese | Source language of the current project |
-| `Target Language` | Chinese | Target language of the current project |
 | `Preceding Context Entries` | `0` | Extra preceding entries sent with each translation task, `0` = disabled |
 | `Following Context Entries` | `0` | Extra following entries sent with each translation task, `0` = disabled |
 | `Request Timeout` | `180` | Maximum seconds to wait for a model reply. The task fails after that |
@@ -22,7 +20,7 @@
 Languages belong to the project. Each project keeps its own.
 
 - When you create a project, `Project Languages` opens after you click `Create Project`. Choose the languages there. The next new project uses this choice by default
-- To change the languages of an existing project, open it and change them in `Function Settings`
+- To change the languages of an existing project, open it and click the language button in the `AGENT` bottom action bar, for example `JA->ZH`
 - You cannot change the languages when no project is open or while a task is running
 
 ## 📖 Preceding / Following Context Entries
