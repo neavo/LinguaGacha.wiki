@@ -28,8 +28,6 @@
 - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](BestPracticeForWOLFRPG)
 - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](BestPracticeForRPGMaker)
 
----
-
 ## English
 
 ### Getting Started
