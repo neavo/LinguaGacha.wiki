@@ -17,7 +17,7 @@ After translation, the app checks each translation automatically and marks probl
 | `Punctuation Structure Mismatch` | The punctuation does not match the source |
 | `Line Count Mismatch` | The number of lines does not match the source |
 
-- If warnings remain when you generate the translation, the app reminds you to let AGENT review first
+- If warnings remain when you export translations, the app reminds you to let AGENT review first
 
 ## 🧭 Find the Items You Want
 

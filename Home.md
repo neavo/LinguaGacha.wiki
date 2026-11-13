@@ -1,51 +1,59 @@
 ## 中文
-- 入门
-  - [基础教程](BasicTutorial)　`👈👈 手把手教学，有手就行，新手必看`
-  - [常见问题](FAQ)
+
+- 入门与基础
+  - [基础教程](BasicTutorial)　`👈👈 手把手教学，新手必看`
   - [文件格式支持](SupportedFileFormat)
-- 模型设置
+  - [音频与视频翻译（ASMR / 动态漫画）](Media)
+  - [常见问题（版本更新与译文保留）](FAQ)
+- 模型与系统设置
   - [模型管理](ModelManagement)
-  - [DeepSeek](DeepSeek)
-- 功能说明
-  - [功能设置](Settings)
-  - [AGENT](Agent)
-  - [校对](Proofreading)
+  - [DeepSeek 速配](DeepSeek)
+  - [功能设置、实验室与自定义提示词](Settings)
+  - [MTool 优化器](MToolOptimizer)
+  - [应用代理](AdvancedFeatures)
+- 功能详解
+  - [AGENT 使用指南](Agent)
   - [术语表](Glossary)
   - [文本保护](TextPreserve)
   - [文本替换](Replacement)
-  - [MTool 优化器](MToolOptimizer)
-  - [命令行模式](CLIMode)
-  - [高级功能](AdvancedFeatures)
-- 引擎实践
-  - [高质量翻译 Godot 引擎游戏的最佳实践](BestPracticeForGodot)
-  - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
-  - [高质量翻译 Tyrano 引擎游戏的最佳实践](BestPracticeForTyrano)
-  - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](BestPracticeForWOLFRPG)
-  - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](BestPracticeForRPGMaker)
+  - [校对与预览](Proofreading)
+  - [命令行模式（CLI）](CLIMode)
+- 游戏引擎最佳实践
+  - [游戏翻译通用流程与改字指南](BestPracticeForGames)
+  - [Godot / ACTION GAME MAKER](BestPracticeForGodot)
+  - [RenPy](BestPracticeForRenPy)
+  - [Tyrano](BestPracticeForTyrano)
+  - [WOLFRPG](BestPracticeForWOLFRPG)
+  - [RPGMAKER](BestPracticeForRPGMaker)
 - 社区经验
   - [无复杂加密 kirikiri 引擎机翻笔记](https://github.com/neavo/LinguaGacha/discussions/181)
 
+---
+
 ## English
+
 - Getting Started
-  - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, easy to follow, a must-read for beginners`
-  - [FAQ](FAQEN)
+  - [Basic Tutorial](BasicTutorialEN)　`👈👈 Step-by-step tutorial, a must-read for beginners`
   - [File Format Support](SupportedFileFormatEN)
-- Model Setup
+  - [Audio & Video Translation (ASMR / Dynamic Comics)](MediaEN)
+  - [FAQ (Content Updates & Preserving Translations)](FAQEN)
+- Models & Settings
   - [Model Management](ModelManagementEN)
-  - [DeepSeek](DeepSeekEN)
-- Feature Description
-  - [Function Settings](SettingsEN)
-  - [AGENT](AgentEN)
-  - [Proofreading](ProofreadingEN)
+  - [DeepSeek Quick Setup](DeepSeekEN)
+  - [Function Settings, Laboratory & Custom Prompts](SettingsEN)
+  - [MTool Optimizer](MToolOptimizerEN)
+  - [Application Proxy](AdvancedFeaturesEN)
+- Features
+  - [AGENT Guide](AgentEN)
   - [Glossary](GlossaryEN)
   - [Text Preserve](TextPreserveEN)
   - [Text Replacement](ReplacementEN)
-  - [MTool Optimizer](MToolOptimizerEN)
+  - [Proofreading & Preview](ProofreadingEN)
   - [CLI Mode](CLIModeEN)
-  - [Advanced Features](AdvancedFeaturesEN)
-- Engine Best Practices
-  - [Best Practices for High-Quality Translation of Godot Engine Games](BestPracticeForGodotEN)
-  - [Best Practices for High-Quality Translation of RenPy Engine Games](BestPracticeForRenPyEN)
-  - [Best Practices for High-Quality Translation of Tyrano Engine Games](BestPracticeForTyranoEN)
-  - [Best Practices for High-Quality Translation of WOLFRPG Engine Games](BestPracticeForWOLFRPGEN)
-  - [Best Practices for High-Quality Translation of RPGMAKER Engine Games](BestPracticeForRPGMakerEN)
+- Game Engine Best Practices
+  - [General Game Translation Workflow & Font Guide](BestPracticeForGamesEN)
+  - [Godot / ACTION GAME MAKER](BestPracticeForGodotEN)
+  - [RenPy](BestPracticeForRenPyEN)
+  - [Tyrano](BestPracticeForTyranoEN)
+  - [WOLFRPG](BestPracticeForWOLFRPGEN)
+  - [RPGMAKER](BestPracticeForRPGMakerEN)

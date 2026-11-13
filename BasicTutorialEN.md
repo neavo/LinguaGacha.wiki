@@ -1,114 +1,61 @@
-## 🎯 What You Will Do
+## 🎯 What You Will Learn
 
-Translate a text completely with AI. The first setup takes about ten minutes.
+Complete an end-to-end translation in five steps: configure a model → create a project → add files → translate with `AGENT` → export translations.
 
-```mermaid
-flowchart LR
-  A(["Download the app"]) --> B("Set up a model")
-  B --> C("Create a project")
-  C --> D("Translate with AGENT")
-  D --> E(["Generate Translation"])
-```
+---
 
-## 🧭 Select the Correct Tutorial
+## 🛠️ 1. Configure a Model
 
-| What you translate | Where to go |
-|:---|:---|
-| Subtitles, e-books, PDF, Markdown, or exported game text | Continue below 👇 |
-| Other games or formats, for example `Unity` `Kirikiri` `Bakin` | Continue below 👇. AGENT identifies and processes them automatically |
-| Godot games | [[Godot Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] |
-| RenPy games | [[RenPy Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
-| Tyrano games | [[Tyrano Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)] |
-| WOLFRPG games | [[WOLFRPG Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] |
-| RPGMAKER games | [[RPGMAKER Best Practices](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
+1. Launch `LinguaGacha` and open **`Models`** from the left sidebar
+2. Pick a provider preset (see [[DeepSeek Quick Setup](https://github.com/neavo/LinguaGacha/wiki/DeepSeekEN)] or [[Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)])
+3. Enter your API key and click **`Test`** to verify connectivity
 
-## 🧰 Before You Start
+> 💡 You can split main control, batch translation, and media recognition across different models anytime via **`Submodels`** at the top of the `AGENT` composer
 
-- An API key for an AI model. For beginners, we recommend [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeekEN)]
-- The files to translate. For supported formats, see [[File Format Support](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN)]
+---
 
-## 🚀 Steps
+## 📦 2. Create a Project and Add Files
 
-### 1. Download and Start the App
+1. Go to **`AGENT`** and click **`Create project`**
+2. Set the project name plus **`Source language`** and **`Target language`**
+3. Choose either import flow:
+   - **Import during creation**: Drag files or a game folder into the dialog, then click **`Create project`**
+   - **Empty project first (recommended for audio/video, PDF, or mixed files)**: Click **`Create project`** without selecting files, then drag files directly into the **`AGENT`** input box
 
-Download the version for your system from the [[Releases page](https://github.com/neavo/LinguaGacha/releases)]:
-
-| System | Download | Start |
-|:---|:---|:---|
-| Windows | `*_Windows_x64.zip` or `*_Windows_arm64.zip` | Extract, then double-click `app.exe` |
-| macOS | `*.dmg` | Drag to `Applications`, then double-click it |
-| Linux | `*.AppImage` | Run `chmod +x LinguaGacha*.AppImage`, then start it |
-
-> 🍎 Before the first start on macOS, run this command in Terminal:
-
-```bash
-sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
-```
-
-### 2. Set Up a Model
-
-1. Open `Model Management`
-2. Select a preset model, for example `DeepSeek`
-3. Enter the `API Key` in `Basic Settings`
-4. Click `Test`
-
-> ✅ Result: the test succeeds. You do not need to do this step again
-
-### 3. Create a Project
-
-1. Open `AGENT`. The app starts on this page
-2. Drag the files or folder onto the page
-3. In `Project Languages`, confirm the `Source Language` and `Target Language`. The default is Japanese to Chinese
-4. Select where to save the `.lg` project file
-
-> ✅ Result: the app opens the project, and the AGENT input box already contains the import paths and the translation steps
+> 💡 Check [[File Format Support](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN)] if you are unsure about a format
 >
-> 💡 The `.lg` file keeps the source text, translations, and all rules. You do not need the source files after this
->
-> 💡 If another project is open, first click `Instructions` - `Close` below the input box
->
-> 💡 To change the languages later, click the language button in the bottom action bar, for example `JA->ZH`. To change the save locations, see [[Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN)]
+> 💡 Working on **audio (ASMR) / video / dynamic comics** or **native game engines**? Also read [[Audio & Video Translation](https://github.com/neavo/LinguaGacha/wiki/MediaEN)] or [[General Game Translation Workflow](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGamesEN)]
 
-### 4. Translate with AGENT
+---
 
-1. Select the `AGENT Model` in the bottom action bar. We recommend a flagship model that supports thinking
-2. Press Enter. AGENT does these steps in sequence:
+## 🤖 3. Translate with AGENT
 
-| Step | Instruction | Purpose |
-|:---:|:---|:---|
-| ① | Import the files | Finds the translatable content and adds it to the project |
-| ② | `Extract terminology` | Keeps names and places consistent |
-| ③ | `Translate the full text` | Translates all text |
-| ④ | `Review the translation` | Finds and corrects errors |
+Once created, you land directly in `AGENT`:
 
-> 💡 AGENT asks for approval before it writes data. To skip this, switch to `Automatic approval` in the bottom action bar
+1. Send a request (such as `Extract terminology and translate the full text` or `Recognize and translate this audio`), or run the pre-filled prompt
+2. Approve confirmations when `AGENT` asks before modifying files, writing rules, or running paid media checks
+3. Interject at any time with style, tone, or terminology feedback
 
-### 5. Generate the Translation
+> 💡 Learn about `@` shortcuts, context compaction, submodels, and project knowledge in the [[AGENT Guide](https://github.com/neavo/LinguaGacha/wiki/AgentEN)]
 
-1. Click `Instructions` - `Generate Translation`, or click `Generate Translation` on the `Workbench`
-2. Open the folder of the `.lg` file to see the result:
+---
 
-| Folder | Content |
-|:---|:---|
-| `{project name}_Translated` | Translated files |
-| `{project name}_Translated_Bilingual` | Bilingual versions of subtitles and e-books |
+## 📤 4. Export Translations
 
-> ✅ Result: the translated files contain the translation
->
-> 💡 Exported game text must also go back into the game. Use the tool that exported it
->
-> 💡 For formats that the app cannot process directly, AGENT writes its own programs to extract and write back the text. For these projects, tell AGENT `Help me generate all translations`
+When translation finishes:
 
-## 🔧 Troubleshooting
+1. Click **`Instructions`** → **`Export translations`** in the `AGENT` composer
+2. Or simply tell `AGENT`: `Help me export translations`
 
-Give AGENT a screenshot and describe the problem in a few words:
+By default, exports are written beside your `.lg` project file (configurable in [[Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN)]):
 
-```text
-This text is not translated, here is the screenshot, find it and translate it
-```
+- `{project name}_Translated`: Ready-to-use translated files (documents, `.ass` subtitles, game writebacks, etc.)
+- `{project name}_Translated_Bilingual`: Side-by-side bilingual files (such as bilingual `.ass` and burned-in audio `.mp4` videos)
 
-## 📚 Next
+---
 
-- Check translations manually: [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)]
-- Learn more about AGENT: [[AGENT](https://github.com/neavo/LinguaGacha/wiki/AgentEN)]
-- Translate without AGENT: on the `Workbench`, click `Translation` - `Start Translation`, then select `Translate Directly`. The quality then depends on rules that you maintain, such as the [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)]
+## 🔎 5. Review & Next Steps
+
+- Check warnings or polish individual lines on [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)], or let `AGENT` fix warnings automatically before re-exporting
+- Lock in character and world terms via [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)]
+- Keep existing translations across novel/game updates via [[FAQ](https://github.com/neavo/LinguaGacha/wiki/FAQEN)]

@@ -1,72 +1,84 @@
 ## 🧠 What It Is
 
-`Model Management` sets up the AI models for translation and AGENT.
+Configure the AI providers and models used for translation and `AGENT`.
 
-| Category | Select it when |
-|:---|:---|
-| `Preset Models` | You use common services such as `DeepSeek`, `OpenAI`, `Anthropic`, `Google`, `ChatGPT`, or `SakuraLLM` |
-| `Custom OpenAI Models` | A service is compatible with the OpenAI API, for example a local model or a relay service |
-| `Custom OpenAI Responses Models` | A service is compatible with the OpenAI Responses API |
-| `Custom Anthropic Models` | A service is compatible with the Anthropic Claude API |
-| `Custom Google Models` | A service is compatible with the Google Gemini API |
+| Category | When to Choose It |
+| :--- | :--- |
+| **`Preset Models`** | Ready-to-use presets: `DeepSeek`, `OpenAI`, `Anthropic`, `Google`, `ChatGPT`, `SakuraLLM`, `智谱`, `阿里云`, `月之暗面`, `火山引擎` |
+| **`Custom OpenAI Model`** | OpenAI Chat Completions-compatible endpoints (local servers, relays, etc.) |
+| **`Custom OpenAI Responses Model`** | OpenAI Responses API-compatible endpoints |
+| **`Custom Anthropic Model`** | Anthropic Claude API-compatible endpoints |
+| **`Custom Google Model`** | Google Gemini API-compatible endpoints |
+
+---
 
 ## 🚀 Quick Setup
 
-1. Select a preset model
-2. Enter the `API Key` in `Basic Settings`
-3. In `Model Identifier`, click `Fetch` and select a model from the list
-4. Click `Test`
+1. Pick a preset model (see [[DeepSeek Quick Setup](https://github.com/neavo/LinguaGacha/wiki/DeepSeekEN)] for an example)
+2. Enter your **`API Key`** under **`Basic Settings`**
+3. Keep the preset model ID or click **`Fetch`** under **`Model ID`** to choose another model
+4. Click **`Test`** to verify connectivity
 
-> ✅ Result: the test succeeds
->
-> 💡 For an example, see [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeekEN)]
+### Account-Login Presets
 
-**Models that use account sign-in**
+Some presets (such as `ChatGPT`) authenticate with an account instead of an API key:
 
-Some preset models (for example `ChatGPT`) use an account sign-in instead of a key:
+1. Click **`Click to Sign In`**
+2. Complete login in your browser (or use **`Copy Link`** to open it in another browser)
 
-1. Click `Click to sign in`
-2. Sign in in the default browser. You can also use `Copy link` to open it in another browser
+---
 
-## ⚙️ Settings
+## ⚙️ Settings Reference
 
-**Basic Settings**
+### Basic Settings
 
 | Setting | Description |
-|:---|:---|
-| `Model Name` | Used only for display in the app |
-| `API URL` | Check whether the URL must end with `/v1` |
-| `API Key` | You can enter more than one, one per line. They are used in rotation |
-| `Model Identifier` | The model that is called. Click `Fetch` to read the list |
-| `Thinking Level` | How deeply the model thinks. With `Keep default`, the parameter is not sent |
-| `Speed level` | A fast mode of some providers. When it is active, it costs more |
+| :--- | :--- |
+| `Model Name` | Display label inside the app |
+| `API URL` | Base URL (check whether your provider expects a trailing `/v1`) |
+| `API Key` | Supports multiple keys, one per line, rotated automatically |
+| `Model ID` | Upstream model identifier; click `Fetch` to query available models |
+| `Thinking Level` | Reasoning depth (`Follow Default` omits the parameter) |
+| `Speed Tier` | Fast-tier flag supported by some providers (may incur extra cost) |
 
-**Task Settings**
-
-| Setting | Description |
-|:---|:---|
-| `Input Token Limit` | Maximum input tokens for each translation task |
-| `Output Token Limit` | Maximum output tokens for each translation task, `0` = automatic |
-| `Requests Per Minute Limit (RPM)` | Maximum requests per minute, `0` = automatic |
-| `Concurrent Task Limit` | Maximum tasks at the same time, `0` = automatic |
-
-**Advanced Settings**
+### Task Settings
 
 | Setting | Description |
-|:---|:---|
-| `Context Window` | AGENT only, `0` = automatic |
-| `Maximum Output Length` | AGENT only, `0` = automatic |
-| `top_p` `temperature` | Do not change if you are not sure. Wrong values cause bad results or errors |
-| `Custom Request Headers` `Custom Request Body` | JSON format. Do not change if you are not sure |
+| :--- | :--- |
+| `Input Token Limit` | Max input tokens per batch translation task |
+| `Output Token Limit` | Max output tokens per batch translation task (`0` = automatic) |
+| `RPM Limit` | Max requests per minute (`0` = automatic) |
+| `Concurrent Task Limit` | Max parallel translation requests (`0` = automatic) |
 
-## 🗂️ Manage Models
+### Advanced Settings
 
-| Operation | Description |
-|:---|:---|
-| `Duplicate` | Copy the current model, for example to compare settings |
-| `Reset model` | Restore the default settings |
-| `Delete model` | Each category must keep at least one model |
+| Setting | Description |
+| :--- | :--- |
+| `Context Window` | Applies to `AGENT` only (`0` = automatic) |
+| `Max Output Length` | Applies to `AGENT` only (`0` = automatic) |
+| `top_p` / `temperature` | Leave at defaults unless tuning specifically; bad values can break formatting |
+| `Custom Headers` / `Custom Body` | JSON overrides for advanced request customization |
 
-## 🔀 Where to Use Them
+---
 
-In the bottom action bar of the `AGENT` page, you can select the `AGENT Model` and the batch translation model separately. See [[AGENT](https://github.com/neavo/LinguaGacha/wiki/AgentEN)].
+## 🗂️ Managing Entries
+
+| Action | Description |
+| :--- | :--- |
+| `Duplicate` | Clone a model entry to test variations side by side |
+| `Reset Model` | Restore preset defaults |
+| `Delete Model` | Each category keeps at least one entry |
+
+---
+
+## 🔀 Assigning Models in `AGENT`
+
+At the top of the `AGENT` composer:
+
+1. Choose your **`Main model`** from the primary selector
+2. Open **`Submodels`** to assign dedicated models per role (defaults to **`Follow main model`**):
+   - **`Main model`**: Planning, tool calls, review, and chat
+   - **`Translation model`**: Batch translation workload
+   - **`Media model`**: Paid re-checks for hard audio/video segments (**`gemini`** or **`doubao-seed-lite`** recommended)
+
+See [[AGENT Guide](https://github.com/neavo/LinguaGacha/wiki/AgentEN)] for details.

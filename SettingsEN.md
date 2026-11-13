@@ -1,52 +1,51 @@
-## 🧠 What It Is
+## 🧠 What This Page Covers
 
-`Function Settings` collects global settings for requests and save locations. Changes are saved automatically.
+Global behavior, experimental toggles, and prompt customization across three configuration pages: **`Function settings`**, **`Laboratory`**, and **`Custom prompts`**. Changes save automatically or upon clicking save.
 
-> 💡 Model settings, such as the API key, token limits, and concurrency, are in [[Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)]
+> 💡 API keys, concurrency limits, and token limits live under [[Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)]
 
-## ⚙️ Settings
+---
+
+## ⚙️ 1. Function Settings
 
 | Setting | Default | Description |
-|:---|:---|:---|
-| `Preceding Context Entries` | `0` | Extra preceding entries sent with each translation task, `0` = disabled |
-| `Following Context Entries` | `0` | Extra following entries sent with each translation task, `0` = disabled |
-| `Request Timeout` | `180` | Maximum seconds to wait for a model reply. The task fails after that |
-| `Project Save Location` | `Choose every time` | Where the `.lg` file is saved when you create a project |
-| `Translation Save Location` | `Next to the project file` | Where translation files are saved when you generate translations |
-| `Open Output Folder When Translation File Is Generated` | Off | Opens the output folder after translations are generated |
+| :--- | :--- | :--- |
+| **`Preceding context entries`** | `0` | Extra preceding entries passed with each batch task (`0` = disabled) |
+| **`Following context entries`** | `0` | Extra following entries passed with each batch task (`0` = disabled) |
+| **`Request timeout`** | `180` | Max seconds to wait for a model reply before marking a task failed |
+| **`Project save location`** | `Choose every time` | Where `.lg` project files are saved on creation |
+| **`Translation export location`** | `Next to the project file` | Where **`Export translations`** writes output folders |
+| **`Open the output folder after export`** | Off | Automatically opens the export directory after a successful export |
 
-## 🌐 Source and Target Language
+### Context Entries & Project Languages
 
-Languages belong to the project. Each project keeps its own.
+- **Context entries**: Applied to batch translation tasks; included lines consume input tokens (ignored for `SakuraLLM`)
+- **Project languages**: Stored per project. Chosen on creation and adjustable later via the language button in the `AGENT` bottom bar (e.g., `JA->ZH`) when no task is running
 
-- When you create a project, `Project Languages` opens after you click `Create Project`. Choose the languages there. The next new project uses this choice by default
-- To change the languages of an existing project, open it and click the language button in the `AGENT` bottom action bar, for example `JA->ZH`
-- You cannot change the languages when no project is open or while a task is running
+### Save Location Options
 
-## 📖 Preceding / Following Context Entries
+- **`Project save location`**: `Choose every time` / `Fixed directory` / `Next to source files`
+- **`Translation export location`**: `Choose every time` / `Fixed directory` / `Next to the project file`
 
-During translation, nearby entries are sent to the model as reference, which helps it understand the context.
+> 💡 [[CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)] always uses its `--source-language`, `--target-language`, and `--output-dir` flags instead of these GUI defaults
 
-- Applies to `Start Translation` on the `Workbench` and to AGENT's `Help me translate the full text`
-- Reference entries count as input and increase token usage
-- Not used with `SakuraLLM` models
+---
 
-## 💾 Save Locations
+## 🧪 2. Laboratory
 
-**Project Save Location**
+| Toggle | Default | Effect |
+| :--- | :---: | :--- |
+| **`Prompt enhancement`** | On | Simulates chain-of-thought reasoning to strengthen instruction following; turning it off saves minimal tokens while noticeably lowering quality |
+| **`MTool optimizer`** | On | Translates full sentences instead of fragmented `MTool` phrases, cutting time and tokens by up to 40%; see [[MTool Optimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizerEN)] |
+| **`Skip duplicate source text`** | On | Translates identical source lines once per project and reuses the translation across duplicates |
 
-| Option | Effect |
-|:---|:---|
-| `Choose every time` | Asks for a location each time you create a project |
-| `Fixed directory` | Saves to a chosen folder. You pick the folder when you switch to this option |
-| `Next to source files` | Saves to the folder of the source files |
+---
 
-**Translation Save Location**
+## ✍️ 3. Custom Prompts
 
-| Option | Effect |
-|:---|:---|
-| `Choose every time` | Asks for a location each time you generate translations |
-| `Fixed directory` | Saves to a chosen folder. You pick the folder when you switch to this option |
-| `Next to the project file` | Saves to the folder of the `.lg` file |
+Append persistent worldbuilding notes, writing style rules, and formatting preferences alongside built-in translation instructions:
 
-> 💡 In [[CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)], languages and the output folder come from command arguments. The languages and save locations here do not apply
+- **`Fixed prefix`**: Prepended before the built-in instruction section
+- **`Fixed suffix`**: Appended at the end of the prompt (ideal for strict formatting, pronouns, or forbidden-phrasing rules)
+
+> ⚠️ Put proper nouns and character names in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)]; reserve `Custom prompts` for overall tone, style, and narrative context

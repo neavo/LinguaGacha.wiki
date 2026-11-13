@@ -1,114 +1,61 @@
-## 🎯 你将完成
+## 🎯 这一篇做什么
 
-用 AI 把一份文本完整翻译一遍。第一次配置大约需要十分钟。
+五步带你跑通一次完整翻译：配置模型 → 创建工程 → 拖入文件 → 交给 AGENT 翻译 → 导出翻译成果。
 
-```mermaid
-flowchart LR
-  A(["下载应用"]) --> B("设置模型")
-  B --> C("创建工程")
-  C --> D("AGENT 翻译")
-  D --> E(["生成译文"])
-```
+---
 
-## 🧭 先选对教程
+## 🛠️ 一、配置模型
 
-| 要翻译的是 | 看这里 |
-|:---|:---|
-| 字幕、电子书、PDF、Markdown、导出的游戏文本 | 继续往下看 👇 |
-| 其他游戏或格式，例如 `Unity` `Kirikiri` `Bakin` | 继续往下看 👇，AGENT 会自动识别和处理 |
-| Godot 游戏 | [[高质量翻译 Godot 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)] |
-| RenPy 游戏 | [[高质量翻译 RenPy 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
-| Tyrano 游戏 | [[高质量翻译 Tyrano 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)] |
-| WOLFRPG 游戏 | [[高质量翻译 WOLFRPG 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] |
-| RPGMAKER 游戏 | [[高质量翻译 RPGMAKER 引擎游戏的最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
+1. 启动 `LinguaGacha`，在左侧栏打开 **`模型管理`**
+2. 挑选并配置你使用的服务商（不会选的话可以先看 [[DeepSeek 速配](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)] 或 [[模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)]）
+3. 填入你的 API Key，点击 **`测试模型`** 确认测试通过
 
-## 🧰 开始前
+> 💡 之后若遇到限流或希望将思考/翻译/音视频能力拆开分配，可在 `AGENT` 输入框顶部点击 **`子模型`** 单独指定
 
-- 一个 AI 模型的接口密钥，新手推荐 [[DeepSeek](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)]
-- 要翻译的文件，支持的格式见 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
+---
 
-## 🚀 步骤
+## 📦 二、创建工程并导入文件
 
-### 1. 下载并启动应用
+1. 切换到 **`AGENT`**，点击 **`创建工程`**
+2. 设置工程名与 **`原文语言` / `译文语言`**
+3. 导入源文件支持两种方式：
+   - **选文件建工程**：直接把要翻译的文件或游戏文件夹拖进弹窗后点击 **`创建工程`**
+   - **空工程后拖入（推荐音视频、PDF 或多素材混合任务）**：不选任何文件，直接点击 **`创建工程`**；建好后把需要翻译的文件拖入 **`AGENT` 输入框** 即可
 
-在 [[发布页](https://github.com/neavo/LinguaGacha/releases)] 下载对应系统的版本：
-
-| 系统 | 下载 | 启动 |
-|:---|:---|:---|
-| Windows | `*_Windows_x64.zip` 或 `*_Windows_arm64.zip` | 解压后双击 `app.exe` |
-| macOS | `*.dmg` | 拖到 `应用程序` 文件夹后双击 |
-| Linux | `*.AppImage` | 执行 `chmod +x LinguaGacha*.AppImage` 后运行 |
-
-> 🍎 macOS 首次启动前，先在终端执行：
-
-```bash
-sudo xattr -rd com.apple.quarantine /Applications/LinguaGacha.app
-```
-
-### 2. 设置模型
-
-1. 打开 `模型管理`
-2. 选择一个预设模型，例如 `DeepSeek`
-3. 在 `基础设置` 中填入 `接口密钥`
-4. 点击 `测试`
-
-> ✅ 完成后：测试结果显示成功。这一步以后不用再做
-
-### 3. 创建工程
-
-1. 打开 `AGENT`，启动应用后默认就在这里
-2. 把要翻译的文件或文件夹拖到页面上
-3. 在弹出的 `工程语言` 中确认 `原文语言` 和 `译文语言`，默认是日文翻译到中文
-4. 选择 `.lg` 工程文件的保存位置
-
-> ✅ 完成后：应用自动打开工程，AGENT 输入框里已经填好导入路径和翻译步骤
+> 💡 不确定当前文件能否直接支持？先看 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
 >
-> 💡 `.lg` 文件保存了原文、译文和所有规则，之后不再需要源文件
->
-> 💡 已经打开了其他工程时，先点击输入框下方的 `常用指令` - `关闭工程`
->
-> 💡 之后想改语言，点击底部操作栏的语言按钮，例如 `日->中`。想改保存位置，见 [[功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings)]
+> 💡 翻译 **音频 / 视频 / 动态漫画** 或 **完整游戏工程** 时，建议继续对照 [[音频与视频翻译](https://github.com/neavo/LinguaGacha/wiki/Media)] 与 [[游戏翻译通用流程](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGames)]
 
-### 4. 让 AGENT 翻译
+---
 
-1. 在底部操作栏选择 `AGENT 模型`，推荐支持思考的旗舰模型
-2. 按下回车，AGENT 会依次完成：
+## 🤖 三、交给 AGENT 翻译
 
-| 顺序 | 步骤 | 作用 |
-|:---:|:---|:---|
-| ① | 导入文件 | 识别可翻译的内容并加入工程 |
-| ② | `提取术语` | 统一人名、地名的译法 |
-| ③ | `翻译全文` | 翻译所有文本 |
-| ④ | `审校译文` | 检查并修正错误 |
+创建完成后会自动进入 `AGENT` 对话区：
 
-> 💡 AGENT 写入数据前会请求批准。嫌麻烦的话，可以在底部操作栏切换为 `自动批准`
+1. 直接输入你想做的事（例如 `提取术语并翻译全文`、`帮我识别并翻译这段音频`），或按输入框预填建议直接发送
+2. 遇到 **需要确认的操作**（如改写文件、清理内容、付费音视频补查）时，`AGENT` 会暂停并等你批准
+3. 翻译过程中也可随时打字插话调整风格、人称或术语
 
-### 5. 生成译文
+> 💡 想系统了解上下文压缩、指令按钮、`@` 触发方式和知识库管理，见 [[AGENT 使用指南](https://github.com/neavo/LinguaGacha/wiki/Agent)]
 
-1. 点击 `常用指令` - `生成译文`，也可以在 `工作台` 点击 `生成译文`
-2. 到 `.lg` 文件所在的文件夹查看结果：
+---
 
-| 文件夹 | 内容 |
-|:---|:---|
-| `{工程名}_译文` | 译文文件 |
-| `{工程名}_译文_双语对照` | 字幕和电子书的双语对照版 |
+## 📤 四、导出翻译成果
 
-> ✅ 完成后：打开译文文件，确认内容已经翻译
->
-> 💡 导出的游戏文本还需要用原来的导出工具导回游戏
->
-> 💡 应用不能直接处理的格式，AGENT 会自己写程序提取和写回。这类工程需要对 AGENT 说 `帮我生成全部译文`
+翻译完成后，有两种最常用的导出方式：
 
-## 🔧 遇到问题
+1. 在 `AGENT` 输入框点击 **`指令`** → **`导出翻译成果`**
+2. 或直接对 `AGENT` 说 `帮我导出翻译成果`
 
-截图丢给 AGENT，并简单描述问题：
+导出默认生成在工程所在目录（可在 [[功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings)] 中更改）：
 
-```text
-这段文字没有翻译，截图在这里，帮我找到并翻译它
-```
+- `{工程名}_译文`：最终译文文件（如译文文档、译文 `.ass`、回写游戏文件等）
+- `{工程名}_译文_双语对照`：原文与译文并排的双语文件（如双语 `.ass`、纯音频烧录双语字幕 `.mp4` 等）
 
-## 📚 接下来
+---
 
-- 人工检查译文：[[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)]
-- 了解 AGENT 的更多用法：[[AGENT](https://github.com/neavo/LinguaGacha/wiki/Agent)]
-- 不用 AGENT 也能翻译：在 `工作台` 点击 `翻译` - `开始翻译`，再选择 `直接翻译`，质量依赖手动维护的 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)] 等规则
+## 🔎 五、抽查与进阶
+
+- 若在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 中发现剩余告警或个别译文不满意，直接发给 `AGENT` 让它批量修正，改完后再次 **`导出翻译成果`** 即可
+- 想给特定角色/世界观定死译名，见 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)]
+- 想自动处理版本更新并保留旧译文，见 [[常见问题](https://github.com/neavo/LinguaGacha/wiki/FAQ)]

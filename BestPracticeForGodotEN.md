@@ -1,116 +1,34 @@
-## 🎯 What You Will Do
+## 🎯 Scope & Core Workflow
 
-Translate a `Godot` engine game and embed the translation into the game. After that, the game runs without any translation tool.
+This page covers prerequisites and engine-specific notes for **`Godot`** (including **`ACTION GAME MAKER`**, which is built on Godot 4).
 
-```mermaid
-flowchart LR
-  A(["Copy the game"]) --> B("Create a project")
-  B --> C("Translate with AGENT")
-  C --> D("Generate Translation")
-  D --> E(["Copy back into the game"])
-```
+For the full five-step workflow (backup → create project → translate with AGENT → export & apply → `Instructions - Change game font` → troubleshooting), see **[[General Game Translation Workflow & Font Guide](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGamesEN)]**.
 
-## 🧰 Before You Start
+---
 
-- You completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] one time
-- A clean copy of the game: not translated
-- Games exported with `Godot 4` are supported. The `.pck` can be a separate file or embedded in the `.exe`. For `ACTION GAME MAKER` games, which are based on `Godot 4`, also use this tutorial
+## 🧰 Requirements & Boundaries
 
-> ⚠️ We recommend that you make a full copy of the game folder and work on the copy
->
-> ⚠️ `Godot 3` and earlier versions are not supported. Encrypted `.pck` files are not supported
+- **Supported**: Games exported with `Godot 4` (external or embedded `.pck`), plus `ACTION GAME MAKER` games
+- **Not supported**: `Godot 3` and earlier, encrypted `.pck` archives
+- **Not automatically extracted**: Code written in `C# / Mono`, GDExtension native binaries, text-format `.tscn` / `.tres` files, custom `JSON` / `CSV` data files, and text baked into images (plain-text custom data can still be handed to `AGENT` via generic extraction)
 
-## 🚀 Steps
+---
 
-### 1. Create a Project
+## 📦 Import & Writeback Notes
 
-1. Open `AGENT` and click `Create Project`
-2. Drag the game folder or `.exe` into the dialog
-3. Click `Create Project`, confirm the `Project Languages`, and select where to save the `.lg` project file
+1. Drag the **game folder or `.exe`** into the `Create project` dialog—**never select `.pck` directly** (valid extracted resource folders without `.exe` also work; resolve ambiguity if multiple carriers exist in one folder)
+2. After confirming backup, the app unpacks `.pck` into the game folder so the game reads extracted resources directly
+3. `AGENT` automatically loads the `godot` skill. Run `Instructions` → `Export translations`, then copy `{project name}_Translated/{game folder name}/` back over the game folder
 
-The app identifies external and embedded `.pck` files in the folder automatically. Do not select a `.pck` file directly. A valid extracted resource folder does not need an `.exe` file. If the folder contains more than one package, selecting an `.exe` still gives a conflict. Check that you selected the correct game folder.
+---
 
-> ✅ Result: the game resources are extracted into the game folder, and the game no longer reads the original `.pck`
->
-> ⚠️ Before the project is created, the app asks you to back up the game folder. The app changes the game files only after you confirm
->
-> 💡 After extraction, the game reads the resources directly from the folder. You can start the game one time to make sure that it still runs correctly
+## ❓ Engine FAQ
 
-### 2. Translate with AGENT
+**How do I tell if a game uses Godot?**
+- Look for a `.pck` file alongside the `.exe`, or send a screenshot of the game folder to `AGENT`
 
-After the project is created, the app opens `AGENT` with these steps already in the input box. Press Enter:
+**The game includes multiple languages—which one gets translated?**
+- Only the default working language. If the game shows untranslated text after switching languages in-game, switch it back to the default language
 
-| Step | Instruction | Purpose |
-|:---:|:---|:---|
-| ① | `Extract terminology` | Keeps character, place, and item names consistent |
-| ② | `Translate the full text` | Translates the game text |
-| ③ | `Review the translation` | Finds errors and code problems |
-
-> 💡 AGENT loads the `godot` skill automatically and processes text by the engine rules. No extra setup is necessary
->
-> 💡 After terminology extraction, check the character names and genders
-
-### 3. Generate and Embed the Translation
-
-1. Click `Generate Translation`
-2. Open the `{project name}_Translated/{game folder name}/` folder
-3. Copy all of its contents into the game folder and overwrite files with the same names
-4. Start the game
-
-> ✅ Result: the game shows the translation and runs correctly
-
-## 🔤 Extra Step: Change the Font
-
-1. Prepare the font. For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf`. For other languages, use your own `.ttf` font
-2. Open `Toolbox` - `Modify Game Font`
-3. Drag in the game folder or `.exe`, then the font file, and click `Modify`
-4. Start the game
-
-> ✅ Result: the game shows the translation with the new font
->
-> 💡 `LGBaseFont` is a Chinese font. It contains only English and CJK characters. For other target languages, find a `.ttf` font that supports your language
-
-## 🔧 Troubleshooting
-
-For any problem that you see in the game, give AGENT a screenshot:
-
-| Problem | What to say |
-|:---|:---|
-| Text is not translated | `This UI text is not translated, here is the screenshot, find it and translate it` |
-| The game shows an error or a function stops working | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
-| Text shows as boxes | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
-
-After AGENT corrects the problem, do step 3 again. If you changed the font, do the extra step again.
-
-> 💡 The code of a Godot game can compare text directly. Some translated text can cause buttons, dialogs, or saves to stop working. You can also give AGENT a screenshot of these problems
->
-> 💡 Text that shows as boxes usually means that the game font does not support the target language. Do the extra step
->
-> 💡 To restore the original game, copy your backup of the game folder back over it
-
-## ❓ FAQ
-
-**How do I know if a game is Godot?**
-- The game folder usually has a `.pck` file with the same name as the `.exe`
-- Drag the game folder into the `Create Project` dialog. If the app identifies it, it is Godot
-- You can also give AGENT a screenshot of the game folder: `This is the game folder, tell me which engine it uses and which tutorial to read`
-
-**The game has more than one language. Which one is translated?**
-- Only one language is translated. Usually, this is the default language of the game
-- If the game changes to a different language because of the system language or the language menu, it shows the original text of that language. Change back to the default language in the game
-
-**Which content is not translated?**
-- Game code written in `C#`
-- Text-format `.tscn` and `.tres` files, and custom data files such as `JSON` and `CSV`
-- Text in images
-
-**Does the translated game still need LinguaGacha?**
-- No. The translation is written into the game files
-
-## 📚 Related Tutorials
-
-- [Best Practices for High-Quality Translation of Godot Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)
-- [Best Practices for High-Quality Translation of RenPy Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)
-- [Best Practices for High-Quality Translation of Tyrano Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)
-- [Best Practices for High-Quality Translation of WOLFRPG Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)
-- [Best Practices for High-Quality Translation of RPGMAKER Engine Games](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)
+**What if translating a label breaks a button or save slot?**
+- Godot scripts sometimes compare raw strings directly in code. Send a screenshot of the error or broken behavior to `AGENT` so it can trace and fix the exact entry
