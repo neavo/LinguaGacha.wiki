@@ -6,7 +6,7 @@
 | **Audio & Video** | Common audio (incl. cover art / ASMR) and video (anime, dynamic comics, movies, etc.) | Drag into `AGENT` in an empty project; see [[Audio & Video Translation](https://github.com/neavo/LinguaGacha/wiki/MediaEN)] |
 | **Subtitles & Lyrics** | `.ass` `.ssa` `.lrc` `.srt` `.vtt` | Direct project creation, preserving timestamps and styles |
 | **Structured JSON** | `.json` (`MTool` / `SExtractor` / `VNTextPatch`) | Direct project creation (KV-JSON & Message-JSON) |
-| **Native Game Engines** | `Godot` (incl. `ACTION GAME MAKER`), `RenPy`, `Tyrano`, `WOLFRPG`, `RPGMAKER MV/MZ`, `RPGMAKER XP/VX/VX Ace` | Drag the game folder (or `.exe` where supported) for native parsing and writeback; see [[General Game Translation Workflow](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGamesEN)] |
+| **Native Game Engines** | `Godot` (incl. `ACTION GAME MAKER`), `RenPy`, `Tyrano`, `WOLFRPG`, `RPGMAKER MV/MZ`, `RPGMAKER XP/VX/VX Ace` | Drag the game folder (or `.exe` where supported) for native parsing and writeback: [[Godot](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] · [[RenPy](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] · [[Tyrano](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)] · [[WOLFRPG](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] · [[RPGMAKER](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |
 | **Other Formats** | Unlisted scripts, tables, or custom assets | Drag into an empty `AGENT` project so `AGENT` can inspect and extract them |
 
 ---

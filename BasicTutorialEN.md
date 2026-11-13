@@ -24,7 +24,7 @@ Complete an end-to-end translation in five steps: configure a model → create a
 
 > 💡 Check [[File Format Support](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN)] if you are unsure about a format
 >
-> 💡 Working on **audio (ASMR) / video / dynamic comics** or **native game engines**? Also read [[Audio & Video Translation](https://github.com/neavo/LinguaGacha/wiki/MediaEN)] or [[General Game Translation Workflow](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGamesEN)]
+> 💡 Working on **audio (ASMR) / video / dynamic comics**? See [[Audio & Video Best Practices](https://github.com/neavo/LinguaGacha/wiki/MediaEN)]. For native game engines, check the matching engine guide (`Godot`, `RenPy`, `Tyrano`, `WOLFRPG`, or `RPGMAKER`) under **Best Practices** on the Wiki home page
 
 ---
 

@@ -25,7 +25,7 @@ MTool 优化器只翻译完整的长句，再用长句的译文填回短句。
 1. 打开 `实验室`
 2. 开启 `MTool 优化器`，默认已经开启
 
-> 💡 `实验室` 中的其他实验开关（`提示词增强`、`跳过重复原文`）见 [[功能设置与实验室](https://github.com/neavo/LinguaGacha/wiki/Settings)]
+> 💡 `实验室` 中的其他实验开关（`提示词增强`、`跳过重复原文`）见 [[实验室](https://github.com/neavo/LinguaGacha/wiki/Laboratory)]
 
 > 💡 只对 `MTool` 导出的 `.json` 文件生效，其他格式不受影响
 >

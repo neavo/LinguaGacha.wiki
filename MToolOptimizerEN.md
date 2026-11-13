@@ -25,7 +25,7 @@ The MTool Optimizer translates only the full sentences, then fills the short phr
 1. Open `Laboratory`
 2. Turn on `MTool Optimizer`. It is on by default
 
-> 💡 Other `Laboratory` toggles (`Prompt enhancement`, `Skip duplicate source text`) are covered in [[Function Settings & Laboratory](https://github.com/neavo/LinguaGacha/wiki/SettingsEN)]
+> 💡 Other `Laboratory` toggles (`Prompt enhancement`, `Skip duplicate source text`) are covered in [[Laboratory](https://github.com/neavo/LinguaGacha/wiki/LaboratoryEN)]
 
 > 💡 It applies only to `.json` files exported by `MTool`. Other formats are not affected
 >

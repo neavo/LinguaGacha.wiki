@@ -24,7 +24,7 @@
 
 > 💡 不确定当前文件能否直接支持？先看 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
 >
-> 💡 翻译 **音频 / 视频 / 动态漫画** 或 **完整游戏工程** 时，建议继续对照 [[音频与视频翻译](https://github.com/neavo/LinguaGacha/wiki/Media)] 与 [[游戏翻译通用流程](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGames)]
+> 💡 翻译 **音频 / 视频 / 动态漫画** 可看 [[音频与视频最佳实践](https://github.com/neavo/LinguaGacha/wiki/Media)]；翻译原生游戏工程请对照首页 **最佳实践** 中的对应引擎专页（`Godot` / `RenPy` / `Tyrano` / `WOLFRPG` / `RPGMAKER`）
 
 ---
 

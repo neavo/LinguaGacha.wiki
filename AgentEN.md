@@ -64,7 +64,7 @@ Manage user-visible skills, persona, and project memory on the **`Knowledge`** p
 - Customize or reset `AGENT`'s speaking style under **`Personality`** on `Knowledge`
 - Install external skills via `Please install this skill for me: <link or path>`, or ask `AGENT` to save an established workflow as your own `SKILL.md`
 
-> ⚠️ Store character names and genders in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] and narrative style rules in **`Custom prompts`**, rather than in Project Knowledge
+> ⚠️ Store character names and genders in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] and narrative style rules in [[Custom Prompts](https://github.com/neavo/LinguaGacha/wiki/CustomPromptEN)], rather than in Project Knowledge
 
 ---
 

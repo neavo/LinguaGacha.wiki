@@ -6,7 +6,7 @@
 | **音频与视频** | 常见音频（含带封面音乐 / ASMR）与视频（动画 / 动态漫画 / 影视等） | 空工程后拖入 `AGENT`，见 [[音频与视频翻译](https://github.com/neavo/LinguaGacha/wiki/Media)]；产出译文/双语 `.ass` 及音频双语 `.mp4` |
 | **字幕与歌词** | `.ass` `.ssa` `.lrc` `.srt` `.vtt` | 直接创建工程，保留时间轴与样式 |
 | **结构化文本** | `.json`（`MTool` / `SExtractor` / `VNTextPatch`） | 直接创建工程，支持 KV-JSON 与 Message-JSON |
-| **原生游戏引擎** | `Godot`（含 `ACTION GAME MAKER`）、`RenPy`、 `Tyrano`、`WOLFRPG`、`RPGMAKER MV/MZ`、`RPGMAKER XP/VX/VX Ace` | 直接拖入游戏目录（部分支持 `.exe`），由原生解析器直读直写，见 [[游戏翻译通用流程](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGames)] |
+| **原生游戏引擎** | `Godot`（含 `ACTION GAME MAKER`）、`RenPy`、 `Tyrano`、`WOLFRPG`、`RPGMAKER MV/MZ`、`RPGMAKER XP/VX/VX Ace` | 直接拖入游戏目录（部分支持 `.exe`），由原生解析器直读直写；具体步骤见 [[Godot](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)] · [[RenPy](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] · [[Tyrano](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)] · [[WOLFRPG](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] · [[RPGMAKER](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
 | **其他未直接列出的文件** | 其他格式脚本、资源表等 | 空工程后拖入 `AGENT` 工作区，由 AGENT 判断提取方案 |
 
 ---

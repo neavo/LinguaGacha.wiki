@@ -64,7 +64,7 @@
 - 专属人设可在 `知识` 页的 **`人格设定`** 中随时修改或重置
 - 想要安装第三方技能包，直接发给 `AGENT`：`帮我安装这个技能：<技能链接或本地路径>`；也可以让它把你们刚磨合好的工作流整理成自定义 `SKILL.md`
 
-> ⚠️ **注意区分**：人物译名与性别请写入 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)]，文风与翻译语气请写入 **`自定义提示词`**，不要堆进工程知识里
+> ⚠️ **注意区分**：人物译名与性别请写入 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)]，文风与翻译语气请写入 [[自定义提示词](https://github.com/neavo/LinguaGacha/wiki/CustomPrompt)]，不要堆进工程知识里
 
 ---
 

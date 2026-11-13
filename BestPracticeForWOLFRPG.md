@@ -1,40 +1,69 @@
-## 🎯 适用范围与核心流程
+## 🎯 这一篇做什么
 
-本页仅说明 **`WOLFRPG`** 引擎游戏的前置准备（解包、Ver3 升级）与引擎特有注意点。
-
-完整五步通用流程（备份 → 建工程 → AGENT 翻译 → 导出覆写 → `@指令 - 修改游戏字体` → 通用排障）见 **[[游戏翻译通用流程与改字指南](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGames)]**。
+完成 **`WOLFRPG`** 引擎游戏的前置解包、Ver3 升级、整句翻译、写回与改字全流程。
 
 ---
 
-## 🧰 引擎前置准备：是否需要先解包与升级
+## 🧰 开始前确认
 
-从 [[WOLFRPG 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)] 下载 `UberWolf_0.6.4.zip` 与 `WOLF_RPG_Editor3_Pro_3.732_ZH.zip`（英文界面可选 `_EN` 版）。
+- 已经跑通过一次 [[基础教程](https://github.com/neavo/LinguaGacha/wiki/BasicTutorial)]
+- 一份干净的副本游戏：先完整复制一份游戏目录并在副本上操作，不要使用被 `MTool` 注入或已汉化过的游戏
+- 如游戏未升级到 Ver3，从 [[WOLFRPG 工具集](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)] 下载 `UberWolf_0.6.4.zip` 和 `WOLF_RPG_Editor3_Pro_3.732_ZH.zip`（英文版可选 `_EN`）
 
-先右击游戏目录的 `Game.exe` → `属性` → `详细信息` 查看 **`文件版本`**：
-- 版本号 **以 `3` 开头**：若目录内已有散装 `Data` 文件夹且无 `.wolf` 归档，可直接去建工程；若还有 `.wolf`，先做第 1 步解包后去建工程
-- 版本号 **不以 `3` 开头**：需依次完成以下 **第 1 步（解包）** 和 **第 2 步（升级到 Ver3）**
+> 🔍 **判断是否需要解包 / 升级**：右击 `Game.exe` → `属性` → `详细信息` 看 `文件版本`：
+> - **以 `3` 开头**：若目录里已有散装 `Data` 且没有 `.wolf` 文件，跳过前两步直接从 **第 3 步（创建工程）** 开始；若仍有 `.wolf`，只需做 **第 1 步（解包）**
+> - **不以 `3` 开头**：按顺序做完 **第 1 步** 和 **第 2 步**
 
-### 1. 解包 `.wolf` 数据（已有 `Data` 且无 `.wolf` 时跳过）
+---
 
-1. 解压并打开 `UberWolf.exe`
-2. 把 `Game.exe` 拖到上方按钮上，点击 **`处理/解包`**，等日志显示 `完成`
-3. **删掉或移走 `Data.wolf` 等全部 `.wolf` 归档文件**，防止游戏继续读取旧归档
+## 🚀 完整步骤
 
-<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg" alt="UberWolf 解包数据" width="600">
+### 1. 解包 `.wolf` 数据（已有散装 `Data` 且无 `.wolf` 时跳过）
+
+1. 解压打开 `UberWolf.exe`，把 `Game.exe` 拖到上方按钮并点击 **`处理/解包`**，等日志提示 `完成`
+2. **删掉或移走 `Data.wolf` 等全部 `.wolf` 文件**，防止游戏重复读取旧归档
+
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg" alt="解包数据" width="600">
 
 ### 2. 升级到 Ver3（仅非 Ver3 游戏需要）
 
-1. 把 `WOLF_RPG_Editor3_Pro` 解压并覆盖到游戏根目录
+1. 把 `WOLF_RPG_Editor3_Pro` 解压覆盖到游戏根目录
 2. 打开 `EditorPro.exe`，点击 **`执行【转换(数据转换)】`**，弹出确认框时选 **`否`**
-3. 转换完成后关闭编辑器，删掉或移走 `Backup_Before_Ver3` 与 `Data\Backup_Before_Ver3`
+3. 关闭编辑器后，删除或移走 `Backup_Before_Ver3` 与 `Data\Backup_Before_Ver3`
 4. **后续改用 `GamePro.exe` 启动游戏**
 
-<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg" alt="EditorPro 升级引擎" width="600">
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg" alt="升级引擎" width="600">
+
+### 3. 创建工程
+
+1. 打开 `AGENT`，点击 **`创建工程`**
+2. 把整理好的 **游戏根目录** 拖进弹窗
+3. 确认 `工程语言`，选择 `.lg` 工程文件保存位置并创建
+
+### 4. 让 AGENT 翻译
+
+创建完成后自动进入 `AGENT`，输入框里已经预填以下步骤，直接回车即可推进：
+
+| 顺序 | 指令 | 作用 |
+| :---: | :--- | :--- |
+| ① | `提取术语` | 统一角色名、地名、道具译名（建议提取后核对主要角色名和性别） |
+| ② | `翻译全文` | 自动加载 `wolfrpg` 技能并整句翻译游戏文本 |
+| ③ | `审校译文` | 检查控制符、文本块与常见语法问题 |
+
+### 5. 导出翻译成果并写回游戏
+
+1. 在 `AGENT` 输入框点击 **`指令`** → **`导出翻译成果`**
+2. 打开 `{工程名}_译文/{游戏目录名}/`
+3. 把里面的全部内容复制回游戏目录，覆盖同名文件后即可启动游戏
+
+### 6. 修改游戏字体（如遇方框或缺字）
+
+- **方法一（推荐）**：直接在 `AGENT` 点击 **`指令`** → **`修改游戏字体`**，发送即可自动替换（默认使用应用内建字体与当前工程游戏；也可填入自定义 `.ttf` 路径）
+- **方法二（手动）**：中文可下载 [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] 解压出 `LGBaseFont.ttf`（其他语种自备对应 `.ttf`），在 **`百宝箱`** → **`修改游戏字体`** 拖入游戏目录和字体应用
 
 ---
 
-## 📦 导入与 FAQ
+## 🔧 排障与常见问题
 
-- 创建工程时直接拖入已整理好的 **游戏根目录**（含 `Data` 文件夹）
-- `AGENT` 会自动加载 `wolfrpg` 技能并结合通用流程完成翻译、导出与改字
-- 仍在使用 `Translator++` 的 `.trans` 文件虽然还能导入，但强烈建议统一使用上述原生流程，整句上下文质量明显更好
+- **报错、漏翻或文字方块**：直接截图发给 `AGENT` 排查，修好后重做 **步骤 5** 并按需补做 **步骤 6**
+- **旧版 `.trans` 工程**：`LinguaGacha` 仍兼容 `.trans` 导入，但 `WOLFRPG` 强烈建议走上面的原生流程以获得完整句子上下文

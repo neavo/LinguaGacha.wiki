@@ -1,28 +1,66 @@
-## 🎯 Scope & Core Workflow
+## 🎯 What You Will Do
 
-This page covers prerequisites and engine-specific notes for **`Tyrano` (`TyranoScript` / `TyranoBuilder`)** games.
-
-For the full five-step workflow (backup → create project → translate with AGENT → export & apply → `Instructions - Change game font` → troubleshooting), see **[[General Game Translation Workflow & Font Guide](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGamesEN)]**.
+Translate a **`Tyrano` (`TyranoScript` / `TyranoBuilder`)** game in full sentences and write the translations back into the game folder—no runtime hook required.
 
 ---
 
-## 🧰 Requirements & Boundaries
+## 🧰 Before You Start
 
-- **Supported**: Packaged `.exe` builds with `resources/app.asar`, as well as unpacked web/desktop folders containing `data` and `tyrano`
-- **Not supported**: Games with built-in language switch tables (`data/others/lang/`), or `.exe` builds that enforce strict `asar` integrity checks
-- **Pending patch notice**: If an update patch is waiting to apply, launch the original game once before creating the project
-
----
-
-## 📦 Import & Engine-Specific Notes
-
-1. Drag the **game folder or `.exe`** into `Create project` (never `app.asar` or `.ks` directly); packaged builds unpack `resources/app.asar` into `resources/app`
-2. **Speaker names stay untouched by default**: `Tyrano` speaker labels are often wired directly to portrait sprites and voice triggers. To translate speaker names safely anyway, tell `AGENT`: `Translate the speaker names and update every reference to them`
-3. **Font change scope**: Font updates apply to dialogue boxes, text layers, and choice buttons (not image text or custom Canvas/plugin rendering); changing fonts works both before and after exporting translations
+- Completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] at least once
+- Work on a clean **copy** of the game folder
+- Supports packaged `.exe` builds containing `resources/app.asar`, as well as unpacked folders with `data` and `tyrano`
+- Not supported: games with built-in language switch tables (`data/others/lang/`), or `.exe` builds that enforce strict `asar` integrity checks
+- If an update patch is pending, launch the original game once first before creating the project
 
 ---
 
-## ❓ Engine FAQ
+## 🚀 Steps
 
-**What cannot be translated automatically?**
-- Text inside images, Canvas/plugin-drawn UI, files outside `data`, and runtime-concatenated variables. Send a screenshot to `AGENT` if portraits/voices fail or a script errors after translation
+### 1. Create a Project
+
+1. Open `AGENT` and click **`Create project`**
+2. Drag the **game folder or `.exe`** into the dialog (never select `app.asar` or `.ks` directly)
+3. Confirm `Project languages`, choose where to save the `.lg` file, and create the project
+
+> ⚠️ After confirming the backup warning, `resources/app.asar` is unpacked to `resources/app` for packaged builds
+
+### 2. Translate with AGENT
+
+After creation, `AGENT` pre-fills these three standard steps—press Enter to run them:
+
+| Step | Action | Purpose |
+| :---: | :--- | :--- |
+| ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
+| ② | `Translate the full text` | Loads the `tyrano` skill automatically and translates full sentences |
+| ③ | `Review the translation` | Checks tags, macro calls, and script syntax |
+
+> 💡 **About speaker names**: `Tyrano` speaker labels are often coupled to character portraits and voice clips, so they stay untouched by default. To translate them safely, tell `AGENT`: `Translate the speaker names and update every reference to them`
+
+### 3. Export and Apply Translations
+
+1. In the `AGENT` composer, click **`Instructions`** → **`Export translations`**
+2. Open `{project name}_Translated/{game folder name}/`
+3. Copy all contents back into your game folder, overwriting existing files, then launch the game
+
+### 4. Change Game Font (If Text Shows as Boxes)
+
+- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (defaults to the current project game and built-in app font; you can also specify a `.ttf` path)
+- **Option 2 (Manual)**: For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf` (use your own `.ttf` for other languages), then apply it under **`Toolbox`** → **`Change game font`**
+
+> 💡 Font changes apply to dialogue boxes, text layers, and choice buttons (not image text or custom plugin rendering), and stay intact across translation re-exports
+
+---
+
+## 🔧 Troubleshooting & FAQ
+
+Send a screenshot directly to `AGENT` if text is missed, portraits/voices break, or an error appears:
+
+| Issue | What to Tell AGENT |
+| :--- | :--- |
+| Untranslated UI or buttons | `This UI text is not translated, here is the screenshot, find it and translate it` |
+| Error or broken portrait/voice | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
+| Boxes (`□□□`) instead of text | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
+
+Repeat **Step 3** after `AGENT` fixes the affected lines.
+
+- **Not automatically extracted**: Image text, Canvas/plugin-drawn text, files outside `data`, and runtime-concatenated variable strings
