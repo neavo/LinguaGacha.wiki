@@ -21,8 +21,8 @@
 - [高级功能](AdvancedFeatures)
 
 ### 最佳实践
-- [高质量翻译 图片（漫画） 的最佳实践](Image)
 - [高质量翻译 音视频 的最佳实践](Media)
+- [高质量翻译 图片（漫画） 的最佳实践](Image)
 - [高质量翻译 Godot 引擎游戏的最佳实践](BestPracticeForGodot)
 - [高质量翻译 RenPy 引擎游戏的最佳实践](BestPracticeForRenPy)
 - [高质量翻译 Tyrano 引擎游戏的最佳实践](BestPracticeForTyrano)
@@ -52,8 +52,8 @@
 - [Advanced Features](AdvancedFeaturesEN)
 
 ### Best Practices
-- [Best Practices for High-Quality Translation of Images & Comics](ImageEN)
 - [Best Practices for High-Quality Translation of Audio and Video](MediaEN)
+- [Best Practices for High-Quality Translation of Images and Comics](ImageEN)
 - [Best Practices for High-Quality Translation of Godot Engine Games](BestPracticeForGodotEN)
 - [Best Practices for High-Quality Translation of RenPy Engine Games](BestPracticeForRenPyEN)
 - [Best Practices for High-Quality Translation of Tyrano Engine Games](BestPracticeForTyranoEN)
