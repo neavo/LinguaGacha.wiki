@@ -23,18 +23,19 @@ Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only f
 
 ## 🚀 Getting Started
 
-### 1. Create a Project and Drag Files In
+### 1. Drag Media In to Start a Project
 
 1. Complete [[Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)] setup at least once (`Main model` configured)
-2. Go to `AGENT`, click `Create project`: **no need to select files first**—just click `Create project`, confirm `Source language` and `Target language`, and save the `.lg` project file
-3. Drag your audio or video files (or folder) into the `AGENT` input box and tell it what to do (e.g., `Recognize and translate`)
+2. Choose either way to begin:
+   - **Drag in directly (Recommended)**: On the `AGENT` page with no project open, drag your audio or video files (or folder) straight into the input box, confirm `Source language` / `Target language` and `.lg` save location, and press Enter
+   - **Empty project first**: Click **`Create project`** in `AGENT` without selecting files, then drag your files into the input box and tell it what to do (e.g., `Recognize and translate`)
 
 > 💡 Local speech recognition supports **ZH / EN / JA / KO** dialogue and **`ALL` auto-detection**
 
 ### 2. Environment & Device Setup (Automatic on First Run)
 
-- On the first media run, `AGENT` asks to install local dependencies and download recognition models (resumable if interrupted, and reused automatically across future projects)
-- Before recognition starts, the app probes WebGPU availability: GPU acceleration is used when supported, otherwise it falls back to CPU
+- On the first media run, `AGENT` asks to install local dependencies and download roughly **`550 MB`** of recognition and detection models (resumable if interrupted, and reused automatically across future projects)
+- GPU acceleration is enabled by default; if the GPU is unavailable, the task falls back to CPU automatically
 - **Timing note**: Roughly 1 hour of media takes a few minutes on GPU, and significantly longer on CPU or 4K video
 
 ### 3. Embedded Subtitles & Audio Tracks
@@ -46,7 +47,7 @@ Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only f
 
 When local ASR runs into singing, shouting, overlapping voices, or noisy dialogue, `AGENT` lists the exact time ranges and request count and **always asks for your confirmation** before calling a paid media model. Declined ranges can stay as-is or be delivered as unresolved notes.
 
-- To enable video/audio re-checks, open **`Submodels` → `Media model`** in the `AGENT` composer and assign **`gemini`** or **`doubao-seed-lite`**
+- Local recognition and translation work without a dedicated media model; to enable paid re-checks on difficult segments, open **`Submodels` → `Media model`** in the `AGENT` composer and assign **`gemini`** or **`doubao-seed-lite`**
 - Most standard models cannot process raw audio/video segments directly; if you do not need paid re-checks, leave `Media model` on `Follow main model`
 
 ### 5. Export Deliverables

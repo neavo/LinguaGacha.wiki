@@ -1,9 +1,14 @@
 ## ✍️ What It Is
 
-`Custom prompts` lets you append extra translation requirements—such as story setting, character relationships, tone, and writing style—on top of the built-in translation prompt.
+`Custom prompts` lets you add extra project-level translation instructions—such as story setting, character relationships, tone, and formatting rules—on top of the built-in system prompt.
 
-- **`Fixed prefix`**: Prepended before the built-in instruction block; best for setting, genre, and overall tone
-- **`Fixed suffix`**: Appended at the end of the prompt; best for strict rules such as pronouns, honorifics, or formatting constraints
+The page has three parts:
+
+| Area | Purpose |
+| :--- | :--- |
+| **Top `Fixed prefix` / Bottom `Fixed suffix`** | Read-only system template strips (hover to view the full built-in text); cannot be edited directly |
+| **Center Editor** | Your custom prompt body, inserted between the fixed prefix and suffix when enabled; changes autosave automatically |
+| **Bottom Command Bar** | **Enable / Disable** toggle (disabled by default), plus presets, import/export, and reset |
 
 > ⚠️ Put proper nouns, character names, and fixed term translations in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] instead of pasting long term lists into `Custom prompts`
 
@@ -11,16 +16,29 @@
 
 ## 📝 Writing Tips
 
-- **Keep it concise**: Short, clear bullets work better than long paragraphs that dilute model focus
-- **Context in prefix, hard rules in suffix**: Put genre/style in `Fixed prefix` and non-negotiable conventions in `Fixed suffix`
+- **Keep it concise**: Short, concrete bullets work better than long paragraphs that dilute model focus
+- **Context first, hard rules second**: State genre and tone briefly, then list specific constraints like pronouns, honorifics, or punctuation
 
 ```text
-# Fixed prefix example
 This is a lighthearted school romance light novel. Keep the dialogue natural and conversational.
-
-# Fixed suffix example
 - Keep character names consistent with the glossary.
 - Avoid overly stiff literal phrasing and unnatural repetition.
+- Do not add trailing periods or commas when the source line has none.
 ```
 
-> 💡 Click **`Save`** after editing. If a translation task is currently running, wait for it to finish before saving
+> 💡 The editor is locked while a translation task is running; wait for the task to finish before editing
+
+---
+
+## 💾 Presets & Import / Export
+
+The command bar shares the same preset workflow as Glossary and Replacement rules:
+
+| Action | Description |
+| :--- | :--- |
+| **`Preset`** | **`Import`** (apply to current project), **`Save preset`**, **`Rename`**, **`Delete preset`**, and **`Set as default preset`** (auto-loaded for new projects) |
+| **`Import` / `Export`** | Load prompt text from an external `.txt` file or export the current prompt as `.txt` |
+| **`Reset`** | Restore the built-in default prompt body for the current UI language |
+
+- **Built-in presets**: Includes six language presets (`中文`, `English`, `日本語`, `한국어`, `Deutsch`, `Português`) that make good starting templates
+- **User presets folder**: Stored under `userdata/translation_prompt/` in the app data directory

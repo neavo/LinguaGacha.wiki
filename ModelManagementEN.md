@@ -77,7 +77,7 @@ At the top of the `AGENT` composer:
 
 1. Choose your **`Main model`** from the primary selector
 2. Open **`Submodels`** to assign dedicated models per role (defaults to **`Follow main model`**):
-   - **`Main model`**: Planning, tool calls, review, and chat
+   - **`Main model`**: Planning, tool calls, review, and chat (for images/comics or screenshot troubleshooting, choose a strong vision model such as **`Gemini`**)
    - **`Translation model`**: Batch translation workload
    - **`Media model`**: Paid re-checks for hard audio/video segments (**`gemini`** or **`doubao-seed-lite`** recommended)
 

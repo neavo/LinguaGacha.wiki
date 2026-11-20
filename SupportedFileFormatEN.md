@@ -2,8 +2,9 @@
 
 | Category | Formats / Targets | How to Import & Notes |
 | :--- | :--- | :--- |
-| **Documents & E-books** | `.txt` `.md` `.pdf` `.epub` | Plain text and `.epub` work during project creation; drag `.pdf` into an empty `AGENT` project (supports page-by-page preview) |
-| **Audio & Video** | Common audio (incl. cover art / ASMR) and video (anime, dynamic comics, movies, etc.) | Drag into `AGENT` in an empty project; see [[Audio & Video Translation](https://github.com/neavo/LinguaGacha/wiki/MediaEN)] |
+| **Images & Comics** | Static raster images: `.png` `.jpg` `.jpeg` `.webp` `.bmp` `.avif` and single-frame `.gif` (transparency supported; animated images excluded) | Drag straight into the `AGENT` input box (or an empty project); see [[Images & Comics Best Practices](https://github.com/neavo/LinguaGacha/wiki/ImageEN)] for translated and side-by-side bilingual renders |
+| **Audio & Video** | Common audio (incl. cover art / ASMR) and video (anime, dynamic comics, movies, etc.) | Drag straight into the `AGENT` input box (or an empty project); see [[Audio & Video Best Practices](https://github.com/neavo/LinguaGacha/wiki/MediaEN)] |
+| **Documents & E-books** | `.txt` `.md` `.pdf` `.epub` | Plain text and `.epub` work during project creation; drag `.pdf` straight into `AGENT` (supports page-by-page preview) |
 | **Subtitles & Lyrics** | `.ass` `.ssa` `.lrc` `.srt` `.vtt` | Direct project creation, preserving timestamps and styles |
 | **Structured JSON** | `.json` (`MTool` / `SExtractor` / `VNTextPatch`) | Direct project creation (KV-JSON & Message-JSON) |
 | **Native Game Engines** | `Godot` (incl. `ACTION GAME MAKER`), `RenPy`, `Tyrano`, `WOLFRPG`, `RPGMAKER MV/MZ`, `RPGMAKER XP/VX/VX Ace` | Drag the game folder (or `.exe` where supported) for native parsing and writeback: [[Godot](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodotEN)] · [[RenPy](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] · [[Tyrano](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyranoEN)] · [[WOLFRPG](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPGEN)] · [[RPGMAKER](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMakerEN)] |

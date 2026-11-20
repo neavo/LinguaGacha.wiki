@@ -77,7 +77,7 @@ Global flags: `--help` and `--version`. Command help: `cli.exe translate --help`
 ## Rules & AGENT-Only Files
 
 - **Isolated rules**: CLI uses only the rule and prompt files passed explicitly via flags; GUI default presets are not applied, and temporary projects are cleaned up after completion
-- **AGENT-only assets (e.g., `.pdf`, audio/video, or generic workspace assets)**: CLI excludes these files and lists them in `finished.excluded_files`. **If no exportable files remain in the input, CLI exits with an error** (`status: "error"` and exit code `1`)
+- **AGENT-only assets (e.g., `.pdf`, images/comics, audio/video, or generic workspace assets)**: CLI excludes these files and lists them in `finished.excluded_files`. **If no exportable files remain in the input, CLI exits with an error** (`status: "error"` and exit code `1`)
 - CLI never opens the output folder automatically and does not expose resume/retry-failed flags
 
 ---

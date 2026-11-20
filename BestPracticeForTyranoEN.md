@@ -26,19 +26,20 @@ Translate a **`Tyrano` (`TyranoScript` / `TyranoBuilder`)** game in full sentenc
 
 ### 2. Translate with AGENT
 
-After creation, `AGENT` pre-fills these three standard steps—press Enter to run them:
+After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
 
 | Step | Action | Purpose |
 | :---: | :--- | :--- |
 | ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
 | ② | `Translate the full text` | Loads the `tyrano` skill automatically and translates full sentences |
 | ③ | `Review the translation` | Checks tags, macro calls, and script syntax |
+| ④ | `Export translations` | Automatically exports the translated files once review finishes |
 
 > 💡 **About speaker names**: `Tyrano` speaker labels are often coupled to character portraits and voice clips, so they stay untouched by default. To translate them safely, tell `AGENT`: `Translate the speaker names and update every reference to them`
 
-### 3. Export and Apply Translations
+### 3. Apply Exported Translations
 
-1. In the `AGENT` composer, click **`Instructions`** → **`Export translations`**
+1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
 2. Open `{project name}_Translated/{game folder name}/`
 3. Copy all contents back into your game folder, overwriting existing files, then launch the game
 

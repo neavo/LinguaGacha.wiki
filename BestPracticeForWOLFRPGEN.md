@@ -42,17 +42,18 @@ Complete pre-import unpacking, Ver3 upgrade, full-sentence translation, writebac
 
 ### 4. Translate with AGENT
 
-After creation, `AGENT` pre-fills these three standard steps—press Enter to run them:
+After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
 
 | Step | Action | Purpose |
 | :---: | :--- | :--- |
 | ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
 | ② | `Translate the full text` | Loads the `wolfrpg` skill automatically and translates full sentences |
 | ③ | `Review the translation` | Checks control codes, text blocks, and syntax issues |
+| ④ | `Export translations` | Automatically exports the translated files once review finishes |
 
-### 5. Export and Apply Translations
+### 5. Apply Exported Translations
 
-1. In the `AGENT` composer, click **`Instructions`** → **`Export translations`**
+1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
 2. Open `{project name}_Translated/{game folder name}/`
 3. Copy all contents back into your game folder, overwriting existing files, then launch the game
 

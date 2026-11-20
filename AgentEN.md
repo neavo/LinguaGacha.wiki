@@ -2,8 +2,8 @@
 
 `AGENT` is the task hub of LinguaGacha: describe what you want in natural language, and it coordinates project files, glossaries, local tools, and batch translation tasks for you.
 
-- Covers native game engine extraction & translation, document/PDF/EPUB processing, audio (ASMR) & video subtitle creation, content updates, and screenshot-based bug/missing-text troubleshooting.
-- `AGENT` pauses and asks for your confirmation before overwriting source files, changing rule tables, or running paid audio/video segment re-checks.
+- Covers image & comic translation (lettering removal, typesetting, and visual QA), audio (ASMR) & video subtitle creation, native game engine extraction & translation, document/PDF/EPUB processing, content updates, and screenshot-based bug/missing-text troubleshooting.
+- `AGENT` pauses and asks for your confirmation before high-risk writes, decisions, or paid re-checks; when the app is in the background, pending confirmations and completed runs automatically trigger desktop attention alerts.
 
 ---
 
@@ -16,7 +16,7 @@
 
 | Role | Responsibility |
 | :--- | :--- |
-| **`Main model`** | Task orchestration, tool execution, proofreading, and conversation |
+| **`Main model`** | Task orchestration, tool execution, proofreading, and conversation (a strong vision model like `Gemini` is recommended for images/comics and screenshot troubleshooting) |
 | **`Translation model`** | Batch translation throughput/cost optimization (invoked by the main model when appropriate) |
 | **`Media model`** | Paid re-checks on difficult audio/video segments (**`gemini`** or **`doubao-seed-lite`** recommended; most models cannot process media input) |
 
@@ -39,7 +39,10 @@
 | **`Update files`** | Updates project sources while carrying over existing translations; see [[FAQ](https://github.com/neavo/LinguaGacha/wiki/FAQEN)] |
 | **`Change game font`** | Replaces the game font for better language coverage (defaults to the app font and current project game when left blank) |
 
-> 💡 You can also select spans in replies or previews and attach inline **Annotations** to ask for targeted edits
+> 💡 **Handy Interactions**:
+> - **Approval Mode**: Switch between **`Manual approval`** and **`Automatic approval`** in the composer toolbar to control whether project writes ask for confirmation each time
+> - **Message Queue & Interrupt**: Send follow-up messages while `AGENT` is running to queue them; edit, delete, or click **`Send now`** to interrupt the current turn and steer immediately
+> - **Annotations & Link Menu**: Select spans in replies or previews to attach inline **Annotations**; right-click links to open, copy the link, or copy selected text
 
 ---
 
@@ -56,7 +59,7 @@ Manage user-visible skills, persona, and project memory on the **`Knowledge`** p
 | `glossary` | Extract, audit, and clean up glossary entries |
 | `text-preserve` | Create or inspect regex rules for code/placeholder protection |
 
-> 💡 Engine skills (`renpy`, `godot`, `tyrano`, `wolfrpg`, `rpgmaker`, etc.), `pdf`, `epub`, `media`, and `project-operation` are internal execution skills loaded automatically by `AGENT`—no manual `@Skills` selection needed
+> 💡 Engine skills (`renpy`, `godot`, `tyrano`, `wolfrpg`, `rpgmaker`, etc.), `image` (images/comics), `media` (audio/video), `pdf`, `epub`, and `project-operation` are internal execution skills loaded automatically by `AGENT`—no manual `@Skills` selection needed
 
 ### Project Knowledge & Persona
 
@@ -71,5 +74,5 @@ Manage user-visible skills, persona, and project memory on the **`Knowledge`** p
 ## 📤 Export & Troubleshooting Tips
 
 - If proofreading warnings remain on export, `AGENT` can review and fix them first
-- Assets produced by `AGENT` (such as custom generic extractions or `.media` audio/video deliverables) must be finalized through `AGENT`: ask `Help me export translations` if prompted
-- Send screenshots of untranslated/garbled game screens or timestamps from media outputs directly to `AGENT` to locate and fix the exact entry
+- Assets that require `AGENT` writeback (such as `.image` comics/images, `.media` audio/video, or custom generic extractions) are skipped by direct export—ask `AGENT` `Help me export translations` to render and export them completely
+- Send page numbers, screenshots of comic/game issues, or timestamps from media outputs directly to `AGENT` to locate and fix the exact entry

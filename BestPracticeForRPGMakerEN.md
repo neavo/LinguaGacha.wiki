@@ -24,17 +24,18 @@ Translate an **`RPGMAKER`** game (`XP`, `VX`, `VX Ace`, `MV`, or `MZ`) in full s
 
 ### 2. Translate with AGENT
 
-After creation, `AGENT` pre-fills these three standard steps—press Enter to run them:
+After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
 
 | Step | Action | Purpose |
 | :---: | :--- | :--- |
 | ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
 | ② | `Translate the full text` | Loads the `rpgmaker` skill automatically and translates full sentences |
 | ③ | `Review the translation` | Checks control codes, escape sequences, and script safety |
+| ④ | `Export translations` | Automatically exports the translated files once review finishes |
 
-### 3. Export and Apply Translations
+### 3. Apply Exported Translations
 
-1. In the `AGENT` composer, click **`Instructions`** → **`Export translations`**
+1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
 2. Open `{project name}_Translated/{game folder name}/`
 3. Copy all contents back into your game folder, overwriting existing files, then launch the game
 
