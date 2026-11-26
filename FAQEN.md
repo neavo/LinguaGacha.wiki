@@ -1,3 +1,32 @@
+## ❓ How to Translate Without AGENT
+
+For built-in direct-read/direct-write formats, you can run batch translation from the desktop `Workbench` or via CLI without invoking `AGENT`.
+
+### Method 1: Direct Batch Translation in Desktop App
+
+1. Configure and test a model under `Model management` in the sidebar
+2. Click `Create project` next to `Projects` in the sidebar, then choose `Source language`, `Target language`, and where to save the `.lg` file
+3. Open `Workbench` → `Files` in the project, then click `Add` or drag the target files/game directory into the list
+4. Click `Translation` in the toolbar, select a translation model from the menu, click `Start translation`, and choose `Translate directly` in the dialog
+5. Once finished, click `Export translations` in the toolbar to generate the output
+
+> 💡 To manage terminology, replacement rules, text preservation, or custom style, configure rules under `Quality`; afterward, review and edit entries manually under `Workbench` → `Proofreading`
+
+### Method 2: CLI Mode
+
+Suitable for batch scripts, automation, and headless environments. Run `cli.exe translate` (`--cli translate` on macOS / Linux) to translate and export directly using the `Model management` and `Function settings` saved in the desktop app. See [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN) for full options.
+
+### Scope and Limitations
+
+| Category | Formats | Notes |
+| :--- | :--- | :--- |
+| **Supported directly** | `.txt`, `.md`, `.epub`, subtitles/lyrics (`.srt`, `.vtt`, `.ass`, `.ssa`, `.lrc`), structured `.json`, native game engines (`Godot` / `RenPy` / `Tyrano` / `WOLFRPG` / `RPGMAKER`) | Can be imported, translated, and exported entirely without `AGENT`; see [Supported File Formats](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN) |
+| **Requires `AGENT`** | Images/comics, audio/video, `.pdf`, and other assets requiring extraction or writeback | `Translate directly` is unavailable when these assets are present, and direct export skips them |
+
+- Direct batch translation performs plain batch translation without automatic glossary extraction, automatic proofreading, or complex layout/script fixes; for higher quality or complex formats, `AGENT` is still recommended
+
+---
+
 ## ❓ How to Keep Translations After a Content Update
 
 After a game or work updates, choose an update method to keep existing translations and translate only new or changed entries:
@@ -26,32 +55,3 @@ Applies only to built-in formats that support direct batch translation (text, su
 - Only **completed** translations are inherited; any line whose source text changed is treated as new and must be retranslated or updated by `AGENT` using the old translation as reference
 - Replacing files overwrites all entries of the corresponding old files, so back up the `.lg` file first; `Translation transfer` does not modify either original project
 - For images/comics, audio/video, `.pdf`, or other assets that require `AGENT` extraction or writeback, use **Use `AGENT`** directly
-
----
-
-## ❓ How to Translate Without AGENT
-
-For built-in direct-read/direct-write formats, you can run batch translation from the desktop `Workbench` or via CLI without invoking `AGENT`.
-
-### Method 1: Direct Batch Translation in Desktop App
-
-1. Configure and test a model under `Model management` in the sidebar
-2. Click `Create project` next to `Projects` in the sidebar, then choose `Source language`, `Target language`, and where to save the `.lg` file
-3. Open `Workbench` → `Files` in the project, then click `Add` or drag the target files/game directory into the list
-4. Click `Translation` in the toolbar, select a translation model from the menu, click `Start translation`, and choose `Translate directly` in the dialog
-5. Once finished, click `Export translations` in the toolbar to generate the output
-
-> 💡 To manage terminology, replacement rules, text preservation, or custom style, configure rules under `Quality`; afterward, review and edit entries manually under `Workbench` → `Proofreading`
-
-### Method 2: CLI Mode
-
-Suitable for batch scripts, automation, and headless environments. Run `cli.exe translate` (`--cli translate` on macOS / Linux) to translate and export directly using the `Model management` and `Function settings` saved in the desktop app. See [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN) for full options.
-
-### Scope and Limitations
-
-| Category | Formats | Notes |
-| :--- | :--- | :--- |
-| **Supported directly** | `.txt`, `.md`, `.epub`, subtitles/lyrics (`.srt`, `.vtt`, `.ass`, `.ssa`, `.lrc`), structured `.json`, native game engines (`Godot` / `RenPy` / `Tyrano` / `WOLFRPG` / `RPGMAKER`) | Can be imported, translated, and exported entirely without `AGENT`; see [Supported File Formats](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN) |
-| **Requires `AGENT`** | Images/comics, audio/video, `.pdf`, and other assets requiring extraction or writeback | `Translate directly` is unavailable when these assets are present, and direct export skips them |
-
-- Direct batch translation performs plain batch translation without automatic glossary extraction, automatic proofreading, or complex layout/script fixes; for higher quality or complex formats, `AGENT` is still recommended
