@@ -1,4 +1,4 @@
-## ❓ How to Translate Without AGENT
+## ❓ Can I translate without `AGENT`?
 
 For built-in direct-read/direct-write formats, you can run batch translation from the desktop `Workbench` or via CLI without invoking `AGENT`.
 
@@ -27,7 +27,7 @@ Suitable for batch scripts, automation, and headless environments. Run `cli.exe 
 
 ---
 
-## ❓ How to Keep Translations After a Content Update
+## ❓ Can I keep existing translations after a game or file update?
 
 After a game or work updates, choose an update method to keep existing translations and translate only new or changed entries:
 
