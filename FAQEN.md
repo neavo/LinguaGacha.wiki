@@ -1,57 +1,57 @@
 ## ❓ How to Keep Translations After a Content Update
 
-A game or novel got an update. You want the new content, but not to lose existing translations. Pick a method based on how much changed.
+After a game or work updates, choose an update method to keep existing translations and translate only new or changed entries:
 
-### Update with AGENT
+| Method | Best for | Behavior |
+| :--- | :--- | :--- |
+| Use `AGENT` (Recommended) | Single files, full projects, games, comics, audio/video | Inherits translations, reviews changed entries, and keeps old files until you confirm |
+| Replace files | Updating a few built-in format files | Replaces files in place inside the existing project |
+| `Translation transfer` | Full project upgrade for built-in formats | Leaves original projects untouched and saves a new project |
 
-The easiest method. It works for both file-level and project-level updates.
+### Use `AGENT` (Recommended)
 
-1. Open the existing project and go to `AGENT`
-2. Click `Instructions` - `Update files`
-3. Enter the paths of the new files, or drag the files into the input box, then press Enter
+1. Open the existing project and click `Instructions` → `Update files` in the `AGENT` input bar
+2. Enter the new file paths or drag the new files/folders into the input box, then send
+3. Follow `AGENT`'s prompts to decide whether to delete old files and translate new entries
 
-AGENT adds the new files, carries over the existing translations, and corrects the changed entries. Then it asks whether to delete the old files and whether to translate the new content. The old files stay until you decide, so you can compare them.
+### Update Manually (Without `AGENT`)
 
-### File-Level Update
+Applies only to built-in formats that support direct batch translation (text, subtitles, `.epub`, structured `.json`, and native game engines):
 
-When only a few files changed, replace them in the existing project.
-
-1. Open the existing project
-2. On the `Workbench`, click `Add` and choose the new files
-3. When `N files with the same name were detected` appears, choose `Replace`
-4. When `Use completed translations to fill the imported files` appears, choose `Fill`
-5. Click `Start Translation` to translate the entries that were not filled
-
-### Project-Level Update
-
-When the whole thing changed, create a new project from the new content, then transfer the old project's translations into it.
-
-1. Create a new project from the new content
-2. Open `Toolbox` - `Translation Transfer`
-3. Set `Source Project` to the old project and `Base Project` to the new one
-4. Choose a `Transfer Mode`
-   - `Fill`: on conflict, keep the translation in the base project
-   - `Overwrite`: on conflict, use the translation from the source project
-5. Click `Generate New Project` and choose where to save it
-6. Open the generated project and click `Start Translation` to translate the unmatched entries
+- **Replace files**: Open the existing project, go to `Workbench` → `Files`, click `Add` or drop the new files, choose `Replace` and `Fill` when prompted, then translate any remaining unmatched entries
+- **Transfer across projects**: Create a new project and add the updated files under `Workbench` → `Files`; open `Treasure Box` → `Translation transfer` from the sidebar, set the old project as `Source project` and the new one as `Base project`, click `Generate new project`, then open the generated project to translate unmatched entries
 
 ### Notes
 
-- File-level update: replacing deletes every entry of the old files, and old translations that are not filled are lost, so back up the `.lg` project file first
-- File-level update: `Skip` in step 3 keeps the old files and does not import the new ones; `Do Not Fill` in step 4 translates the new files from scratch
-- Project-level update: neither original project is changed; the result is saved as a new project
+- Only **completed** translations are inherited; any line whose source text changed is treated as new and must be retranslated or updated by `AGENT` using the old translation as reference
+- Replacing files overwrites all entries of the corresponding old files, so back up the `.lg` file first; `Translation transfer` does not modify either original project
+- For images/comics, audio/video, `.pdf`, or other assets that require `AGENT` extraction or writeback, use **Use `AGENT`** directly
 
-<details>
-<summary>Matching rules (shared by both methods)</summary>
+---
 
-| Rule | When | Result |
-|:---|:---|:---|
-| Context match | The line and the lines around it are unchanged | Reuse this line's old translation |
-| Text match | The context does not match | Reuse an old translation of the same source text |
+## ❓ How to Translate Without AGENT
 
-- Source text comparison includes the speaker name
-- If the same text has several translations, the most common one wins
-- Only completed translations are used, not untranslated or failed ones
-- A line with even one changed character counts as new
+For built-in direct-read/direct-write formats, you can run batch translation from the desktop `Workbench` or via CLI without invoking `AGENT`.
 
-</details>
+### Method 1: Direct Batch Translation in Desktop App
+
+1. Configure and test a model under `Model management` in the sidebar
+2. Click `Create project` next to `Projects` in the sidebar, then choose `Source language`, `Target language`, and where to save the `.lg` file
+3. Open `Workbench` → `Files` in the project, then click `Add` or drag the target files/game directory into the list
+4. Click `Translation` in the toolbar, select a translation model from the menu, click `Start translation`, and choose `Translate directly` in the dialog
+5. Once finished, click `Export translations` in the toolbar to generate the output
+
+> 💡 To manage terminology, replacement rules, text preservation, or custom style, configure rules under `Quality`; afterward, review and edit entries manually under `Workbench` → `Proofreading`
+
+### Method 2: CLI Mode
+
+Suitable for batch scripts, automation, and headless environments. Run `cli.exe translate` (`--cli translate` on macOS / Linux) to translate and export directly using the `Model management` and `Function settings` saved in the desktop app. See [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN) for full options.
+
+### Scope and Limitations
+
+| Category | Formats | Notes |
+| :--- | :--- | :--- |
+| **Supported directly** | `.txt`, `.md`, `.epub`, subtitles/lyrics (`.srt`, `.vtt`, `.ass`, `.ssa`, `.lrc`), structured `.json`, native game engines (`Godot` / `RenPy` / `Tyrano` / `WOLFRPG` / `RPGMAKER`) | Can be imported, translated, and exported entirely without `AGENT`; see [Supported File Formats](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN) |
+| **Requires `AGENT`** | Images/comics, audio/video, `.pdf`, and other assets requiring extraction or writeback | `Translate directly` is unavailable when these assets are present, and direct export skips them |
+
+- Direct batch translation performs plain batch translation without automatic glossary extraction, automatic proofreading, or complex layout/script fixes; for higher quality or complex formats, `AGENT` is still recommended
