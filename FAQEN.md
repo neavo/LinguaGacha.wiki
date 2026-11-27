@@ -25,7 +25,13 @@ Suitable for batch scripts, automation, and headless environments. Run `cli.exe 
 
 - Direct batch translation performs plain batch translation without automatic glossary extraction, automatic proofreading, or complex layout/script fixes; for higher quality or complex formats, `AGENT` is still recommended
 
+<br>
+<br>
+
 ---
+
+<br>
+<br>
 
 ## ❓ Can I keep existing translations after a game or file update
 
