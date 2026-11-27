@@ -29,6 +29,9 @@
 - [高质量翻译 WOLFRPG 引擎游戏的最佳实践](BestPracticeForWOLFRPG)
 - [高质量翻译 RPGMAKER 引擎游戏的最佳实践](BestPracticeForRPGMaker)
 
+### 视频教程
+- [RenPy 游戏汉化视频教程 By 马老师的小课堂](https://space.bilibili.com/631729629/lists/3114245)
+
 ## English
 
 ### Getting Started
