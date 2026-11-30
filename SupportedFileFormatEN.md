@@ -19,8 +19,6 @@ These formats remain readable for legacy compatibility, but are not recommended 
 | Legacy Format | Former Use | Recommended Replacement |
 | :--- | :--- | :--- |
 | `.rpy` (loose scripts) | Old single-file RenPy workflow | Drag the **RenPy game folder or `.exe`**; see [[RenPy Guide](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPyEN)] |
-| `.xlsx` | Translator++ spreadsheets | Use native game import or export to supported text / JSON |
-| `.trans` | Translator++ project files | Use native `RPGMAKER` / `WOLFRPG` workflows instead |
 
 ---
 
