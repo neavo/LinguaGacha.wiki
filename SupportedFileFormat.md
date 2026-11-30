@@ -19,8 +19,6 @@
 | 旧格式 | 原用途 | 推荐替代方案 |
 | :--- | :--- | :--- |
 | `.rpy`（零散脚本） | 旧版 RenPy 单文件导入 | 请直接拖入 **RenPy 游戏目录或 `.exe`**，见 [[RenPy 指南](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
-| `.xlsx` | Translator++ 等导出表格 | 改用游戏原生导入或导出为支持的文本 / JSON 格式 |
-| `.trans` | Translator++ 工程文件 | `RPGMAKER` / `WOLFRPG` 请改用对应原生导入流程 |
 
 ---
 
