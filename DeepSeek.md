@@ -1,8 +1,27 @@
-`DeepSeek` 预设已经预填好默认模型与推荐参数，4 步即可开跑：
+## ⚡ 快速配置（对话与翻译）
 
-1. 进入 [[platform.deepseek.com](https://platform.deepseek.com)] 申请并复制一个 API Key（新账号需先少量充值）
-2. 打开 `LinguaGacha` 左侧 **`模型管理`**，选中预设模型里的 **`DeepSeek`**
-3. 把 API Key 填入 **`接口密钥`**，点击 **`测试`** 确认连通通过
-4. 切换到 **`AGENT`**，在输入框顶部选择 **`DeepSeek`** 作为 **`主控模型`**
+首次启动 `LinguaGacha` 时，**`我的供应商`** 已预装 **`DeepSeek`**（默认模型 `deepseek-flash`），且顶部 **`主控模型`** 默认已指向该模型。填入 API Key 即可开始使用：
 
-> 💡 若你希望批量翻译更省成本或拆分 **`翻译模型` / `音视频模型`**，以及调整并发、RPM 等高阶参数，见 [[模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)]
+1. 前往 [platform.deepseek.com](https://platform.deepseek.com) 创建并复制一个 API Key（新账号需先少量充值）
+2. 打开左侧栏 **`模型管理`**，在 **`我的供应商`** 中点击 **`DeepSeek`** → **`设置`**
+3. 将 API Key 填入 **`接口密钥`**（失焦后自动保存，无需改动预设的 `接口协议` 与 `接口地址`）
+4. 在下方 **`模型列表`** 中点击 `deepseek-flash` 右侧的 **`编辑`** → **`测试模型`**，确认返回测试成功
+5. 确认顶部 **`主控模型`** 已选中 `deepseek-flash`（若此前改过其他模型，可在此或 `AGENT` 输入底栏重新切换）
+
+---
+
+## 🔎 可选：启用 DeepSeek 联网搜索
+
+若希望 `AGENT` 在查证专有名词、作品背景或梗出处时能够联网搜索，可直接复用同一个 DeepSeek API Key：
+
+1. 在 **`模型管理`** 下方的 **`搜索供应商`** 中，点击 **`DeepSeek`** → **`设置`**
+2. 将同一个 API Key 填入 **`接口密钥`**，点击 **`测试`** 确认连通通过
+3. 顶部 **`搜索模型`** 默认已选中 **`DeepSeek`**，无需额外切换
+
+---
+
+## 💡 常见补充
+
+- **切换同账号下其他模型**：在 **`DeepSeek`** 设置弹窗的 **`模型列表`** 右上角点击 **`新增`**，通过 **`列表选择`** 拉取可用模型或 **`手动输入`** 模型标识，再在顶部用途槽或 `AGENT` 选模菜单中切换。
+- **处理图片 / 漫画或音视频**：文本模型不具备视觉或音视频识别能力。如需看图排查、处理漫画或补查音视频，请搭配视觉 / 多模态模型，详见 [模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)。
+- **进阶拆分与限流**：如需拆分 **`翻译模型`** / **`音视频模型`**、调整并发与 RPM，或配置其他服务商与本地模型，见 [模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)。
