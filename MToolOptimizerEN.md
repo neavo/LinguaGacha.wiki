@@ -1,50 +1,53 @@
 ## ⚡ What It Is
 
-When `MTool` exports text, it also splits a full sentence into short phrases and exports them too:
+When `MTool` exports `.json` text, it often exports both a full multi-line sentence and its split sub-lines together:
 
 ```json
 {
     "名前も姿ももう知られちゃってる……。\nうう、恥ずかしい……。": "……",
     "名前も姿ももう知られちゃってる……。": "……",
-    "うう、恥ずかしい……。": "……",
+    "うう、恥ずかしい……。": "……"
 }
 ```
 
-- Short phrases have no subject or other context, so they are easy to translate wrong
-- The same content is translated twice, which costs time and tokens
+- Isolated sub-lines lack context and mistranslate easily
+- Translating the same text twice wastes time and tokens
 
-The MTool Optimizer translates only the full sentences, then fills the short phrases with the sentence translation.
+**`MTool optimizer`** translates only the full sentence, then maps the translated text back onto the split sub-lines during export.
 
-| | Off | On |
-|:---|:---|:---|
-| Quality | Short phrases are often wrong | Translated as full sentences |
-| Time and tokens | Normal | Up to 40% less |
+| Aspect | OFF | ON (Default) |
+| :--- | :--- | :--- |
+| Quality | Sub-lines mistranslate easily | Translated with full sentence context |
+| Time & Tokens | Baseline | Up to 40% less time and tokens |
 
-## 🔛 Turn It On
+---
 
-1. Open `Laboratory`
-2. Turn on `MTool Optimizer`. It is on by default
+## 🔛 How to Toggle
 
-> 💡 Other `Laboratory` toggles (`Prompt enhancement`, `Skip duplicate source text`) are covered in [[Laboratory](https://github.com/neavo/LinguaGacha/wiki/LaboratoryEN)]
+**`MTool optimizer`** is a per-project setting and is **`ON` by default**:
 
-> 💡 It applies only to `.json` files exported by `MTool`. Other formats are not affected
->
-> 💡 When you open a project and its setting is different, the app updates the project to the current setting automatically
+1. Open the project and open **`Quality`** in the workspace (docked on the right on wide windows, or in the top dropdown on narrow windows)
+2. Click **`MTool optimizer`** below the divider at the bottom of the menu (shows `ON` / `OFF`)
+3. Toggle it in the confirmation dialog—affected entries in the project are recalculated immediately
 
-## 📌 What You Need to Know
+> 💡 Applies only to `MTool` KV-JSON files; all other formats are unaffected.
 
-**Short phrases can get uneven translations**
+---
 
-The word sequence changes in translation. When short phrases are filled, the full translation can go into the first phrase:
+## 📌 Notes
+
+**Uneven split across sub-lines**
+
+Because word order changes after translation, the translated text may land entirely on the first sub-line:
 
 ```json
 {
-    "名前も姿ももう知られちゃってる……。": "名字和样子都被知道了……呜呜，好羞耻……",
-    "うう、恥ずかしい……。": "　",
+    "名前も姿ももう知られちゃってる……。": "My name and face are already known... Ugh, so embarrassing...",
+    "うう、恥ずかしい……。": "　"
 }
 ```
 
-- In the game, these two phrases usually show together, so it looks correct
-- If the text really shows wrong, give AGENT a screenshot: `The text here is misaligned, here is the screenshot, correct it`
+- Games usually display these consecutive lines together, so this normally looks fine
+- If text actually misaligns in-game, send a screenshot to `AGENT`: `The text here is misaligned—here is a screenshot, please fix it`
 
-> ⚠️ When it is on, some source text can remain or sentences can be incoherent. If the result is not correct, turn it off and translate again
+> ⚠️ If you run into leftover source text or broken splits, turn **`MTool optimizer`** off under **`Quality`** and retranslate the affected lines.

@@ -1,21 +1,23 @@
 ## 🎯 What It Does
 
-Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only files** (ASMR, voice dramas, audiobooks, etc.) directly to `AGENT`. It handles everything from speech recognition and on-screen text detection to translation and final deliverables.
+Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only files** (ASMR, voice dramas, audiobooks, etc.) directly to `AGENT`. It runs speech recognition, on-screen text detection, translation, and final rendering in one workflow.
 
 | Media Type | Recognized Content | Default Deliverables |
 | :--- | :--- | :--- |
 | **Video / Dynamic Comics** | Spoken dialogue + on-screen text (speech bubbles, narration, signs, SFX, hardsubs) | Translated `.ass` + Bilingual `.ass` |
-| **Audio-only (including cover art)** | Spoken dialogue (visual steps are skipped) | Translated `.ass` + Bilingual `.ass` + Burned-in bilingual `1920×1080` spectrum `.mp4` |
+| **Audio-only (incl. cover art)** | Spoken dialogue (visual steps skipped automatically) | Translated `.ass` + Bilingual `.ass` + Burned-in bilingual `1920×1080` spectrum `.mp4` |
 
-> 💡 Any input without a video stream is automatically treated as **audio-only**—even if it has embedded cover art—without relying on the file extension.
+> 💡 Any input without a video stream is automatically treated as **audio-only**—even with embedded cover art—regardless of file extension.
+>
+> 💡 **Voice clips and cutscenes inside a game folder** are skipped by default in game projects; specify exact files in chat if you want them translated.
 
 ### Sample Output
 
-- **Dynamic Comics / Video Bilingual Subtitles**: Placed right beside speech bubbles and original text while automatically avoiding faces and original lettering.
+- **Dynamic Comics / Video Bilingual Subtitles**: Placed beside speech bubbles and original text while automatically avoiding original lettering
 
 <img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/video.jpg" alt="Dynamic comic and video bilingual subtitle sample" width="760">
 
-- **Audio Spectrum Bilingual Video**: Branded light canvas with live audio spectrum bars and burned-in bilingual subtitles.
+- **Audio Spectrum Bilingual Video**: Clean light canvas with live spectrum bars and burned-in bilingual subtitles (translation on top, source below; shown once when identical)
 
 <img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/audio.jpg" alt="Audio-only spectrum bilingual video sample" width="760">
 
@@ -25,43 +27,44 @@ Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only f
 
 ### 1. Drag Media In to Start a Project
 
-1. Complete [[Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)] setup at least once (`Main model` configured)
-2. Choose either way to begin:
-   - **Drag in directly (Recommended)**: On the `AGENT` page with no project open, drag your audio or video files (or folder) straight into the input box, confirm `Source language` / `Target language` and `.lg` save location, and press Enter
-   - **Empty project first**: Click **`Create project`** in `AGENT` without selecting files, then drag your files into the input box and tell it what to do (e.g., `Recognize and translate`)
+1. Complete [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN) setup at least once (**`Main model`** configured)
+2. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag your audio or video files (or folder) straight into the `AGENT` input box
+3. Verify **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and launch the workflow
 
-> 💡 Local speech recognition supports **ZH / EN / JA / KO** dialogue and **`ALL` auto-detection**
+> 💡 **12-Language Speech Recognition**: Local speech recognition supports **Chinese (`ZH`), English (`EN`), Japanese (`JA`), Korean (`KO`), Arabic (`AR`), German (`DE`), French (`FR`), Polish (`PL`), Spanish (`ES`), Italian (`IT`), Portuguese (`PT`), Vietnamese (`VI`)**, plus **`ALL` auto-detection**.
 
-### 2. Environment & Device Setup (Automatic on First Run)
+### 2. Environment & Device Setup (Automatic, No CUDA Required)
 
-- On the first media run, `AGENT` asks to install local dependencies and download roughly **`550 MB`** of recognition and detection models (resumable if interrupted, and reused automatically across future projects)
-- GPU acceleration is enabled by default; if the GPU is unavailable, the task falls back to CPU automatically
-- **Timing note**: Roughly 1 hour of media takes a few minutes on GPU, and significantly longer on CPU or 4K video
+- On the first media run, `AGENT` installs local dependencies and downloads roughly **`500 MB`** of speech and text recognition models (OCR models are shared with image tasks; resumable and reused across future projects)
+- **Hardware requirements**:
+  - **No CUDA needed**: Works without NVIDIA-only drivers
+  - **Audio-only**: Runs efficiently on multi-core CPU—no dedicated GPU required
+  - **Video**: Dialogue recognition runs on multi-core CPU while on-screen text detection automatically uses GPU acceleration when available (falling back to CPU otherwise), allowing both to run in parallel
 
 ### 3. Embedded Subtitles & Audio Tracks
 
-- **Embedded text subtitles**: If the video already contains text subtitle streams, `AGENT` asks whether to extract them directly instead of running ASR (extraction is usually cleaner)
-- **Multiple audio tracks**: `AGENT` lists the tracks and asks which track you want to process
+- **Embedded text subtitles**: If the video already contains text subtitle streams, `AGENT` asks whether to extract and translate them directly (usually cleaner and faster than speech recognition)
+- **Multiple audio tracks**: `AGENT` lists available tracks and asks which one to process
 
-### 4. Re-checking Difficult Segments (Optional Paid Feature)
+### 4. Re-Checking Difficult Segments (Optional)
 
-When local ASR runs into singing, shouting, overlapping voices, or noisy dialogue, `AGENT` lists the exact time ranges and request count and **always asks for your confirmation** before calling a paid media model. Declined ranges can stay as-is or be delivered as unresolved notes.
+When local speech recognition runs into singing, shouting, overlapping voices, or heavy noise, `AGENT` lists the exact time ranges and estimated requests and **always asks for confirmation** before calling a media model. Declined ranges can stay as-is or remain flagged for review.
 
-- Local recognition and translation work without a dedicated media model; to enable paid re-checks on difficult segments, open **`Submodels` → `Media model`** in the `AGENT` composer and assign **`gemini`** or **`doubao-seed-lite`**
-- Most standard models cannot process raw audio/video segments directly; if you do not need paid re-checks, leave `Media model` on `Follow main model`
+- Local recognition and translation work without a dedicated media model; to enable multimodal re-checks, assign **`gemini`**, **`doubao-seed-lite`**, or **`Antigravity`** (local CLI, which natively supports audio/video input) under **`Media model`** in [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN) or `AGENT` **`Submodels`**
+- Most standard text models cannot inspect raw audio/video—leave **`Media model`** on **`Follow main model`** if you do not need re-checks
 
 ### 5. Export Deliverables
 
-Once you are satisfied with the translation, click `Instructions` → `Export translations` (or follow `AGENT`'s export prompt).
+The pre-filled draft exports automatically after review. To export again after edits, click **`Instructions`** → **`Export translations`**:
 
-- **Translated output folder**: Exports translated `.ass`
-- **Bilingual output folder**: Exports bilingual `.ass`, plus the burned-in bilingual `.mp4` for audio-only assets
+- **`{project name}_Translated`**: Translated `.ass`
+- **`{project name}_Translated_Bilingual`**: Bilingual `.ass`, plus the burned-in bilingual `.mp4` for audio-only assets
 
 ---
 
 ## 📌 Tips & Troubleshooting
 
-- **Double subtitles when playing audio `.mp4`**: Audio-only `.mp4` outputs already have bilingual subtitles burned into the video. If a `.ass` file with the same name sits in the same folder, disable auto-loading external subtitles in your player to prevent overlapping text
-- **Auto-loading video subtitles**: Video `.ass` files share the original video's basename; put them next to the video so most players load them automatically
-- **Moved or renamed source files**: Re-inspecting, video model re-checks, and rendering audio `.mp4` require access to the original file; if it moved, `AGENT` prompts for the new path and relinks it without re-translating
-- **Spot fixes**: If you catch an error while watching/listening, give `AGENT` the timestamp and tell it what to change, then export again
+- **Double subtitles when playing audio `.mp4`**: Audio `.mp4` files already have bilingual subtitles burned in. If a matching `.ass` file sits in the same folder, turn off auto-loading external subtitles in your player
+- **Auto-loading video subtitles**: Video `.ass` files share the source video's basename; place them next to the video so players load them automatically
+- **Moved or renamed source files**: Re-checks and audio `.mp4` rendering read the original media; if it moved, give `AGENT` the new path to relink without re-translating
+- **Spot fixes**: If you catch an error while watching or listening, give `AGENT` the timestamp and requested change, then export again

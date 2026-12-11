@@ -14,7 +14,7 @@
 
 **推荐：交给 AGENT**
 
-在 `AGENT` 页面点击 `帮我提取术语`。
+在 `AGENT` 空白对话页点击 **`帮我提取术语`**，或直接发消息让 `AGENT` 提取术语。
 
 - AGENT 会从原文中提取人名、地名等专有名词，并补充性别等描述
 - 写入前会请求批准，你可以先检查结果
@@ -60,7 +60,7 @@ AGENT 提取完以后，重点看角色的名字和性别。发现问题，直�
 
 ## ✅ 检查效果
 
-- 翻译后，没用上术语译法的条目会在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 页面标记为 `术语未落实`
+- 翻译后，没用上术语译法的条目会在 [校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading) 页面标记为 `术语未落实`
 - 对 AGENT 说 `帮我审校译文` 即可统一修正
 
 ## 💾 预设

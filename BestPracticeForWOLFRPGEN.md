@@ -1,70 +1,71 @@
-## 🎯 What You Will Do
+## 🎯 What This Guide Covers
 
-Complete pre-import unpacking, Ver3 upgrade, full-sentence translation, writeback, and font replacement for a **`WOLFRPG`** game.
+End-to-end guide for **`WOLFRPG`** games: unpacking, Ver3 upgrade, full-context translation, writeback, and font replacement.
 
 ---
 
 ## 🧰 Before You Start
 
-- Completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] at least once
-- Work on a clean **copy** of the game folder (not patched or injected with `MTool`)
-- For pre-Ver3 games, download `UberWolf_0.6.4.zip` and `WOLF_RPG_Editor3_Pro_3.732_ZH.zip` (or `_EN` for English UI) from [[WOLFRPG Toolkit](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)]
+- Complete the [Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN) at least once
+- Work on a clean backup copy of the game directory (avoid games modified by `MTool` or prior patches)
+- If the game is older than Ver3, download `UberWolf_0.6.4.zip` and `WOLF_RPG_Editor3_Pro_3.732_EN.zip` (or `_ZH`) from [WOLFRPG Toolset](https://github.com/neavo/LinguaGachaAssets/releases/tag/WOLF_RPG)
 
-> 🔍 **Check if unpacking or upgrading is needed**: Right-click `Game.exe` → `Properties` → `Details` → **`File version`**:
-> - **Starts with `3`**: If an unpacked `Data` folder already exists without `.wolf` archives, skip straight to **Step 3 (Create a Project)**; if `.wolf` files remain, run **Step 1** first
+> 🔍 **Check whether unpacking / upgrading is needed**: Right-click `Game.exe` → `Properties` → `Details` → **`File version`**:
+> - **Starts with `3`**: If a loose `Data` folder exists and no `.wolf` files remain, jump straight to **Step 3**; if `.wolf` files still exist, run **Step 1** only
 > - **Does not start with `3`**: Complete **Step 1** and **Step 2** in order
 
 ---
 
-## 🚀 Steps
+## 🚀 Step-by-Step
 
-### 1. Unpack `.wolf` Archives (Skip if `Data` Exists Without `.wolf`)
+### 1. Unpack `.wolf` Archives (Skip if Loose `Data` Exists with No `.wolf`)
 
-1. Extract and run `UberWolf.exe`, drag `Game.exe` onto the top button, and run unpack until complete
-2. **Delete or move away `Data.wolf` and all other `.wolf` archives** so the game loads the unpacked `Data` folder
+1. Extract and launch `UberWolf.exe`, drag `Game.exe` onto the top button, click **`Process/Unpack`**, and wait for `Done`
+2. **Delete or move away `Data.wolf` and all other `.wolf` files** so the game stops loading old archives
 
-<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg" alt="UberWolf unpacking data" width="600">
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_01.jpg" alt="Unpack data" width="600">
 
-### 2. Upgrade to Ver3 (Only for Pre-Ver3 Games)
+### 2. Upgrade to Ver3 (Only Needed for Pre-Ver3 Games)
 
-1. Extract `WOLF_RPG_Editor3_Pro` into the game root, overwriting existing files
-2. Open `EditorPro.exe`, run the data conversion command, and select **`No`** on the confirmation dialog
-3. Close the editor and remove `Backup_Before_Ver3` and `Data\Backup_Before_Ver3`
-4. **Launch the game using `GamePro.exe` from then on**
+1. Extract `WOLF_RPG_Editor3_Pro` into the game root folder, overwriting files
+2. Launch `EditorPro.exe`, run **`Convert (Data Conversion)`**, and pick **`No`** on the confirmation dialog
+3. Close the editor and delete or move away `Backup_Before_Ver3` and `Data\Backup_Before_Ver3`
+4. **Launch the game with `GamePro.exe` going forward**
 
-<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg" alt="EditorPro upgrade" width="600">
+<img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/BestPracticeForWOLFRPG_02.jpg" alt="Upgrade engine" width="600">
 
-### 3. Create a Project
+### 3. Drag the Game In to Start a Project
 
-1. Open `AGENT` and click **`Create project`**
-2. Drag the prepared **game root folder** into the dialog
-3. Confirm `Project languages`, choose where to save the `.lg` file, and create the project
+1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag the prepared **game root folder** straight into the `AGENT` input box
+2. Confirm **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and begin
 
-### 4. Translate with AGENT
+> 💡 In-game images and media are skipped by default; specify exact targets in chat if you want them translated.
 
-After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
+### 4. Let AGENT Translate & Review
 
-| Step | Action | Purpose |
+The pre-filled workflow runs in order:
+
+| Step | Stage | Purpose |
 | :---: | :--- | :--- |
-| ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
-| ② | `Translate the full text` | Loads the `wolfrpg` skill automatically and translates full sentences |
-| ③ | `Review the translation` | Checks control codes, text blocks, and syntax issues |
-| ④ | `Export translations` | Automatically exports the translated files once review finishes |
+| 1 | `Extract terminology` | Keeps character, place, and item names consistent (verify main character names and genders after extraction) |
+| 2 | `Translate full text` | Loads the `wolfrpg` skill and translates lines with full context (protecting database name lookups and asset paths) |
+| 3 | `Review translation` | Checks control codes, text blocks, and syntax integrity |
+| 4 | `Export translations` | Exports the translated directory automatically after review |
 
-### 5. Apply Exported Translations
+### 5. Write Translations Back to the Game
 
-1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
-2. Open `{project name}_Translated/{game folder name}/`
-3. Copy all contents back into your game folder, overwriting existing files, then launch the game
+1. Export runs automatically at the end of Step 4 (to re-export after edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
+2. Open `{project name}_Translated/{game folder}/`
+3. Copy all contents back into your game directory, overwriting matching files, then launch the game
 
-### 6. Change Game Font (If Text Shows as Boxes)
+### 6. Change Game Font (If Glyphs Show as Squares)
 
-- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (defaults to the current project game and built-in app font; you can also specify a `.ttf` path)
-- **Option 2 (Manual)**: For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf` (use your own `.ttf` for other languages), then apply it under **`Toolbox`** → **`Change game font`**
+- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (uses the built-in app font and current project game by default, or pass a custom `.ttf` path)
+- **Option 2 (Manual)**: For CJK, download [LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip) and extract `LGBaseFont.ttf` (use an appropriate `.ttf` for other languages), then apply it under **`Treasure Box`** → **`Change game font`**
 
 ---
 
 ## 🔧 Troubleshooting & FAQ
 
-- **Untranslated text, errors, or boxes (`□□□`)**: Send a screenshot directly to `AGENT`, then repeat **Step 5** (and **Step 6** if font updates are needed)
-- **Legacy `.trans` files**: Still supported for compatibility, though the native workflow above produces far better full-sentence translations
+- **Errors, untranslated lines, or missing glyphs**: Send a screenshot straight to `AGENT` to diagnose and fix, then repeat **Step 5** (and **Step 6** if fonts changed)
+- **About `Translator++` (`.trans` / `.tpp`) and `.xlsx` exports**: Both are now handled via dedicated `AGENT` skills (just drag them into `AGENT`), but the native folder workflow above is still strongly recommended for `WOLFRPG` to preserve full sentence context and database reference safety

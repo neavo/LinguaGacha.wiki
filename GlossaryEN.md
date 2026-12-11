@@ -14,7 +14,7 @@ Without a glossary, the same character can change across the story:
 
 **Recommended: let AGENT do it**
 
-On the `AGENT` page, click `Help me extract terminology`.
+On an empty `AGENT` conversation page, click **`Help me extract terminology`**, or simply message `AGENT` to extract terms.
 
 - AGENT extracts names, places, and other proper nouns from the source text, and adds descriptions such as gender
 - It asks for approval before it writes, so you can check the result first
@@ -60,7 +60,7 @@ After AGENT extracts the terms, check the character names and genders first. If 
 
 ## ✅ Check the Result
 
-- After translation, items that did not use the glossary translation are marked `Glossary Not Applied` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+- After translation, items that did not use the glossary translation are marked `Glossary Not Applied` on the [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN) page
 - Tell AGENT `Help me review and correct the translation` to correct them together
 
 ## 💾 Presets

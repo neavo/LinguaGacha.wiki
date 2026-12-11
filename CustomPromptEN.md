@@ -10,7 +10,7 @@ The page has three parts:
 | **Center Editor** | Your custom prompt body, inserted between the fixed prefix and suffix when enabled; changes autosave automatically |
 | **Bottom Command Bar** | **Enable / Disable** toggle (disabled by default), plus presets, import/export, and reset |
 
-> ⚠️ Put proper nouns, character names, and fixed term translations in [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] instead of pasting long term lists into `Custom prompts`
+> ⚠️ Put proper nouns, character names, and fixed term translations in [Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN) instead of pasting long term lists into `Custom prompts`
 
 ---
 

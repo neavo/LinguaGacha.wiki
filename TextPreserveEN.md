@@ -20,7 +20,7 @@ On the `Text Preserve` page, select the `Text Preserve Mode`:
 | `Custom` | Uses only the rules that you set on this page | The game uses special code formats |
 | `Off` | Uses no rules. The AI decides | Plain text with no code |
 
-> 💡 Built-in rules cover `RenPy`, `WOLFRPG`, `RPGMAKER`, `KAG`, and other engines. Whitespace and line breaks are preserved in all modes
+> 💡 Built-in presets cover base rules as well as `Godot`, `RenPy`, `WOLFRPG`, `RPGMAKER`, and `KAG`. Whitespace and line breaks are preserved in all modes
 
 ## 🧑‍💻 Set Up Custom Rules
 
@@ -50,6 +50,6 @@ Check which control codes in this game must be preserved, and make text preserve
 
 ## 🔍 Check the Result
 
-- After translation, items that did not keep the preserved content are marked `Text Preserve Failed` on the [[Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN)] page
+- After translation, items that did not keep the preserved content are marked `Text Preserve Failed` on the [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN) page
 - Tell AGENT `Help me review and correct the translation` to correct them together
 - If you think a rule matches too much, ask AGENT: `Check whether these text preserve rules match normal text by mistake`

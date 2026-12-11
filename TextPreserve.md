@@ -20,7 +20,7 @@
 | `自定义` | 只使用你在本页设置的规则 | 游戏用了特殊的代码格式 |
 | `关闭` | 不使用规则，完全交给 AI 判断 | 纯文本，没有任何代码 |
 
-> 💡 内置规则覆盖 `RenPy` `WOLFRPG` `RPGMAKER` `KAG` 等引擎。空白符、换行符在任何模式下都会受到保护
+> 💡 内置预设覆盖通用基础规则以及 `Godot`、`RenPy`、`WOLFRPG`、`RPGMAKER`、`KAG` 等引擎。空白符、换行符在任何模式下都会受到保护
 
 ## 🧑‍💻 怎么设置自定义规则
 
@@ -50,6 +50,6 @@
 
 ## 🔍 检查效果
 
-- 翻译后，没有原样保留的条目会在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 页面标记为 `文本保护未落实`
+- 翻译后，没有原样保留的条目会在 [校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading) 页面标记为 `文本保护未落实`
 - 对 AGENT 说 `帮我审校译文` 即可统一修正
 - 担心规则有误伤，可以问 AGENT：`帮我检查这些文本保护规则有没有误伤正常文本`

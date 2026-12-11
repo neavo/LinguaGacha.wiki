@@ -1,60 +1,68 @@
 ## 🎯 这一篇做什么
 
-五步带你跑通一次完整翻译：配置模型 → 创建工程 → 拖入文件 → 交给 AGENT 翻译 → 导出翻译成果。
+五步跑通一次完整翻译：配置模型 → 拖入文件 → 交给 AGENT 翻译 → 获取翻译成果 → 抽查微调。
 
 ---
 
 ## 🛠️ 一、配置模型
 
-1. 启动 `LinguaGacha`，在左侧栏打开 **`模型管理`**
-2. 挑选并配置你使用的服务商（不会选的话可以先看 [[DeepSeek 速配](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)] 或 [[模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)]）
-3. 填入你的 API Key，点击 **`测试模型`** 确认测试通过
+首次启动 `LinguaGacha` 已预装 **`DeepSeek`**（默认模型 `deepseek-flash`）并设为默认 **`主控模型`**：
 
-> 💡 之后若遇到限流或希望将思考/翻译/音视频能力拆开分配，可在 `AGENT` 输入框顶部点击 **`子模型`** 单独指定
+1. 打开左侧栏 **`模型管理`**
+2. 挑选并配置服务商（新手直接看 [DeepSeek 速配](https://github.com/neavo/LinguaGacha/wiki/DeepSeek)，需要其他服务商或本地模型见 [模型管理](https://github.com/neavo/LinguaGacha/wiki/ModelManagement)）
+3. 填入 **`接口密钥`**，在模型行点击 **`编辑`** → **`测试模型`** 确认测试通过
+
+> 💡 之后若希望把规划、批量翻译、音视频识别或联网搜索拆给不同模型，可在 **`模型管理`** 顶部用途槽或 `AGENT` 输入底栏的 **`子模型`** 中分别指定。
 
 ---
 
-## 📦 二、创建工程并导入文件
+## 📦 二、拖入文件并自动建项
 
-支持两种入口，按习惯任选其一：
+应用启动时（或点击侧栏 **`工程`** 旁的 **`创建工程`**）会自动准备好一个 **`未命名`** 临时工程，无需先走繁琐的建项向导：
 
-- **直接拖入 `AGENT` 输入框（推荐，尤其适合图片 / 漫画、音视频、PDF 等）**：在未打开工程的 `AGENT` 页，把目标文件或文件夹直接拖进输入框 → 确认 **`原文语言` / `译文语言`** 与 `.lg` 保存位置 → 应用自动建好工程并填好完整流程草稿
-- **点击 `创建工程` 弹窗创建**：在 `AGENT` 点击 **`创建工程`**，拖入要翻译的文件或游戏文件夹（或留空先建空工程），确认语言与保存位置后完成创建
+1. 在 **`未命名`** 工程的 `AGENT` 对话页中，直接把 **待翻译的文件或文件夹** 拖入输入框
+2. 核对输入框底部的工程语言按钮（如 `日->中`），确认 **`原文语言`** 与 **`译文语言`**
+3. 输入框已自动预填标准流程草稿（识别并导入可翻译内容 → 提取术语 → 翻译全文 → 审校译文 → 导出翻译成果）
+4. 按下回车发送时，应用会自动将 **`未命名`** 工程按默认名称转存为正式 `.lg` 工程（保存位置可在 [功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings) 中改为固定目录或源文件同目录）
 
-> 💡 不确定当前文件能否直接支持？先看 [[文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)]
+> 💡 支持同时打开多个工程并行处理；侧栏可随时切换工程、重命名工程或拖入已有 `.lg` 文件重新打开。
 >
-> 💡 翻译 **图片 / 漫画** 见 [[图片（漫画）最佳实践](https://github.com/neavo/LinguaGacha/wiki/Image)]；翻译 **音频 / 视频 / 动态漫画** 见 [[音视频最佳实践](https://github.com/neavo/LinguaGacha/wiki/Media)]；翻译原生游戏工程请对照首页 **最佳实践** 中的对应引擎专页（`Godot` / `RenPy` / `Tyrano` / `WOLFRPG` / `RPGMAKER`）
+> 💡 不确定文件能否直接支持？先看 [文件格式支持](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormat)。
+>
+> 💡 专类素材建议对照对应最佳实践：[漫画与图片](https://github.com/neavo/LinguaGacha/wiki/Image) · [音视频](https://github.com/neavo/LinguaGacha/wiki/Media) · [Godot](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot) · [RenPy](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy) · [Tyrano](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano) · [WOLFRPG](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG) · [RPGMAKER](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)。
 
 ---
 
-## 🤖 三、交给 AGENT 翻译
+## 🤖 三、交给 AGENT 自动推进
 
-创建完成后会自动进入 `AGENT` 对话区：
+发送后，`AGENT` 会按顺序推进识别、提取术语、翻译、审校与导出：
 
-1. 输入框已预填好标准步骤草稿（含 **提取术语 → 翻译全文 → 审校译文 → 导出翻译成果**），直接按下回车即可按序推进；也可改写为你自己的具体指令
-2. 遇到 **需要确认的操作**（如写入规则、改写文件、付费音视频补查）或任务完成时，若窗口不在前台应用会自动发出提醒
-3. 运行过程中可以随时发送补充要求进入排队，或点击排队消息的 **`立即发送`** 中断当前轮次立即插队调整方向
+- **需要确认时会停下**：涉及写入工程数据、关键选择或付费音视频补查前，对话区会弹出决策卡片等待确认（带 5 分钟倒计时，未操作时按默认选项推进）
+- **后台也能放心挂机**：Windows 与 macOS 关闭主窗口可选择 **`最小化`** 到系统托盘继续运行；待确认或任务结束时，窗口不在前台会自动发出系统通知与提示音
+- **随时插话调整**：运行过程中发送的新消息会自动排队，也可点击 **`立即发送`** 中断当前轮次立即改向
 
-> 💡 想系统了解上下文压缩、审批模式、指令按钮、`@` 触发方式和知识库管理，见 [[AGENT 使用指南](https://github.com/neavo/LinguaGacha/wiki/Agent)]
+> 💡 想了解多工程并行、独立模型绑定、回合定位、审批模式与技能管理，见 [AGENT 使用指南](https://github.com/neavo/LinguaGacha/wiki/Agent)。
 
 ---
 
-## 📤 四、导出翻译成果
+## 📤 四、获取翻译成果
 
-默认预填草稿会在审校完成后自动执行导出；若你在校对或微调后需要重新导出，有两种常用方式：
+默认预填流程会在审校完成后自动导出。若后续在 `校对` 中微调过译文，可随时重新导出：
 
-1. 在 `AGENT` 输入框点击 **`指令`** → **`导出翻译成果`**
-2. 或直接对 `AGENT` 说 `帮我导出翻译成果`
+- 在 `AGENT` 输入框点击 **`指令`** → **`导出翻译成果`**（或直接说 `帮我导出翻译成果`）
 
-导出默认生成在工程所在目录（可在 [[功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings)] 中更改）：
+导出目录默认生成在 `.lg` 工程同级目录（可在 [功能设置](https://github.com/neavo/LinguaGacha/wiki/Settings) 中更改）：
 
-- `{工程名}_译文`：最终译文文件（如译文文档、译文图片、译文 `.ass`、回写游戏文件等）
-- `{工程名}_译文_双语对照`：原文与译文并排的双语文件（如左原右译双拼图、双语 `.ass`、纯音频烧录双语字幕 `.mp4` 等）
+| 输出目录 | 内容说明 |
+| :--- | :--- |
+| **`{工程名}_译文`** | 最终单语译文（文档、字幕、译文图片、回写游戏文件等） |
+| **`{工程名}_译文_双语对照`** | **按需创建**——仅当存在双语交付物时生成（如小说/读物类 `.txt`、`.epub`、字幕、漫画左原右译双拼图、双语 `.ass` 与纯音频双语 `.mp4`）；纯游戏文本、说明文档 `.txt` 等单语场景不会生成空目录 |
 
 ---
 
 ## 🔎 五、抽查与进阶
 
-- 若在 [[校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 中发现剩余告警或个别译文不满意，直接发给 `AGENT` 让它批量修正，改完后再次 **`导出翻译成果`** 即可
-- 想给特定角色/世界观定死译名，见 [[术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)]
-- 想自动处理版本更新并保留旧译文，见 [[常见问题](https://github.com/neavo/LinguaGacha/wiki/FAQ)]
+- **定点检查与微调**：打开工作区 **`工作台`** → **`校对`** 查看警告与条目，大范围修正直接让 `AGENT` 处理，改完重新导出即可，见 [校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading)
+- **固定人名与文风**：专有名词写入 [术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)，语气和文风写入 [自定义提示词](https://github.com/neavo/LinguaGacha/wiki/CustomPrompt)
+- **游戏或作品出新版了**：直接在原工程用 `AGENT` 的 **`更新文件`** 保留旧译文并补译新增内容，见 [常见问题](https://github.com/neavo/LinguaGacha/wiki/FAQ)
+- **不使用 `AGENT` 直接批量翻译**：内置格式也可在 **`工作台`** 或命令行直接翻译，见 [常见问题](https://github.com/neavo/LinguaGacha/wiki/FAQ#-可以不使用-agent-翻译吗)

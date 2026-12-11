@@ -1,14 +1,14 @@
 ## 🧠 Page Layout
 
-**`Model management`** in the left sidebar is organized into **top usage slots** and **three provider groups below**, managing all models used by `AGENT`, batch translation, and web search. Edits save automatically when an input loses focus or a selection changes.
+**`Model management`** in the left sidebar is organized into **four top usage slots** and **three provider groups below**, managing all models used by `AGENT`, batch translation, audio/video recognition, and web search. Edits save automatically when an input loses focus or a selection changes.
 
-### Provider Groups
+### Three Provider Groups
 
-| Group | Role | Included Providers & Management |
+| Group | Usable As | Included Providers & Management |
 | :--- | :--- | :--- |
-| **`Preset providers`** | Built-in specialized integrations | `ChatGPT` (account sign-in), `Antigravity` (local CLI), and `SakuraLLM` (local model); fixed entries that cannot be added or deleted, only **`Reset`** |
-| **`My providers`** | General-purpose API key providers | Preinstalls `OpenAI`, `Anthropic`, `Google`, and `DeepSeek` on first launch; click **`Add`** to create entries from built-in templates (major providers, aggregators, or **`Custom Provider`**), and **`Duplicate`** or **`Delete`** as needed (at least 1 must remain) |
-| **`Search providers`** | Built-in web search services | `DeepSeek` (default), `Exa`, `Tavily`, `Firecrawl`, and `AnySearch`; requires only a single-line **`API key`**, with **`Test`** and **`Reset`** |
+| **`Preset providers`** | `Main model` · `Translation model` · `Media model` | Built-in specialized integrations: `ChatGPT` (account sign-in) and `Antigravity` (local CLI); fixed entries that cannot be added or deleted, only **`Reset`** |
+| **`My providers`** | `Main model` · `Translation model` · `Media model` | General-purpose API key providers and dedicated translation models. Preinstalls `OpenAI`, `Anthropic`, `Google`, and `DeepSeek` on first launch; click **`Add`** to create entries from built-in templates (major providers, aggregators, dedicated translation models `SakuraLLM` / `Hy-MT3` / `Index-Translate`, or **`Custom Provider`**), and **`Duplicate`** or **`Delete`** as needed (at least 1 must remain) |
+| **`Search providers`** | `Search model` | Built-in web search services: `DeepSeek`, `Exa`, `Tavily`, `Firecrawl`, and `AnySearch`; requires only a single-line **`API key`**, with **`Test`** and **`Reset`** |
 
 ---
 
@@ -20,48 +20,59 @@ For any provider under **`My providers`** (for a 1-minute walkthrough, see [Deep
 2. Click the provider → **`Settings`** and enter your **`API key`**; if using a relay or custom endpoint, verify **`API protocol`** and **`API URL`** as well
 3. Keep the default entry under **`Models`**, or click **`Add`** to add models via **`Select from list`** or **`Manual input`**
 4. Click **`Edit`** → **`Test model`** on a model row to confirm connectivity
-5. Assign the model in a top usage slot (or from the `AGENT` page)
+5. Assign the model in a top usage slot (or from the `AGENT` composer bar)
 
 ---
 
-## 🔌 Special Providers
+## 🔌 Special & Dedicated Providers
 
 ### `ChatGPT` (Account Sign-In)
 
 Uses your ChatGPT account directly without an API URL or API key:
 
-1. Click **`ChatGPT`** → **`Click to sign in`**
+1. Under **`Preset providers`**, click **`ChatGPT`** → **`Click to sign in`**
 2. Click **`Open sign-in page`** to authorize in your browser, or **`Copy link`** to open it in another browser
 3. Once signed in, open **`Settings`** to manage models, or click **`Sign out`** (signing out clears credentials and resets the `ChatGPT` provider)
 
 ### `Antigravity` (Local CLI)
 
-Connects to the local `Antigravity CLI` with no API URL or API key required:
+Connects to the local `Antigravity CLI` (via ACP) with no API URL or API key required, and **natively supports audio/video multimodal input**:
 
-1. If no local connection is detected, click **`Antigravity`** → **`Click to configure`**, install `Antigravity CLI`, and sign in
-2. Restart `LinguaGacha` to activate the provider, then open **`Settings`** to manage models (supports **`Select from list`**)
-3. Concurrency limits, output limits, context capacity, sampling parameters, and custom request overrides are managed by the local CLI and cannot be edited manually
+1. If no local connection is detected, click **`Antigravity`** → **`Click to configure`** under **`Preset providers`**, install `Antigravity CLI`, and sign in
+2. Restart `LinguaGacha` to activate the provider, then open **`Settings`** to manage models (supports **`Select from list`**); a risk confirmation notice appears on first use
+3. Connection settings, concurrency limits, output caps, context capacity, sampling parameters, and custom request overrides are managed automatically by the local CLI and app and cannot be edited manually
 
-### `SakuraLLM` (Local Translation Model)
+### Dedicated Translation Models (`SakuraLLM` 2.0 / `Hy-MT3` / `Index-Translate`)
 
-A dedicated preset for local Sakura servers: defaults to `http://127.0.0.1:8080`, requires no API key, and ships with small-context defaults (`384` chunk size, `768` output limit). Open **`Settings`** to adjust the local address if needed, then test.
+Available via **`Add`** under **`My providers`**, designed as fast, low-cost, or local **`Translation model`** options:
+
+| Template | Default API URL | Default Model ID | Use Case |
+| :--- | :--- | :--- | :--- |
+| **`SakuraLLM`** | `http://127.0.0.1:8080` | `no_model_required` | Local SakuraLLM 2.0 server |
+| **`Hy-MT3`** | `http://127.0.0.1:8000/v1` | `no_model_required` | Local Hy-MT3 server |
+| **`Index-Translate`** | `https://index-translate.bilibili.com/v1` | `Index-Translate-35B-A3B` | Bilibili Index-Translate endpoint (with API key) |
+
+- **API key & port**: For local unauthenticated servers, keep the default placeholder `no_key_required` and adjust only the local URL/port (**`API key`** cannot be left blank); for authenticated endpoints such as `Index-Translate`, replace it with your real API key
+- **Pre-tuned defaults**: Ships with dedicated translation defaults (`384` chunk size, `1024` batch output limit), and runs batch translation without surrounding context lines or thinking levels
+- **Recommended pairing**: Use as **`Translation model`** alongside a general-purpose **`Main model`**, rather than as the `AGENT` **`Main model`**
 
 ### `Search providers` (Web Search)
 
-Click any entry under **`Search providers`** → **`Settings`**, enter its single-line **`API key`**, and click **`Test`** (a link to **`Official documentation`** is included). Then select it in the top **`Search model`** slot.
+- Click any entry under **`Search providers`** → **`Settings`**, enter its single-line **`API key`**, and click **`Test`** (a link to **`Official documentation`** is included)
+- Once a valid key is configured, select the provider in the top **`Search model`** slot (or in `AGENT` **`Submodels`**); **providers without a valid key cannot be selected, and invalid configurations automatically fall back to `Not set`**
 
 ---
 
 ## ⚙️ Provider & Model Settings
 
-Each provider holds one shared connection configuration and one or more models (at least 1 must remain; `Model identifier` must be unique within a provider).
+Each provider holds one shared connection configuration and one or more models (at least 1 must remain; **`Model identifier`** must be unique within a provider).
 
 ### Provider Settings (Shared Across Models)
 
 | Setting | Description |
 | :--- | :--- |
 | **`Display name`** | Label used inside the app; read-only for **`Preset providers`** |
-| **`API protocol`** | Request format; switchable when the provider supports multiple protocols. If **`API URL`** still matches the previous protocol’s default, switching protocols updates the URL automatically |
+| **`API protocol`** | Request format; switchable when the provider supports multiple protocols. If **`API URL`** still matches the previous protocol's default, switching protocols updates the URL automatically |
 | **`API URL`** | Base endpoint URL; a live **`Request URL <URL>`** preview appears below it so you can verify whether `/v1` or similar suffixes are right |
 | **`API key`** | Single-line API key (non-empty, no line breaks; not used by `ChatGPT` or `Antigravity`) |
 
@@ -74,7 +85,7 @@ Each model row displays a `Thinking level · Speed level · Concurrent limit · 
 | Action | Description |
 | :--- | :--- |
 | **`Model identifier`** | Edit the remote model ID sent to the provider |
-| **`Thinking level`** | **`Keep default`** omits the thinking parameter and follows the platform default; explicit levels (`Off` / `Low` / `Medium` / `High` / `Extra High` / `MAX`) appear based on model capability. This setting is global to the model and syncs across all selectors |
+| **`Thinking level`** | **`Keep default`** omits the thinking parameter and follows the platform default; explicit levels (`Off` / `Low` / `Medium` / `High` / `Extra High` / `MAX`) appear based on model capability. Sets the model's global default |
 | **`Speed level`** | Supported only on `openai-responses` (`Standard` / `Fast` / `UltraFast` / `Keep default`); actual effect and extra billing depend on the provider |
 | **`Test model`** | Sends a live translation test and reports status, latency, and input/reasoning/output token usage |
 | **`Delete model`** | Removes the model entry (at least 1 must remain per provider) |
@@ -90,8 +101,8 @@ Each model row displays a `Thinking level · Speed level · Concurrent limit · 
 
 | Setting | Description |
 | :--- | :--- |
-| **`Batch translation chunk size`** | Target source text length per batch translation task, in tokens (default `768`; `0` = one item per request) |
-| **`Batch request output limit`** | Caps single-request output to stop runaway degeneration from blocking batch queues, in tokens (`0` = automatic; API key providers only) |
+| **`Batch translation chunk size`** | Target source text length per batch translation task, in tokens (default `768`; `384` for dedicated translation models; `0` = one item per request) |
+| **`Batch request output limit`** | Caps single-request output to stop runaway degeneration from blocking batch queues, in tokens (`0` = automatic; `1024` for dedicated translation models; API key providers only) |
 | **`Model context window`** / **`Model maximum output length`** | Intrinsic model capacities used for `AGENT` context budgeting and auto-compaction, in tokens (`0` = automatic); keep `0` unless needed, as invalid values can cause request errors |
 | **`top_p`** / **`temperature`** | Disabled by default; avoid enabling unless specifically tuning, as bad values can break output or cause errors (API key providers only) |
 | **`Custom request headers`** / **`Custom request body`** | Optional JSON object overrides; `ChatGPT` blocks overriding reserved auth headers, and `Antigravity` cannot edit these fields |
@@ -104,16 +115,17 @@ Each model row displays a `Thinking level · Speed level · Concurrent limit · 
 
 | Slot | Role & Recommendation | Default |
 | :--- | :--- | :--- |
-| **`Main model`** | Handles planning, tool calls, review, and chat; use a strong vision model for images, comics, or screenshot troubleshooting | Required (defaults to `deepseek-flash` under `DeepSeek`) |
-| **`Translation model`** | Runs batch translation (invoked by the main model when appropriate, and also used by direct Workbench translation); ideal for a fast or low-cost model | **`Follow main model`** |
-| **`Media model`** | Handles audio and video recognition (invoked by the main model when appropriate); most models lack media input—try `gemini` or `doubao-seed-lite` | **`Follow main model`** |
-| **`Search model`** | Runs web searches (invoked by the main model when appropriate) | Independent, defaults to **`DeepSeek`** |
+| **`Main model`** | Handles planning, tool calls, review, and chat; use a strong vision model for images, comics, PDFs, or screenshot troubleshooting | Required (defaults to `deepseek-flash` under `DeepSeek`) |
+| **`Translation model`** | Runs batch translation (invoked by the main model when appropriate, and also used by direct Workbench translation and CLI); ideal for fast, low-cost, or dedicated translation models | **`Follow main model`** |
+| **`Media model`** | Handles audio and video recognition/re-checks (invoked by the main model when appropriate); most models lack media input—try `gemini`, `doubao-seed-lite`, or `Antigravity` | **`Follow main model`** |
+| **`Search model`** | Runs web searches (invoked by the main model when appropriate); web search is exposed to `AGENT` only when a provider with a valid key is selected | **`Not set`** |
 
-### Assigning, Sorting & Fallbacks
+### Assigning, Per-Project Binding & Sorting
 
-- **Selecting a model**: Both the top usage slots and the `AGENT` composer bar (main model selector / **`Submodels`** dialog) use a three-level `Provider → Model → Thinking level` menu. On **`Model management`**, you can also drag a provider chip straight onto a top slot (single-model providers bind immediately; multi-model providers open their model list).
-- **Restoring follow mode**: Once **`Translation model`** or **`Media model`** is overridden, click the `×` button on the slot or pick **`Follow main model`** to reset it.
+- **Selecting & dragging**: Both the top usage slots and the `AGENT` composer bar (main model button / **`Submodels`** dialog) use a three-level `Provider → Model → Thinking level` menu. On **`Model management`**, you can also drag a provider chip straight onto a top slot (single-model providers bind immediately; multi-model providers open their model list).
+- **Per-project main model once a conversation starts**: Projects with no chat history follow the global **`Main model`**. Once a project has messages, it stores its own main model and thinking level independently—changing them in that project's `AGENT` composer affects **only that project**, without altering the global default or other projects.
+- **Restoring defaults**: Click `×` on **`Translation model`** / **`Media model`** (or pick **`Follow main model`**) to restore follow mode; click `×` on **`Search model`** to reset it to **`Not set`**.
 - **Drag to reorder**: Providers can be reordered within each group, and models can be reordered inside **`Models`**; all model pickers follow the same order.
-- **Safe fallback on delete/reset**: Deleting or resetting an active model automatically falls back **`Main model`** to an available model and resets affected followable sub-slots to **`Follow main model`**.
+- **Safe fallback on delete/reset**: Deleting or resetting an active model falls back **`Main model`** to an available model, resets affected followable sub-slots to **`Follow main model`**, and resets an affected **`Search model`** to **`Not set`**.
 
-> 💡 Setting **`Main model`** thinking to **`Off`** significantly reduces `AGENT` task intelligence and prompts for confirmation. For workflow details, see [AGENT Guide](https://github.com/neavo/LinguaGacha/wiki/AgentEN).
+> 💡 Setting **`Main model`** thinking to **`Off`** significantly reduces `AGENT` task intelligence and prompts for confirmation. For workflow details, see the [AGENT Guide](https://github.com/neavo/LinguaGacha/wiki/AgentEN).

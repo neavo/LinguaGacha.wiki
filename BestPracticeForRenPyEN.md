@@ -1,67 +1,70 @@
-## 🎯 What You Will Do
+## 🎯 What This Guide Covers
 
-Translate a **`RenPy`** game in full sentences and write the translations back into the game folder—no runtime hook required.
+Translate **`RenPy`** engine games with full sentence context and export ready-to-play deliverables (supporting both **overwrite packages** and **standalone `tl` language packs**)—no runtime hook required.
 
 ---
 
 ## 🧰 Before You Start
 
-- Completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] at least once
-- Work on a clean **copy** of the game folder (not patched or injected with `MTool`)
-- Folder structure usually contains `game`, `renpy`, and `lib`; `.rpa` archives are supported, while protected extensions like `.rpe` and `.rpi` are not
-- If the app reports missing compiled scripts, launch the unmodified game once to generate `.rpyc` files, then create the project again
+- Complete the [Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN) at least once
+- Work on a clean backup copy of the game directory (avoid games modified by `MTool` or prior patches)
+- Typical layout includes `game`, `renpy`, and `lib` folders; `.rpa` archives are supported, while encrypted `.rpe`/`.rpi` extensions are not
+- If import reports missing compiled scripts, launch the original game once so it generates `.rpyc` files, then import again
 
-> ⚠️ Loose `.rpy` file selection is deprecated—always drag the **game folder or `.exe`**
+> 💡 For a full game, dragging the **complete game folder or `.exe`** is recommended. If you only have standalone `.rpy` scripts or an existing `game/tl/<lang>/` folder, you can drag those straight into `AGENT` as well.
 
 ---
 
-## 🚀 Steps
+## 🚀 Step-by-Step
 
-### 1. Create a Project
+### 1. Drag the Game In to Start a Project
 
-1. Open `AGENT` and click **`Create project`**
-2. Drag the **game folder, `game` folder, or `.exe`** into the dialog (never select `.rpa` or `.rpy` directly)
-3. Confirm `Project languages`, choose where to save the `.lg` file, and create the project
+1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag the **game folder, `game` folder, or `.exe`** straight into the `AGENT` input box
+2. Confirm **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and begin
+3. If untranslated empty `game/tl/` skeletons are detected, `AGENT` asks whether to import as a native RenPy game (recommended) or import the existing `tl` directory
 
-> ⚠️ After confirming the backup warning, `.rpa` archives are unpacked and compiled scripts are prepared automatically
+> ⚠️ After you confirm the backup prompt, native import automatically extracts `.rpa` archives and parses compiled scripts. Images, CGs, and voice files inside the game folder are skipped by default unless you explicitly ask to translate them.
 
-### 2. Translate with AGENT
+### 2. Let AGENT Translate & Review
 
-After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
+The pre-filled workflow runs through four stages in order:
 
-| Step | Action | Purpose |
+| Step | Stage | Purpose |
 | :---: | :--- | :--- |
-| ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
-| ② | `Translate the full text` | Loads the `renpy` skill automatically and translates full sentences |
-| ③ | `Review the translation` | Checks variables, tags, and common script breaks |
-| ④ | `Export translations` | Automatically exports the translated files once review finishes |
+| 1 | `Extract terminology` | Keeps character, place, and item names consistent (check main character names and genders after extraction) |
+| 2 | `Translate full text` | Loads the `renpy` skill and translates lines with engine rules |
+| 3 | `Review translation` | Catches broken control tags, interpolations, and syntax issues |
+| 4 | `Export translations` | Exports deliverables using your chosen delivery mode |
 
-### 3. Apply Exported Translations
+### 3. Choose an Export Mode & Apply to the Game
 
-1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
-2. Open `{project name}_Translated/{game folder name}/`
-3. Copy all contents back into your game folder, overwriting existing files
+`AGENT` supports two offline delivery modes (if unspecified, it asks which one you prefer):
 
-### 4. Change Game Font (Strongly Recommended)
+| Export Mode | Behavior & Installation |
+| :--- | :--- |
+| **Overwrite package (Default)** | Updates game scripts directly for the broadest coverage; copy everything from `{project name}_Translated/{game folder}/` back into your prepared game directory |
+| **Standalone `tl` language pack** | Generates a clean `game/tl/<language>/` pack and automatically wires up dynamic UI text that standard packs often miss; **no unpacking of the original game needed**—drop it into `game/` to install, delete to remove |
 
-Most `RenPy` default fonts lack localized glyphs (such as CJK) and show boxes (`□□□`) or broken line wraps without a font swap:
+### 4. Game Fonts (Auto-Applied for ZH / JA / KO / RU)
 
-- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (defaults to the current project game and built-in app font; you can also specify a `.ttf` path)
-- **Option 2 (Manual)**: For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf` (use your own `.ttf` for other languages), then apply it under **`Toolbox`** → **`Change game font`**
+- When the target language is **Simplified Chinese, Traditional Chinese, Japanese, Korean, or Russian**, both export modes **automatically bundle and configure built-in Regular & Bold fonts** (with proper line wrapping for CJK)—manual font patching is usually unnecessary
+- If you want a custom `.ttf` font or are translating into another language:
+  - **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and provide your custom `.ttf` path
+  - **Option 2 (Manual)**: Open **`Treasure Box`** → **`Change game font`** in the sidebar and drop the game folder and `.ttf` file (built-in CJK font is also downloadable from [LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip))
 
 ---
 
 ## 🔧 Troubleshooting & FAQ
 
-Send a screenshot directly to `AGENT` whenever you spot missing text or errors in-game:
+If you see untranslated UI, script errors, or missing glyphs, send a screenshot directly to `AGENT`:
 
 | Issue | What to Tell AGENT |
 | :--- | :--- |
-| Untranslated UI or menu text | `This UI text is not translated, here is the screenshot, find it and translate it` |
-| In-game traceback error | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
-| Boxes (`□□□`) instead of text | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
+| Missing UI or menu text | `This UI text is still untranslated—here is a screenshot, please find and translate it` |
+| Game script error | `The game threw an error—here is a screenshot, please find the line causing it` |
+| Missing glyphs / squares | `Text shows up as squares—here is a screenshot, please check what is wrong` |
 
-Repeat **Step 3** after fixes (and **Step 4** if needed).
+After fixing, re-run **`Export translations`** and overwrite the game files.
 
-- **Multi-language games**: Only the base source language is translated; switch back to the default language in-game if another locale is active
-- **Do I still need LinguaGacha after translation?**: No—translations and font updates are already embedded in the game files
+- **Multi-language games**: Translates the base language; if the game was switched to another language and still shows original text, switch back to the default language (or choose your installed `tl` language for standalone packs)
+- **Does `LinguaGacha` need to stay open while playing?**: No—translations and fonts are written directly into the game directory

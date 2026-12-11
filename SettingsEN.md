@@ -1,46 +1,48 @@
 ## 🧠 What It Is
 
-`Function settings` gathers global options for context windows, request timeouts, and save locations. Changes are saved automatically.
+**`Function settings`** in the left sidebar collects global preferences for batch translation context, request timeouts, save locations, and prompt enhancement. All changes save automatically.
 
-> 💡 API keys, concurrency limits, and token limits live under [[Models](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN)]
+> 💡 For API keys, concurrency, and token limits, see [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN). For proxy, tray behavior, and auto-updates, see [Advanced Features](https://github.com/neavo/LinguaGacha/wiki/AdvancedFeaturesEN).
 
 ---
 
-## ⚙️ Settings Reference
+## ⚙️ Seven Global Settings
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| **`Preceding context entries`** | `0` | Extra preceding entries included as context per batch (`0` = disabled) |
-| **`Following context entries`** | `0` | Extra following entries included as context per batch (`0` = disabled) |
-| **`Request timeout`** | `180` | Max seconds to wait for a model reply before marking a task failed |
-| **`Project save location`** | `Choose every time` | Where `.lg` project files are saved when creating a new project |
-| **`Translation export location`** | `Next to the project file` | Where **`Export translations`** writes output directories |
-| **`Open the output folder after export`** | Off | Automatically opens the output folder after export succeeds |
+| **`Preceding context entries`** | `0` | Number of preceding source entries attached to each batch translation task (`0` = disabled) |
+| **`Following context entries`** | `0` | Number of following source entries attached to each batch translation task (`0` = disabled) |
+| **`Request timeout`** | `180` | Maximum seconds to wait for a model reply before failing the request |
+| **`Project save location`** | `Choose every time` | Default save rule when promoting an `Untitled` project to a `.lg` file |
+| **`Translation export location`** | `Next to the project file` | Default output folder rule when running **`Export translations`** |
+| **`Open the output folder after export`** | `OFF` | Automatically opens the output folder after a successful export |
+| **`Prompt enhancement`** | `ON` | Strengthens instruction and format adherence via simulated chain-of-thought; turning it off saves a few tokens but noticeably lowers translation quality (moved here from the removed Laboratory page) |
 
 ---
 
-## 📖 Context Entries
+## 📖 Preceding & Following Context Entries
 
-Passes neighboring lines alongside the active batch for better continuity:
+When enabled, neighboring source lines are included as context for batch translation:
 
-- Applied to batch translation tasks
-- Included context lines consume input tokens
-- Ignored when using `SakuraLLM`
-
----
-
-## 🌐 Source & Target Languages
-
-Languages are stored per project:
-
-- Confirmed in **`Project languages`** when creating a project, and remembered for future projects
-- For an existing project, click the language selector in the `AGENT` bottom bar (e.g., `JA->ZH`) when no task is running
+- Applies to batch translation tasks and increases input token usage
+- Has no effect on dedicated translation models (`SakuraLLM`, `Hy-MT3`, `Index-Translate`)
 
 ---
 
 ## 💾 Save Location Options
 
-- **`Project save location`**: `Choose every time` / `Fixed directory` / `Next to source files`
-- **`Translation export location`**: `Choose every time` / `Fixed directory` / `Next to the project file`
+- **`Project save location`**: **`Choose every time`** / **`Fixed directory`** / **`Next to source files`**
+- **`Translation export location`**: **`Choose every time`** / **`Fixed directory`** / **`Next to the project file`**
 
-> 💡 [[CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)] always reads its `--source-language`, `--target-language`, and `--output-dir` flags instead of these GUI defaults
+> 💡 In [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN), languages and output paths come from command-line flags and ignore these GUI defaults.
+
+---
+
+## 🧭 Where to Find Other Common Settings
+
+| Setting | Location |
+| :--- | :--- |
+| **Project `Source language` & `Target language`** | Stored per project; change from the language button in the `AGENT` composer bar (locked while a task is running) |
+| **App interface language** (`中文`, `日本語`, `한국어`, `English`, `Deutsch`, `Português`, `Tiếng Việt`) | Language menu at the bottom of the left sidebar |
+| **Theme, font & font size** (Follow system / Light / Dark, `LGBase` / System font, three font sizes) | **`Appearance`** menu at the bottom of the left sidebar |
+| **`MTool optimizer`** | Bottom of the **`Quality`** menu inside a project workspace; see [MTool Optimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizerEN) |

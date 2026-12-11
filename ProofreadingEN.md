@@ -1,55 +1,53 @@
 ## 🔎 What It Is
 
-The `Proofreading` page lists every text item of the project in a table, so that you can check and edit translations.
+**`Proofreading`** lives under **`Workbench`** in the project workspace (with a live translation progress pill next to the menu item). It lists every text item in a table for targeted inspection and manual edits.
 
-> 💡 For many changes, AGENT is easier: `Help me review and correct the translation`. The proofreading page is best for spot checks and small manual edits
+> 💡 For large-scale fixes or clearing warnings in bulk, ask `AGENT` instead (`Help me review and correct the translation`). Use `Proofreading` for spot checks and fine-grained edits.
+
+---
 
 ## ⚠️ Automatic Checks
 
-After translation, the app checks each translation automatically and marks problems with warnings:
+After translation, the app checks every line automatically and flags potential issues:
 
 | Warning | Meaning |
-|:---|:---|
-| `Foreign Character Residue` | The translation still has characters of the source language |
-| `Text Preserve Failed` | Code that must stay unchanged was changed. See [[Text Preserve](https://github.com/neavo/LinguaGacha/wiki/TextPreserveEN)] |
-| `Glossary Not Applied` | The glossary translation was not used. See [[Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN)] |
-| `High Similarity` | The translation is too similar to the source and is possibly not translated |
-| `Punctuation Structure Mismatch` | The punctuation does not match the source |
-| `Line Count Mismatch` | The number of lines does not match the source |
+| :--- | :--- |
+| **`Foreign Character Residue`** | Source-language characters remain in the translation |
+| **`Text Preserve Failed`** | Protected control codes or placeholders were altered; see [Text Preserve](https://github.com/neavo/LinguaGacha/wiki/TextPreserveEN) |
+| **`Glossary Not Applied`** | A matching glossary term was not used; see [Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN) |
+| **`High Similarity`** | The translation looks too close to the source and may be untranslated |
+| **`Punctuation Structure Mismatch`** | Punctuation structure does not match the source |
+| **`Line Count Mismatch`** | Line count differs from the source |
 
-- If warnings remain when you export translations, the app reminds you to let AGENT review first
+- If warnings remain when you run **`Export translations`**, the app recommends letting `AGENT` review them first.
 
-## 🧭 Find the Items You Want
+---
+
+## 🧭 Filter & Search
 
 | Tool | Use |
-|:---|:---|
-| `Files` | Show only some files |
-| `Filter` | Filter by translation status, warning type, or glossary terms that are not applied |
-| Search box | Supports `Regex` mode. You can select the search scope |
+| :--- | :--- |
+| **`Files`** | Use the file tree to limit the view to selected files |
+| **`Filter`** | Filter by translation status, warning type, or specific **`Unapplied glossary terms`** |
+| Search & Replace bar | Choose scope (All / Source / Translation), toggle **`Regex`**, and run **`Replace`** or **`Replace all`** |
 
-Translation statuses are in three groups:
+Translation statuses are organized into three groups:
 
-| Group | Includes |
-|:---|:---|
-| `Translated` | Items that are translated |
-| `Not Complete` | Items that are not translated yet or that failed |
-| `Not Required` | `Excluded`, `Rule Skipped`, `Non-target language`, `Duplicate Text` |
+| Group | Included Statuses |
+| :--- | :--- |
+| **`Translated`** | Completed items (filterable by `No warnings` or specific warnings) |
+| **`Not Complete`** | Untranslated items |
+| **`Not Required`** | `Excluded`, `Rule Skipped`, `Non-target language` |
 
-## ✏️ Edit Translations
+---
 
-Right-click items. Multiple selection is supported:
+## ✏️ Edit & Batch Actions
 
-| Operation | Purpose |
-|:---|:---|
-| `Edit this item` | Edit the translation. Saving also updates the status |
-| `Retranslate` | Translate again with the current model |
-| `Clear Translation` | Select `Clear and Keep Status` or `Clear and Reset Status` |
-| `Set Translation Status` | Change the status manually, for example to include `Rule Skipped` items in translation |
-| `Context` | Show the source text around the item |
-| `Raw Data` | Show the item as it is in the source file |
+Right-click items (multi-select and drag-select supported) or press `Enter` to open the editor dialog:
 
-- `Replace All`: replace text in all search results
-
-## 📄 PDF Preview
-
-For PDF files, click `Open preview` to check the laid-out translation page by page against the original.
+| Action | Purpose |
+| :--- | :--- |
+| **`Edit`** | Edit translation and speaker name, with live glossary highlighting, jumpable **`Context`** view, and read-only **`Raw Data`** |
+| **`Retranslate`** | Retranslate selected items using the active translation model |
+| **`Clear translation`** | Choose **`Clear and keep status`** or **`Clear and reset status`** |
+| **`Set translation status`** | Manually switch items to `Untranslated`, `Translated`, or `Excluded` (for example, to re-include `Rule Skipped` items) |

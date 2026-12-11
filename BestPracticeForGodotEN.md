@@ -1,63 +1,63 @@
-## 🎯 What You Will Do
+## 🎯 What This Guide Covers
 
-Translate a **`Godot`** game (or an **`ACTION GAME MAKER`** game built on Godot 4) in full sentences and write the translations back into the game folder—no runtime hook required.
+Translate **`Godot`** (including **`ACTION GAME MAKER`** built on Godot 4) games with full sentence context and write translations back directly—no external runtime hook needed.
 
 ---
 
 ## 🧰 Before You Start
 
-- Completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] at least once
-- Work on a clean **copy** of the game folder that has not been patched beforehand
-- Supports `Godot 4` builds (external or embedded `.pck`) and `ACTION GAME MAKER`; `Godot 3` and earlier or encrypted `.pck` archives are not supported
+- Complete the [Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN) at least once
+- Work on a clean backup copy of the game directory (avoid already-patched builds)
+- Supports `Godot 4` exports (external `.pck` or embedded `.exe`) and `ACTION GAME MAKER`; `Godot 3` or earlier and encrypted `.pck` archives are not supported
 
 ---
 
-## 🚀 Steps
+## 🚀 Step-by-Step
 
-### 1. Create a Project
+### 1. Drag the Game In to Start a Project
 
-1. Open `AGENT` and click **`Create project`**
-2. Drag the **game folder or `.exe`** into the dialog (never select `.pck` directly; valid extracted resource folders without `.exe` also work—pick the right directory if multiple carriers exist)
-3. Confirm `Project languages`, choose where to save the `.lg` file, and create the project
+1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag the **game folder or `.exe`** straight into the `AGENT` input box (do not pick a bare `.pck` file; a valid unpacked resource folder without `.exe` also works)
+2. Confirm **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and begin
+3. If the game uses multiple external `.pck` resource packs, confirm their override priority order when prompted
 
-> ⚠️ After confirming the backup warning, `.pck` assets are unpacked into the game folder so the game loads loose resources directly
+> ⚠️ After confirming the backup prompt, `.pck` archives are unpacked into the game directory so the game loads unpacked resources directly. In-game images, CGs, and media are skipped by default unless explicitly requested.
 
-### 2. Translate with AGENT
+### 2. Let AGENT Translate & Review
 
-After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
+The pre-filled workflow runs in order:
 
-| Step | Action | Purpose |
+| Step | Stage | Purpose |
 | :---: | :--- | :--- |
-| ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
-| ② | `Translate the full text` | Loads the `godot` skill automatically and translates full sentences |
-| ③ | `Review the translation` | Checks syntax, placeholders, and formatting issues |
-| ④ | `Export translations` | Automatically exports the translated files once review finishes |
+| 1 | `Extract terminology` | Keeps character, place, and item names consistent (verify main character names and genders after extraction) |
+| 2 | `Translate full text` | Loads the `godot` skill and translates game text with full context |
+| 3 | `Review translation` | Checks missing lines and control code integrity |
+| 4 | `Export translations` | Exports the translated directory automatically after review |
 
-### 3. Apply Exported Translations
+### 3. Write Translations Back to the Game
 
-1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
-2. Open `{project name}_Translated/{game folder name}/`
-3. Copy all contents back into your game folder, overwriting existing files, then launch the game
+1. Export runs automatically at the end of Step 2 (to re-export after manual tweaks, click **`Instructions`** → **`Export translations`** in `AGENT`)
+2. Open `{project name}_Translated/{game folder}/`
+3. Copy all contents back into your game directory, overwriting matching files, then launch the game
 
-### 4. Change Game Font (If Text Shows as Boxes)
+### 4. Change Game Font (If Glyphs Show as Squares)
 
-- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (defaults to the current project game and built-in app font; you can also provide a custom `.ttf` path)
-- **Option 2 (Manual)**: For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf` (use your own `.ttf` for other languages), then apply it under **`Toolbox`** → **`Change game font`**
+- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (uses the built-in app font and current project game by default, or pass a custom `.ttf` path)
+- **Option 2 (Manual)**: For CJK, download [LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip) and extract `LGBaseFont.ttf` (use an appropriate `.ttf` for other languages), then apply it under **`Treasure Box`** → **`Change game font`**
 
 ---
 
 ## 🔧 Troubleshooting & FAQ
 
-Send a screenshot directly to `AGENT` if anything breaks or stays untranslated:
+If you see untranslated UI, broken buttons, or missing glyphs, send a screenshot directly to `AGENT`:
 
 | Issue | What to Tell AGENT |
 | :--- | :--- |
-| Untranslated UI or labels | `This UI text is not translated, here is the screenshot, find it and translate it` |
-| Error or broken button | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
-| Boxes (`□□□`) instead of text | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
+| Missing UI text | `This UI text is untranslated—here is a screenshot, please find and translate it` |
+| Game error or broken option | `The game threw an error—here is a screenshot, please find the line causing it` |
+| Missing glyphs / squares | `Text shows up as squares—here is a screenshot, please check how to fix it` |
 
-Repeat **Step 3** after fixes (and **Step 4** if font changes were affected).
+After fixing, repeat **Step 3** (and **Step 4** if fonts were changed).
 
-- **Not automatically extracted**: `C# / Mono` scripts, GDExtension binaries, plain-text `.tscn` / `.tres`, custom `JSON` / `CSV` files, and image text (`AGENT` can still extract plain-text custom files on request)
-- **Multi-language games**: Only the default working language is translated; switch back to the default language in-game if another locale shows original text
-- **Why did a translated button break?**: Godot scripts sometimes compare button strings literally in code—send a screenshot to `AGENT` so it can locate and fix the exact line
+- **Content outside the native parser**: `C# / Mono` assemblies and GDExtension native libraries are not parsed; plain-text configs or custom `JSON` / `CSV` can be picked up by `AGENT`, while in-game image text requires explicit instruction
+- **Multi-language games**: Only the selected default locale table is translated; switch back to the default language if another locale still shows original text
+- **Why a button stops working after translation**: Some Godot scripts compare literal button labels in code—send a screenshot to `AGENT` to isolate and restore the key string

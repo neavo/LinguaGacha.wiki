@@ -1,10 +1,10 @@
-On first launch, `LinguaGacha` preinstalls **`DeepSeek`** (default model `deepseek-flash`) and selects it as your default **`Main model`**—get running in 4 steps:
+On first launch, `LinguaGacha` already includes **`DeepSeek`** (`deepseek-flash`) selected as the default **`Main model`**. Four steps to start:
 
-1. Create and copy an API key at [platform.deepseek.com](https://platform.deepseek.com) (new accounts need a small credit top-up first)
-2. Open **`Model management`** from the left sidebar, then click **`DeepSeek`** → **`Settings`** under **`My providers`**
-3. Paste your key into **`API key`** (saves automatically on blur; keep all other defaults)
-4. Under **`Models`**, click **`Edit`** → **`Test model`** next to `deepseek-flash` and confirm it succeeds
+1. Go to [platform.deepseek.com](https://platform.deepseek.com), create an API key, and copy it (new accounts need a small top-up)
+2. Open **`Model management`** in the left sidebar, then click **`DeepSeek`** → **`Settings`** under **`My providers`**
+3. Paste the API key into **`API key`** (auto-saves on blur; leave everything else at default)
+4. Under **`Models`**, click **`Edit`** → **`Test model`** on `deepseek-flash` and wait for a passing result
 
-> 💡 **Optional web search**: Under **`Search providers`**, click **`DeepSeek`** → **`Settings`**, paste the same API key, and click **`Test`** so `AGENT` can search the web (**`Search model`** defaults to **`DeepSeek`**).
+> 💡 **Enable web search too (optional)**: **`Search model`** is **`Not set`** by default. Open **`DeepSeek`** → **`Settings`** under **`Search providers`**, paste the same API key, click **`Test`**, and select **`DeepSeek`** in the top **`Search model`** slot so `AGENT` can search the web when needed.
 >
-> 💡 To add other models, split **`Translation model` / `Media model`**, or tune concurrency and advanced settings, see [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN).
+> 💡 To use other providers, add dedicated translation models (`SakuraLLM` / `Hy-MT3` / `Index-Translate`), assign **`Translation model`** / **`Media model`**, or tune advanced settings, see [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN).

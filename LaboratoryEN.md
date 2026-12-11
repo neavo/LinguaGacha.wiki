@@ -1,17 +1,11 @@
-## 🧪 What It Is
+## 📦 Page Moved
 
-`Laboratory` houses three experimental switches designed to improve translation quality and efficiency. All three are **enabled by default** and rarely need adjustment.
+The **`Laboratory`** page has been removed from `LinguaGacha`. Its former options now live in their dedicated locations:
 
-| Toggle | Default | Description |
-| :--- | :---: | :--- |
-| **`Prompt enhancement`** | On | Strengthens instruction following via simulated chain-of-thought reasoning. Disabling saves minimal tokens while noticeably reducing translation quality |
-| **`MTool optimizer`** | On | For fragmented `MTool` `.json` text, translates full sentences instead of isolated phrases, cutting translation time and tokens by up to 40% |
-| **`Skip duplicate source text`** | On | Translates entries with identical source text once per project and reuses the translation across duplicates |
+| Former Option | Current Location / Status | Details |
+| :--- | :--- | :--- |
+| **`Prompt enhancement`** | Moved to **`Function settings`** in the left sidebar (`ON` by default) | [Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN) |
+| **`MTool optimizer`** | Moved to the bottom of **`Quality`** inside each project workspace (per-project toggle, `ON` by default) | [MTool Optimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizerEN) |
+| **`Skip duplicate source text`** | **Removed**—identical source lines are now translated independently in their own context | — |
 
----
-
-## 📌 Notes
-
-- For how **`MTool optimizer`** handles phrase splitting and how to fix misaligned lines, see [[MTool Optimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizerEN)]
-- Turn off **`Skip duplicate source text`** only if identical source lines require context-dependent variations
-- Keeping **`Prompt enhancement`** enabled is strongly recommended for consistent quality
+> 💡 Standalone utilities (**`Translation transfer`** and **`Change game font`**) live under **`Treasure Box`** in the left sidebar.

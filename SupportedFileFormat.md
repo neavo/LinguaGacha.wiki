@@ -1,31 +1,43 @@
 ## 📦 支持输入总览
 
+`LinguaGacha` 的支持范围分为两类：
+
+- **内置直读直写格式**：可直接交由 `AGENT`、`工作台` 批量翻译或 [命令行模式](https://github.com/neavo/LinguaGacha/wiki/CLIMode) 完成导入、翻译与导出
+- **AGENT 专享格式**：需由 `AGENT` 自动解包、视觉/语音识别或封装后再写回交付
+
+### 内置直读直写格式
+
 | 类别 | 支持格式 / 对象 | 导入方式与说明 |
 | :--- | :--- | :--- |
-| **图片与漫画** | 静态光栅图片：`.png` `.jpg` `.jpeg` `.webp` `.bmp` `.avif` 与单帧 `.gif`（支持透明底，不支持多帧动图） | 直接拖入 `AGENT` 输入框（或空工程后拖入），见 [[图片（漫画）最佳实践](https://github.com/neavo/LinguaGacha/wiki/Image)]；产出译文图片与左原右译双语双拼图 |
-| **音频与视频** | 常见音频（含带封面音乐 / ASMR）与视频（动画 / 动态漫画 / 影视等） | 直接拖入 `AGENT` 输入框（或空工程后拖入），见 [[音视频最佳实践](https://github.com/neavo/LinguaGacha/wiki/Media)]；产出译文/双语 `.ass` 及音频双语 `.mp4` |
-| **文档与电子书** | `.txt` `.md` `.pdf` `.epub` | 文本与 `.epub` 可直接创建工程；`.pdf` 建议直接拖入 `AGENT` 输入框，支持双语译文回看与逐页对照预览 |
-| **字幕与歌词** | `.ass` `.ssa` `.lrc` `.srt` `.vtt` | 直接创建工程，保留时间轴与样式 |
-| **结构化文本** | `.json`（`MTool` / `SExtractor` / `VNTextPatch`） | 直接创建工程，支持 KV-JSON 与 Message-JSON |
-| **原生游戏引擎** | `Godot`（含 `ACTION GAME MAKER`）、`RenPy`、 `Tyrano`、`WOLFRPG`、`RPGMAKER MV/MZ`、`RPGMAKER XP/VX/VX Ace` | 直接拖入游戏目录（部分支持 `.exe`），由原生解析器直读直写；具体步骤见 [[Godot](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot)] · [[RenPy](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] · [[Tyrano](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano)] · [[WOLFRPG](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG)] · [[RPGMAKER](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker)] |
-| **其他未直接列出的文件** | 其他格式脚本、资源表等 | 空工程后拖入 `AGENT` 工作区，由 AGENT 判断提取方案 |
+| **文档与电子书** | `.txt` `.md` `.epub` | 拖入 `AGENT` 或通过 `工作台` → `文件` 导入；`.epub` 保留章节结构与图文排版 |
+| **字幕与歌词** | `.ass` `.ssa` `.srt` `.vtt` `.lrc` | 保留时间轴与字幕样式，导出单语与双语字幕 |
+| **结构化 JSON** | `.json`（`MTool` / `SExtractor` / `VNTextPatch`） | 自动识别 KV-JSON 与 Message-JSON |
+| **原生游戏引擎** | `Godot`（含 `ACTION GAME MAKER`）、`RenPy`（完整游戏目录）、`Tyrano`（`TyranoScript` / `TyranoBuilder`）、`WOLFRPG`、`RPGMAKER`（`XP` / `VX` / `VX Ace` / `MV` / `MZ`） | 直接拖入游戏目录（部分支持 `.exe`）；详见首页对应引擎最佳实践：[Godot](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForGodot) · [RenPy](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy) · [Tyrano](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForTyrano) · [WOLFRPG](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForWOLFRPG) · [RPGMAKER](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRPGMaker) |
+
+### AGENT 专享格式（拖入 `AGENT` 输入框）
+
+| 类别 | 支持格式 / 对象 | 说明与交付 |
+| :--- | :--- | :--- |
+| **图片与漫画** | 静态光栅图：`.png` `.jpg` `.jpeg` `.webp` `.bmp` `.avif` 与单帧 `.gif`（支持透明底，不支持多帧动图） | 自动扫描、消字、对框排版与整页视觉 QA；交付单语译图与左原右译双拼图，见 [漫画和图片最佳实践](https://github.com/neavo/LinguaGacha/wiki/Image) |
+| **音频与视频** | 常见音频（含带封面音频 / ASMR）与视频（动画 / 动态漫画 / 影视等） | 本地纯 CPU 12 语种语音识别 + 视频画面文字定位；交付单/双语 `.ass`，纯音频额外生成双语可视化 `.mp4`，见 [音视频最佳实践](https://github.com/neavo/LinguaGacha/wiki/Media) |
+| **文档与翻译表** | `.pdf`、`.xlsx`（含 WOLF RPG 导出表）、`Translator++`（`.trans` / `.tpp`）、独立 `.rpy` 脚本或 `game/tl/<lang>/` 目录 | `.pdf` 由 `AGENT` 看图结合版面排版输出译稿 PDF（推荐视觉能力较强的 **`主控模型`**）；`.xlsx` 保留原表结构样式；`Translator++` 与独立 `.rpy` 精确写回原结构 |
+| **非内置游戏引擎** | `Unity`（含 `Naninovel`）、`吉里吉里`（`Kirikiri` / `KAG` / `TJS`）、`RPG Developer Bakin`、`SRPG Studio`、`LiveMaker`、`Escude`、`RealLive` | 先备份干净的游戏副本，直接把完整游戏目录拖入 `AGENT` 即可自动解包、翻译与回写（如 `LiveMaker` 等引擎导出附带跨代码页兼容补丁，按 `AGENT` 交付说明一同放入游戏目录即可） |
+| **其他自定义格式** | 未列出的脚本、资源表或混合数据文件 | 拖入 `AGENT` 输入框，由 `AGENT` 自主调查结构并决定提取与写回方案 |
 
 ---
 
-## ⚠️ 已淘汰格式（建议改用新流程）
+## 📌 使用范围与交付规则
 
-以下格式出于历史兼容仍可识别，但不再推荐新建工程使用：
-
-| 旧格式 | 原用途 | 推荐替代方案 |
-| :--- | :--- | :--- |
-| `.rpy`（零散脚本） | 旧版 RenPy 单文件导入 | 请直接拖入 **RenPy 游戏目录或 `.exe`**，见 [[RenPy 指南](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)] |
+- **游戏内图片与音视频默认不翻译**：处理游戏工程时，游戏目录或封包内的图片、CG、UI 贴图、语音与过场视频默认保留原文件；仅当你在对话中明确指定具体文件或目录时，`AGENT` 才会另行处理
+- **双语对照目录按需创建**：仅当本次导出实际包含双语交付物时才会创建 `{工程名}_译文_双语对照`（如读物/小说类 `.txt`、`.epub`、字幕与歌词、漫画双拼图、音视频双语字幕/成片）；游戏文件、游戏随附说明 `.txt`（如 `README` / 更新日志）、`.md`、`.json`、`.pdf`、`.xlsx`、`Translator++` 等单语成果不会生成空的双语目录
+- **RenPy 完整目录与独立 `.rpy`**：翻译整部 RenPy 游戏仍推荐直接拖入完整游戏目录或 `.exe`；若是单个 `.rpy` 脚本或已有 `game/tl/<lang>/` 翻译目录，也可直接拖入 `AGENT` 处理，详见 [RenPy 最佳实践](https://github.com/neavo/LinguaGacha/wiki/BestPracticeForRenPy)
 
 ---
 
 ## 📝 常见文本与 JSON 格式示例
 
 <details>
-<summary>字幕：.srt / .vtt / .ass / .lrc</summary>
+<summary>字幕与歌词：.srt / .vtt / .ass / .ssa / .lrc</summary>
 
 ```srt
 1
@@ -36,11 +48,11 @@ Hello world
 </details>
 
 <details>
-<summary>电子书与文档：.txt / .md / .epub / .pdf</summary>
+<summary>文档与电子书：.txt / .md / .epub / .pdf</summary>
 
-- `.txt`、`.md` 按段落与换行保留原始排版结构
+- `.txt`、`.md` 按段落与换行保留原始排版结构；仅小说、电子书、文章等独立读物 `.txt` 在 `AGENT` 导出时交付双语对照
 - `.epub` 自动识别章节目录与正文 HTML 写回，保留图文排版
-- `.pdf` 交由 `AGENT` 解析版面，可在 [[校对与预览](https://github.com/neavo/LinguaGacha/wiki/Proofreading)] 中点击 **`打开预览`** 逐页对照
+- `.pdf` 交由 `AGENT` 结合页面图像排版翻译，输出还原原页或重排后的单语译稿 PDF
 
 </details>
 

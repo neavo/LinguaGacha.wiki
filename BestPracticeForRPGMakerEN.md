@@ -1,63 +1,64 @@
-## 🎯 What You Will Do
+## 🎯 What This Guide Covers
 
-Translate an **`RPGMAKER`** game (`XP`, `VX`, `VX Ace`, `MV`, or `MZ`) in full sentences and write the translations back into the game folder—no runtime hook required.
+Translate **`RPGMAKER`** (`XP`, `VX`, `VX Ace`, `MV`, `MZ`) games with full sentence context and write translations back directly—no external runtime hook needed.
 
 ---
 
 ## 🧰 Before You Start
 
-- Completed the [[Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN)] at least once
-- Work on a clean **copy** of the game folder (not patched or injected with `MTool`)
-- Standard encrypted or packed builds are supported; avoid mixing legacy `MTool` or `.trans` workflows with native projects
+- Complete the [Basic Tutorial](https://github.com/neavo/LinguaGacha/wiki/BasicTutorialEN) at least once
+- Work on a clean backup copy of the game directory (avoid games modified by `MTool` or prior patches)
+- Standard encrypted or packed game folders are supported; do not mix with fragmented `MTool` exports
 
 ---
 
-## 🚀 Steps
+## 🚀 Step-by-Step
 
-### 1. Create a Project
+### 1. Drag the Game In to Start a Project
 
-1. Open `AGENT` and click **`Create project`**
-2. Drag the right input depending on the engine version:
-   - **`MV` / `MZ`**: Drag the **game folder or `.exe`** (if multiple EVB-packed `.exe` files exist in the folder, **drag the exact `.exe` you run**)
-   - **`XP` / `VX` / `VX Ace`**: Drag the **game folder** containing `Game.ini` and the RGSS archive (never select `.rgssad` or `.ini` alone; resolve duplicate archives if prompted)
-3. Confirm `Project languages`, choose where to save the `.lg` file, and create the project
+1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag the game entry into the `AGENT` input box based on engine version:
+   - **`MV` / `MZ`**: Drag the **game folder or `.exe`** (if multiple EVB-packed `.exe` files exist, **drag the exact `.exe` you actually launch**)
+   - **`XP` / `VX` / `VX Ace`**: Drag the **game folder** containing `Game.ini` and the RGSS archive (do not select individual archive/config files; resolve conflicting archives first)
+2. Confirm **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and begin
 
-### 2. Translate with AGENT
+> 💡 In-game images and media are skipped by default; specify exact targets in chat if you want them translated.
 
-After creation, `AGENT` pre-fills these four standard steps—press Enter to run them:
+### 2. Let AGENT Translate & Review
 
-| Step | Action | Purpose |
+The pre-filled workflow runs in order:
+
+| Step | Stage | Purpose |
 | :---: | :--- | :--- |
-| ① | `Extract terminology` | Keeps character, place, and item names consistent (verify character names and genders right after extraction) |
-| ② | `Translate the full text` | Loads the `rpgmaker` skill automatically and translates full sentences |
-| ③ | `Review the translation` | Checks control codes, escape sequences, and script safety |
-| ④ | `Export translations` | Automatically exports the translated files once review finishes |
+| 1 | `Extract terminology` | Keeps character, place, and item names consistent (verify main character names and genders after extraction) |
+| 2 | `Translate full text` | Loads the `rpgmaker` skill and translates game text with full context |
+| 3 | `Review translation` | Checks control codes, escape sequences, and plugin parameters |
+| 4 | `Export translations` | Exports the translated directory automatically after review |
 
-### 3. Apply Exported Translations
+### 3. Write Translations Back to the Game
 
-1. The workflow above exports automatically (to re-export after later edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
-2. Open `{project name}_Translated/{game folder name}/`
-3. Copy all contents back into your game folder, overwriting existing files, then launch the game
+1. Export runs automatically at the end of Step 2 (to re-export after edits, click **`Instructions`** → **`Export translations`** in `AGENT`)
+2. Open `{project name}_Translated/{game folder}/`
+3. Copy all contents back into your game directory, overwriting matching files, then launch the game
 
 ### 4. Change Game Font (`MV / MZ` Only)
 
-> 💡 Built-in font changing supports **`MV / MZ`** games only; for `XP / VX / VX Ace`, inspect `Game.ini` and system-installed fonts
+> 💡 Built-in font replacement supports `MV` and `MZ` only; for `XP / VX / VX Ace`, check `Game.ini` and system font settings.
 
-- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (defaults to the current project game and built-in app font; you can also specify a `.ttf` path)
-- **Option 2 (Manual)**: For Chinese, download [[LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip)] and extract `LGBaseFont.ttf` (use your own `.ttf` for other languages), then apply it under **`Toolbox`** → **`Change game font`**
+- **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (uses the built-in app font and current project game by default, or pass a custom `.ttf` path)
+- **Option 2 (Manual)**: For CJK, download [LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip) and extract `LGBaseFont.ttf` (use an appropriate `.ttf` for other languages), then apply it under **`Treasure Box`** → **`Change game font`**
 
 ---
 
 ## 🔧 Troubleshooting & FAQ
 
-Send a screenshot directly to `AGENT` whenever something looks wrong in-game:
+If you see untranslated UI, script errors, or missing glyphs, send a screenshot directly to `AGENT`:
 
 | Issue | What to Tell AGENT |
 | :--- | :--- |
-| Untranslated UI or menu | `This UI text is not translated, here is the screenshot, find it and translate it` |
-| In-game script error | `The game shows an error, here is the screenshot, help me find the translations that cause it` |
-| Boxes (`□□□`) instead of text | `The text in the game shows as boxes, here is the screenshot, how do I fix it` |
+| Missing UI or menu text | `This UI text is untranslated—here is a screenshot, please find and translate it` |
+| Game script error | `The game threw an error—here is a screenshot, please find the line causing it` |
+| Missing glyphs / squares | `Text shows up as squares—here is a screenshot, please check how to fix it` |
 
-Repeat **Step 3** after fixes (and **Step 4** for `MV / MZ` if needed).
+After fixing, repeat **Step 3** (and **Step 4** for `MV / MZ` if fonts changed).
 
-- **Still using Translator++ `.trans` files?**: Legacy `.trans` imports remain supported for existing projects, but dragging the clean game folder for native extraction gives much higher translation quality
+- **About `Translator++` (`.trans` / `.tpp`) files**: Handled via a dedicated `AGENT` skill (just drag them into `AGENT`), though the native folder workflow above is still strongly recommended for better full-sentence context and stability
