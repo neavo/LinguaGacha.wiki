@@ -31,15 +31,15 @@ Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only f
 2. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag your audio or video files (or folder) straight into the `AGENT` input box
 3. Verify **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and launch the workflow
 
-> 💡 **12-Language Speech Recognition**: Local speech recognition supports **Chinese (`ZH`), English (`EN`), Japanese (`JA`), Korean (`KO`), Arabic (`AR`), German (`DE`), French (`FR`), Polish (`PL`), Spanish (`ES`), Italian (`IT`), Portuguese (`PT`), Vietnamese (`VI`)**, plus **`ALL` auto-detection**.
+> 💡 **12-Language Local Speech Recognition**: Supports **Chinese (`ZH`), English (`EN`), Japanese (`JA`), Korean (`KO`), Arabic (`AR`), German (`DE`), French (`FR`), Polish (`PL`), Spanish (`ES`), Italian (`IT`), Portuguese (`PT`), Vietnamese (`VI`)**, plus **`ALL` auto-detection**.
 
 ### 2. Environment & Device Setup (Automatic, No CUDA Required)
 
-- On the first media run, `AGENT` installs local dependencies and downloads roughly **`500 MB`** of speech and text recognition models (OCR models are shared with image tasks; resumable and reused across future projects)
+- On the first media run, `AGENT` prepares local dependencies and downloads roughly **`500 MB`** of speech and text recognition models (text models are shared with image tasks; resumable and reused across future projects)
 - **Hardware requirements**:
   - **No CUDA needed**: Works without NVIDIA-only drivers
   - **Audio-only**: Runs efficiently on multi-core CPU—no dedicated GPU required
-  - **Video**: Dialogue recognition runs on multi-core CPU while on-screen text detection automatically uses GPU acceleration when available (falling back to CPU otherwise), allowing both to run in parallel
+  - **Video**: Dialogue recognition runs on multi-core CPU while on-screen text detection uses GPU acceleration when available (falling back to CPU otherwise), running in parallel
 
 ### 3. Embedded Subtitles & Audio Tracks
 
@@ -48,10 +48,11 @@ Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only f
 
 ### 4. Re-Checking Difficult Segments (Optional)
 
-When local speech recognition runs into singing, shouting, overlapping voices, or heavy noise, `AGENT` lists the exact time ranges and estimated requests and **always asks for confirmation** before calling a media model. Declined ranges can stay as-is or remain flagged for review.
+When local speech recognition runs into singing, shouting, overlapping voices, or heavy noise, `AGENT` lists the exact time ranges and estimated requests and **always asks for confirmation** before calling a media model. Declined ranges can stay as-is while the rest of the workflow continues.
 
-- Local recognition and translation work without a dedicated media model; to enable multimodal re-checks, assign **`gemini`**, **`doubao-seed-lite`**, or **`Antigravity`** (local CLI, which natively supports audio/video input) under **`Media model`** in [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN) or `AGENT` **`Submodels`**
-- Most standard text models cannot inspect raw audio/video—leave **`Media model`** on **`Follow main model`** if you do not need re-checks
+- **Model choice**: Local recognition and translation work without configuring a dedicated media model. To enable re-checks, assign the **`Google Gemini` series** (or local CLI **`Antigravity`**, which supports audio/video input) under **`Media model`** in [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN) or `AGENT` **`Submodels`**. Most standard text models do not support audio/video input—leave **`Media model`** on **`Follow main model`** if you do not need re-checks
+- **Automatic timing alignment**: Re-checked dialogue is automatically aligned against actual speech timing, reducing timestamp drift from multimodal model output
+- **Automatic audio fallback for videos**: If a model channel rejects video input during a video re-check, `AGENT` automatically retries the same confirmed segments using audio only, with no second prompt needed
 
 ### 5. Export Deliverables
 

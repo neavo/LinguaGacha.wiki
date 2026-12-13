@@ -3,7 +3,7 @@
 Formats supported by `LinguaGacha` fall into two categories:
 
 - **Built-in direct formats**: Can be imported, translated, and exported via `AGENT`, direct `Workbench` batch translation, or [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN)
-- **AGENT-handled formats**: Unpacked, recognized, or packaged and written back automatically through `AGENT`
+- **AGENT-handled formats**: Unpacked, recognized visually or by speech, and written back automatically through `AGENT`
 
 ### Built-In Direct Formats
 
@@ -18,11 +18,11 @@ Formats supported by `LinguaGacha` fall into two categories:
 
 | Category | Formats / Targets | Notes & Deliverables |
 | :--- | :--- | :--- |
-| **Images & Comics** | Static raster images: `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.avif`, and single-frame `.gif` (transparency supported; animated images excluded) | Automated scanning, lettering removal, bubble-fitted typesetting, and full-page visual QA; delivers translated images and side-by-side bilingual renders. See [Manga & Image Best Practices](https://github.com/neavo/LinguaGacha/wiki/ImageEN) |
-| **Audio & Video** | Common audio (incl. cover art / ASMR) and video (anime, dynamic comics, movies, etc.) | Local CPU 12-language ASR + on-screen text detection; delivers translated/bilingual `.ass`, plus a burned-in bilingual `.mp4` for audio-only files. See [Audio & Video Best Practices](https://github.com/neavo/LinguaGacha/wiki/MediaEN) |
+| **Images & Comics** | Static images: `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.avif`, and single-frame `.gif` (transparency supported; animated images excluded) | Automated scanning, lettering removal, bubble-fitted typesetting, and full-page visual review; delivers translated images and side-by-side bilingual renders. See [Manga & Image Best Practices](https://github.com/neavo/LinguaGacha/wiki/ImageEN) |
+| **Audio & Video** | Common audio (incl. cover art / ASMR) and video (anime, dynamic comics, movies, etc.) | Local 12-language speech recognition + on-screen text recognition (no CUDA required); delivers translated/bilingual `.ass`, plus a burned-in bilingual `.mp4` for audio-only files. See [Audio & Video Best Practices](https://github.com/neavo/LinguaGacha/wiki/MediaEN) |
 | **Documents & Tables** | `.pdf`, `.xlsx` (incl. WOLF RPG exports), `Translator++` (`.trans` / `.tpp`), standalone `.rpy` scripts or `game/tl/<lang>/` folders | `.pdf` is translated visually in page batches and exported as a laid-out PDF (a strong vision **`Main model`** is recommended); `.xlsx` preserves workbook layout and styling; `Translator++` and standalone `.rpy` write back accurately |
-| **Additional Game Engines** | `Unity` (incl. `Naninovel`), `Kirikiri` (`KAG` / `TJS`), `RPG Developer Bakin`, `SRPG Studio`, `LiveMaker`, `Escude`, `RealLive` | Back up a clean game copy first and drag the full game folder into `AGENT` for unpacking, translation, and writeback (if an engine such as `LiveMaker` includes a compatibility patch in the export, copy it alongside the game executable as instructed) |
-| **Other Custom Formats** | Unlisted scripts, data tables, or mixed assets | Drag into `AGENT` so it can inspect the structure and build an extraction/writeback plan |
+| **Additional Game Engines** | `Unity` (incl. `Naninovel`), `Kirikiri` (`KAG` / `TJS`), `RPG Developer Bakin`, `SRPG Studio`, `LiveMaker`, `Escude`, `RealLive`, `YU-RIS`, `Selene`, `Artemis`, `Bruns` | Back up a clean game copy first and drag the full game folder into `AGENT` for unpacking, translation, and writeback; some engines include an incremental patch archive or compatibility patch in the export—place it into the game directory as instructed by `AGENT` |
+| **Other Custom Formats** | Unlisted scripts, data tables, or mixed assets | Drag into `AGENT` so it can inspect the structure and build an extraction and writeback plan |
 
 ---
 

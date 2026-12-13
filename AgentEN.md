@@ -26,7 +26,7 @@ The toolbar directly below the input box brings together everyday controls (left
 | :--- | :--- | :--- |
 | **`Main model`** | Task planning, tool calls, review, and chat (strong vision models recommended for comics, PDFs, or screenshot troubleshooting) | Required |
 | **`Translation model`** | Bulk text translation (invoked by the main model when appropriate) | **`Follow main model`** |
-| **`Media model`** | Optional re-checks on difficult audio/video segments (`gemini`, `doubao-seed-lite`, or `Antigravity` recommended) | **`Follow main model`** |
+| **`Media model`** | Optional re-checks on difficult audio/video segments (**`Google Gemini` series** recommended; see [Audio & Video Best Practices](https://github.com/neavo/LinguaGacha/wiki/MediaEN)) | **`Follow main model`** |
 | **`Search model`** | Web lookups for task context (configure a valid key and select a provider in [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN) first) | **`Not set`** |
 
 - **Per-project main model once chat begins**: Projects with no chat history follow the global default main model. Once a conversation starts, that project saves its own main model and thinking level—switching them in that project affects **only that project**, without altering the global default or other projects.
@@ -65,7 +65,7 @@ Drag local files or folders straight into the chat view to reference them, or ty
 
 ## 🐾 Pixel Mascot & Background Alerts
 
-- **Pixel mascot (Lingua-chan)**: Sits along the bottom of the chat view, reflecting idle, thinking, batch translation, waiting, and error states. She strolls and hops across status cards and reacts to clicks or drags. When **`Search model`** is unset or **`Media model`** still follows the main model, she shows gentle speech-bubble tips that jump straight to settings.
+- **Pixel mascot (Lingua-chan)**: Sits along the bottom of the chat view, using varied pixel animations to reflect idle, working, waiting, and error states while staying in sync across projects. She strolls and hops across status cards and reacts to clicks or drags. When **`Search model`** is unset or **`Media model`** still follows the main model, she shows gentle speech-bubble tips that jump straight to settings.
 - **Minimize to tray & alerts**: On Windows and macOS, closing the window lets you **`Minimize`** to the system tray so background projects keep running. Whenever any open project needs confirmation, finishes, or errors while unfocused or hidden, desktop notifications and an alert sound fire automatically.
 
 ---

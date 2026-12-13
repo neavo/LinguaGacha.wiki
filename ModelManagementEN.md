@@ -7,7 +7,7 @@
 | Group | Usable As | Included Providers & Management |
 | :--- | :--- | :--- |
 | **`Preset providers`** | `Main model` · `Translation model` · `Media model` | Built-in specialized integrations: `ChatGPT` (account sign-in) and `Antigravity` (local CLI); fixed entries that cannot be added or deleted, only **`Reset`** |
-| **`My providers`** | `Main model` · `Translation model` · `Media model` | General-purpose API key providers and dedicated translation models. Preinstalls `OpenAI`, `Anthropic`, `Google`, and `DeepSeek` on first launch; click **`Add`** to create entries from built-in templates (major providers, aggregators, dedicated translation models `SakuraLLM` / `Hy-MT3` / `Index-Translate`, or **`Custom Provider`**), and **`Duplicate`** or **`Delete`** as needed (at least 1 must remain) |
+| **`My providers`** | `Main model` · `Translation model` · `Media model` | General-purpose API key providers and dedicated translation models. Preinstalls `OpenAI`, `Anthropic`, `Google`, and `DeepSeek` on first launch; click **`Add`** to add entries from built-in templates (major providers, aggregators, dedicated translation models `SakuraLLM` / `Hy-MT3` / `Index-Translate`, or **`Custom Provider`**), and **`Duplicate`** or **`Delete`** as needed (at least 1 must remain) |
 | **`Search providers`** | `Search model` | Built-in web search services: `DeepSeek`, `Exa`, `Tavily`, `Firecrawl`, and `AnySearch`; requires only a single-line **`API key`**, with **`Test`** and **`Reset`** |
 
 ---
@@ -39,8 +39,9 @@ Uses your ChatGPT account directly without an API URL or API key:
 Connects to the local `Antigravity CLI` (via ACP) with no API URL or API key required, and **natively supports audio/video multimodal input**:
 
 1. If no local connection is detected, click **`Antigravity`** → **`Click to configure`** under **`Preset providers`**, install `Antigravity CLI`, and sign in
-2. Restart `LinguaGacha` to activate the provider, then open **`Settings`** to manage models (supports **`Select from list`**); a risk confirmation notice appears on first use
-3. Connection settings, concurrency limits, output caps, context capacity, sampling parameters, and custom request overrides are managed automatically by the local CLI and app and cannot be edited manually
+2. Restart `LinguaGacha` to activate the provider, then open **`Settings`** to manage models (supports **`Select from list`**)
+3. Whenever you switch any usage slot from another provider (or an empty/follow state) into `Antigravity`, a cancelable risk confirmation dialog appears—use with caution, especially when assigning it as the high-concurrency **`Translation model`**
+4. Connection, concurrency, and advanced settings are managed automatically by the local CLI; you only need to manage the model list
 
 ### Dedicated Translation Models (`SakuraLLM` 2.0 / `Hy-MT3` / `Index-Translate`)
 
@@ -102,10 +103,10 @@ Each model row displays a `Thinking level · Speed level · Concurrent limit · 
 | Setting | Description |
 | :--- | :--- |
 | **`Batch translation chunk size`** | Target source text length per batch translation task, in tokens (default `768`; `384` for dedicated translation models; `0` = one item per request) |
-| **`Batch request output limit`** | Caps single-request output to stop runaway degeneration from blocking batch queues, in tokens (`0` = automatic; `1024` for dedicated translation models; API key providers only) |
+| **`Batch request output limit`** | Caps single-request output to stop runaway degeneration from blocking batch queues, in tokens (`0` = automatic; `1024` for dedicated translation models; editable under **`My providers`** only) |
 | **`Model context window`** / **`Model maximum output length`** | Intrinsic model capacities used for `AGENT` context budgeting and auto-compaction, in tokens (`0` = automatic); keep `0` unless needed, as invalid values can cause request errors |
-| **`top_p`** / **`temperature`** | Disabled by default; avoid enabling unless specifically tuning, as bad values can break output or cause errors (API key providers only) |
-| **`Custom request headers`** / **`Custom request body`** | Optional JSON object overrides; `ChatGPT` blocks overriding reserved auth headers, and `Antigravity` cannot edit these fields |
+| **`top_p`** / **`temperature`** | Disabled by default; avoid enabling unless specifically tuning, as bad values can break output or cause errors (editable under **`My providers`** only) |
+| **`Custom request headers`** / **`Custom request body`** | Optional JSON object overrides; `ChatGPT` blocks overriding authentication headers, and `Antigravity` cannot edit these fields |
 
 ---
 
@@ -117,7 +118,7 @@ Each model row displays a `Thinking level · Speed level · Concurrent limit · 
 | :--- | :--- | :--- |
 | **`Main model`** | Handles planning, tool calls, review, and chat; use a strong vision model for images, comics, PDFs, or screenshot troubleshooting | Required (defaults to `deepseek-flash` under `DeepSeek`) |
 | **`Translation model`** | Runs batch translation (invoked by the main model when appropriate, and also used by direct Workbench translation and CLI); ideal for fast, low-cost, or dedicated translation models | **`Follow main model`** |
-| **`Media model`** | Handles audio and video recognition/re-checks (invoked by the main model when appropriate); most models lack media input—try `gemini`, `doubao-seed-lite`, or `Antigravity` | **`Follow main model`** |
+| **`Media model`** | Handles optional re-checks for audio and video (invoked by the main model when appropriate); most models lack audio/video input—we recommend the **`Google Gemini` series** (or `Antigravity` with media input support) | **`Follow main model`** |
 | **`Search model`** | Runs web searches (invoked by the main model when appropriate); web search is exposed to `AGENT` only when a provider with a valid key is selected | **`Not set`** |
 
 ### Assigning, Per-Project Binding & Sorting

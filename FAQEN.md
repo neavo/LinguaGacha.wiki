@@ -1,16 +1,16 @@
 ## ❓ Can I translate without `AGENT`
 
-For built-in direct-read/direct-write formats, you can run batch translation from the desktop `Workbench` or via CLI without invoking `AGENT`.
+Yes. For built-in direct formats, you can run batch translation from the desktop `Workbench` or via CLI without invoking `AGENT`.
 
 ### Method 1: Direct Batch Translation in Desktop App
 
 1. Configure and test a model under **`Model management`** in the sidebar
-2. Use the startup **`Untitled`** project (or click **`Create project`** next to **`Projects`** in the sidebar), and confirm **`Source language`** and **`Target language`**
+2. Use the startup **`Untitled`** project (or click **`Create project`** in the sidebar), and verify **`Source language`** and **`Target language`**
 3. Open **`Workbench`** → **`Files`** in the project, then click **`Add`** or drag the target files/game directory into the list (the untitled project is automatically saved as a formal `.lg` file on import)
-4. Click **`Translation`** in the toolbar, select a translation model from the menu, click **`Start translation`**, and choose **`Translate directly`** in the dialog
+4. Click **`Translation`** in the toolbar, select a translation model, click **`Start translation`**, and choose **`Translate directly`** in the dialog
 5. Once finished, click **`Export translations`** in the toolbar to generate the output
 
-> 💡 To manage terminology, replacement rules, text preservation, custom style, or **`MTool optimizer`**, configure rules under **`Quality`**; afterward, review and edit entries manually under **`Workbench`** → **`Proofreading`**.
+> 💡 To use terminology, replacement rules, text preservation, custom prompts, or **`MTool optimizer`**, configure rules under **`Quality`**; afterward, review and edit entries manually under **`Workbench`** → **`Proofreading`**.
 
 ### Method 2: CLI Mode
 
@@ -20,34 +20,28 @@ Suitable for batch scripts, automation, and headless environments. Run `cli.exe 
 
 | Category | Formats | Notes |
 | :--- | :--- | :--- |
-| **Supported directly** | `.txt`, `.md`, `.epub`, subtitles/lyrics (`.srt`, `.vtt`, `.ass`, `.ssa`, `.lrc`), structured `.json`, native game engines (`Godot` / full `RenPy` game / `Tyrano` / `WOLFRPG` / `RPGMAKER`) | Can be imported, translated, and exported entirely without `AGENT`; see [Supported File Formats](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN) |
-| **Requires `AGENT`** | Images/comics, audio/video, `.pdf`, `.xlsx`, `Translator++` (`.trans` / `.tpp`), standalone `.rpy`, `Unity` / `Kirikiri` / `Bakin` / `SRPG Studio` / `LiveMaker` / `Escude` / `RealLive`, and other assets requiring extraction or writeback | `Translate directly` is unavailable when these assets are present, and direct export skips them |
+| **Supported directly** | `.txt`, `.md`, `.epub`, subtitles/lyrics (`.srt`, `.vtt`, `.ass`, `.ssa`, `.lrc`), structured `.json`, native game engines (`Godot` / full `RenPy` game / `Tyrano` / `WOLFRPG` / `RPGMAKER`) | Can be imported, translated, and exported entirely without `AGENT`; see [File Format Support](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN) |
+| **Requires `AGENT`** | Images/comics, audio/video, `.pdf`, `.xlsx`, `Translator++` (`.trans` / `.tpp`), standalone `.rpy`, non-built-in game engines (such as `Unity`, `Kirikiri`, `YU-RIS`, etc.—see [File Format Support](https://github.com/neavo/LinguaGacha/wiki/SupportedFileFormatEN) for the full list), and other assets requiring unpacking or writeback | `Translate directly` is unavailable when these assets are present, and direct export skips them |
 
-- Direct batch translation performs plain batch translation without automatic glossary extraction, automatic proofreading, or complex layout/script fixes; for higher quality or complex formats, `AGENT` is still recommended
-
-<br>
-<br>
+- Direct batch translation performs plain batch translation without automatic glossary extraction, automatic proofreading, or complex layout/script fixes; for higher quality or complex formats, `AGENT` is still recommended.
 
 ---
 
-<br>
-<br>
-
 ## ❓ Can I keep existing translations after a game or file update
 
-After a game or work updates, choose an update method to keep existing translations and translate only new or changed entries:
+Yes. When a game or work updates, choose an update method to carry over completed translations and translate only new or changed entries:
 
 | Method | Best for | Behavior |
 | :--- | :--- | :--- |
-| Use `AGENT` (Recommended) | Single files, full projects, games, comics, audio/video, PDFs, etc. | Inherits translations, reviews changed entries, and keeps old files until you confirm |
-| Replace files | Updating a few built-in format files | Replaces files in place inside the existing project |
+| **Use `AGENT` (Recommended)** | Single files, full projects, games, comics, audio/video, PDFs, etc. | Inherits translations, reviews changed entries, and keeps old files until you confirm |
+| **Replace files** | Updating a few built-in format files | Replaces files in place inside the existing project |
 | **`Translation transfer`** | Full project upgrade for built-in formats | Leaves original projects untouched and saves a new project |
 
 ### Use `AGENT` (Recommended)
 
-1. Open the existing project and click **`Instructions`** → **`Update files`** in the `AGENT` input bar
+1. Open the existing project and click **`Instructions`** → **`Update files`** in the `AGENT` composer
 2. Enter the new file paths or drag the new files/folders into the input box, then send
-3. Follow `AGENT`'s prompts to decide whether to delete old files and translate new entries
+3. Follow `AGENT`'s prompts to decide whether to remove old files and translate new entries
 
 ### Update Manually (Without `AGENT`)
 
