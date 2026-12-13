@@ -50,7 +50,7 @@ The pre-filled workflow runs through four stages in order:
 - When the target language is **Simplified Chinese, Traditional Chinese, Japanese, Korean, or Russian**, both export modes **automatically bundle and configure built-in Regular & Bold fonts** (with proper line wrapping for CJK)—manual font patching is usually unnecessary
 - If you want a custom `.ttf` font or are translating into another language:
   - **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and provide your custom `.ttf` path
-  - **Option 2 (Manual)**: Open **`Treasure Box`** → **`Change game font`** in the sidebar and drop the game folder and `.ttf` file (built-in CJK font is also downloadable from [LGBaseFont_20261029.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261029.zip))
+  - **Option 2 (Manual)**: Open **`Treasure Box`** → **`Change game font`** in the sidebar and drop the game folder and `.ttf` file (the built-in multilingual font is also downloadable from [LGBaseFont_20261214.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261214.zip))
 
 ---
 
