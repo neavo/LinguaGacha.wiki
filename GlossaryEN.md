@@ -1,87 +1,89 @@
 ## 📖 What It Is
 
-The glossary tells the AI: **always translate this name this way**. It is the most basic way to keep translation quality.
+**`Glossary`** lives under **`Quality`** in the project workspace (enabled by default). It tells the model **always translate these proper nouns this way**, keeping character names, locations, and terms consistent across long works.
 
-Without a glossary, the same character can change across the story:
+Without a glossary, the same character name can drift between chapters:
 
-| | アレイ | アレイさん |
-|:---|:---|:---|
-| ❌ Chapter 1 | Arei (female) | Ms. Arei |
-| ❌ Chapter 5 | Alei (male) | Mr. Alei |
+| Case | アレイ | アレイさん |
+| :--- | :--- | :--- |
+| ❌ No glossary (Chapter 1) | Arei (female) | Ms. Arei |
+| ❌ No glossary (Chapter 5) | Alei (male) | Mr. Alei |
 | ✅ With glossary `アレイ -> Arei #Female name` | Arei | Ms. Arei |
 
-## 🚀 How to Make One
+---
 
-**Recommended: let AGENT do it**
+## 🚀 How to Build a Glossary
 
-On an empty `AGENT` conversation page, click **`Help me extract terminology`**, or simply message `AGENT` to extract terms.
+### Recommended: Let `AGENT` Handle It
 
-- AGENT extracts names, places, and other proper nouns from the source text, and adds descriptions such as gender
-- It asks for approval before it writes, so you can check the result first
+Click **`Help me extract terminology`** on a blank `AGENT` chat page, or ask `AGENT` directly to extract and write the glossary:
 
-**Other ways**
+- `AGENT` scans the project source text for character names, places, and other proper nouns, adds notes such as gender, and writes them directly into the project glossary
+- To tidy up an existing glossary, tell `AGENT`: `Check the glossary for entries that should not be in it`
 
-- Ask AGENT to clean up an existing glossary: `Check the glossary for entries that should not be in it`
-- Import a glossary file. See `Import and Export` below
-- Add terms manually from the source text
+### Manual Editing & File Import
 
-## 🔍 How to Review
+- Add, edit, or delete entries directly on the **`Glossary`** page
+- Drag a `.json` or `.xlsx` file onto the page to import, or load an existing list from **`Preset`**
 
-After AGENT extracts the terms, check the character names and genders first. If something is wrong, tell AGENT:
+---
+
+## 🔍 How to Review & Curate
+
+After `AGENT` finishes extracting terms, focus first on main character **names** and **genders**. If anything needs changing, tell `AGENT` to update the glossary and re-check affected lines together:
 
 ```text
-アレイ is male, update the glossary and review the related translations again
+アレイ is male. Update the glossary and review the related translations again.
 ```
 
-**Good entries**
+### Good Entries
 
-| Original | Translation | Description |
-|:--------:|:-----------:|:-----------:|
-| ダリヤ | Dahlia | Female name |
-| コリウス | Corvus | Name |
-| エルギア国 | Ergian Kingdom | Location |
+| Source | Translation | Description |
+| :--- | :--- | :--- |
+| `ダリヤ` | `Dahlia` | Female name |
+| `コリウス` | `Corvus` | Name |
+| `エルギア国` | `Ergian Kingdom` | Location |
 
-**Entries to change**
+### Entries to Avoid
 
-| Original | Translation | Problem |
-|:--------:|:-----------:|:-------:|
-| 春 | Spring | Too common, not a proper noun |
-| アルテさん | Ms. Arté | Do not control honorifics with the glossary unless necessary |
-| 闇の神のマント | Cloak of Dark God | Compound term, split it |
-| そこは、怪我しないように、でしょ | "You should say 'Be careful not to get hurt'" | Do not control full sentences with the glossary |
+| Source | Translation | Problem |
+| :--- | :--- | :--- |
+| `春` | `Spring` | Common word, not a proper noun |
+| `アルテさん` | `Ms. Arté` | Avoid locking honorifics into the glossary unless necessary |
+| `闇の神のマント` | `Cloak of Dark God` | Compound phrase—split into core terms |
+| `そこは、怪我しないように、でしょ` | `"You should say 'Be careful not to get hurt'"` | Never use the glossary to control full sentences |
 
-## 📌 What You Need to Know
+---
 
-- The switch on the page controls whether the glossary is used during translation
-- You can set each term to `Case-sensitive`
-- The `Hits` column shows how many items contain the term
-  - `Query source`: see which items
-  - `Query subset relations`: find terms that contain each other, such as `アレイ` and `アレイさん`
+## 📌 Everyday Use & Verification
 
-## ✅ Check the Result
+- **Enable switch**: Controls whether the glossary applies during translation for the current project (enabled by default)
+- **Per-entry options**: Each term can toggle **`Case-sensitive`** individually
+- **`Hits` column**: Displays how many source items contain the term, with two inspection actions:
+  - **`Query source`**: Shows the matching source items
+  - **`Query subset relations`**: Finds overlapping terms (such as `アレイ` and `アレイさん`)
+- **Proofreading integration**: After translation, lines missing a matching glossary translation are flagged as **`Glossary not applied`** under [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN); tell `AGENT` `Help me review and correct the translation` to fix them in bulk
 
-- After translation, items that did not use the glossary translation are marked `Glossary Not Applied` on the [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN) page
-- Tell AGENT `Help me review and correct the translation` to correct them together
+---
 
-## 💾 Presets
+## 💾 Presets & Import / Export
 
-Save frequently used terms as a preset, so that new projects can use them directly.
+### Preset Management
 
-| Operation | Description |
-|:---|:---|
-| `Save Preset` | Save the current glossary as a preset |
-| `Import` | Add a preset to the current project |
-| `Set as Default Preset` | Load it automatically when you create a project |
+Save reusable term lists for future projects (built-in presets: `Example`, `Common Menu Text`):
 
-Built-in presets: `Example`, `Common Menu Text`.
+| Action | Description |
+| :--- | :--- |
+| **`Save Preset`** | Saves the current project glossary as a preset |
+| **`Import`** | Adds a saved preset to the current project |
+| **`Set as Default Preset`** | Automatically loads this preset in newly created projects |
 
-> 💡 User presets are saved in `userdata/glossary/` in the app folder
+> 💡 User presets are stored in `userdata/glossary/` inside the app directory.
 
-## 📤 Import and Export
+### Import & Export
 
-- `.json` and `.xlsx` are supported. You can also drag a file onto the page
-- Export creates both `.json` and `.xlsx` files
-- If duplicate rules are found during import, you can select how to handle them
+- Supports `.json` and `.xlsx` files (drag-and-drop supported); when duplicate entries are found on import, you can choose how to handle them
+- Exporting generates both `.json` and `.xlsx` files together
 
 `.json` supports two formats:
 

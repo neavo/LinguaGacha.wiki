@@ -1,87 +1,93 @@
 ## 🔁 What It Is
 
-Text replacement changes specified text automatically before or after translation.
+**`Pre-translation`** and **`Post-translation`** replacement live under **`Quality`** in the project workspace (both enabled by default). They rewrite source text before translation or translated text afterward to clean up quirks or enforce consistent wording.
 
-| Type | When it runs | Typical use |
-|:---|:---|:---|
-| `Pre-translation` | Before translation, on the source text | Remove garbled text, correct spelling, change content that the AI handles badly into an emoji |
-| `Post-translation` | After translation, on the translation | Make forms of address consistent, correct punctuation |
+| Type | When It Runs | Typical Use |
+| :--- | :--- | :--- |
+| **`Pre-translation`** | On source text before translation | Remove garbled characters, fix typos, or temporarily mask tricky tokens |
+| **`Post-translation`** | On translations after translation | Unify forms of address (`Senpai` → `Senior`), normalize punctuation, or trim extra spaces |
 
-> 💡 You can use both together: change content into an emoji before translation, then change it back after translation
+> 💡 You can pair both together: swap a special token into a safe placeholder before translation, then swap it back afterward.
+
+---
 
 ## 🚀 How to Add Rules
 
-**Recommended: let AGENT do it**
+### Recommended: Let `AGENT` Handle It
 
-Describe the result that you want, and AGENT writes the rules:
+Describe the replacement you want, and `AGENT` writes literal or regex rules directly into the project:
 
 ```text
-Change every "Senpai" in the translation to "Senior", and add a post-translation rule for it
+Change every "Senpai" in the translation to "Senior", and add a post-translation rule for it.
 ```
 
 ```text
-Each line of the translation starts with an extra space, write a post-translation rule to remove it
+Each line of the translation starts with an extra space—add a post-translation rule to strip it.
 ```
 
-- For complex matching, AGENT writes regular expressions for you. You do not need to learn them
-- It asks for approval before it writes
+- For complex patterns, `AGENT` builds and verifies the regular expression for you—no regex syntax required
 
-**You can also add rules manually**
+### Manual Editing
 
-On the `Pre-translation` or `Post-translation` page, add a rule and enter the source text and the replacement.
+Add rules directly on the **`Pre-translation`** or **`Post-translation`** page with source and replacement text, and drag rows to adjust execution order.
 
-## 📌 What You Need to Know
+---
 
-- Rules run from top to bottom. Drag them to change the sequence
-- You can set each rule to `Case-sensitive`
-- The `Hits` column shows which items a rule matches. Check it after you add a rule
+## 📌 Key Notes & Regex Mode
 
-## 🧪 Regex Mode
+- **Execution order**: Rules run from top to bottom; drag rows to reorder them
+- **Per-rule options**: Each rule can toggle **`Case-sensitive`** and **`Regular Expression`** individually
+- **Audit hits**: Check the **`Hits`** column after adding a rule to make sure it matches only intended lines
 
-Turn on the `Regular Expression` option of a rule for more flexible replacements. The notes below are a reference for manual editing:
+### Regex Quick Reference (Manual Editing)
 
-| Syntax | Effect |
-|:---|:---|
-| `\1` `\2` | Use match groups in the replacement |
+When **`Regular Expression`** is enabled on a rule (invalid syntax shows **`Invalid regular expression`**):
+
+| Pattern | Effect |
+| :--- | :--- |
+| `\1` `\2` | Reference capture groups in the replacement |
 | `^` `$` | Match the start and end of the full text |
-| `^(.)` -> `[Tom]\1` | Add `[Tom]` at the start of the text |
-| `\s{2,}` -> ` ` | Change runs of whitespace to one space |
+| `^(.)` → `[Tom]\1` | Prepend `[Tom]` to the start of the text |
+| `\s{2,}` → ` ` | Collapse consecutive whitespace into a single space |
 
-> 💡 If a rule is not valid, the page shows `Invalid regular expression`
+---
 
-## 🈁 Ruby Text
+## 🈁 Ruby Text Handling
 
-Some games contain ruby codes such as `\r[漢字,かんじ]` or `[ruby text="かんじ"]`.
+Some games embed furigana/ruby tags such as `\r[漢字,かんじ]` or `[ruby text="かんじ"]`:
 
-- The app does not remove ruby text automatically. It goes to the model together with the base text
-- When AGENT translates, it checks what the ruby does: ruby that only shows the reading stays as is, and ruby with a special meaning is translated or merged into the base text
-- To remove a kind of ruby before translation, add a regex pre-translation replacement, for example `\\r\[([^,\]]*),[^\]]*\]` -> `\1`
+- The app does not strip ruby automatically—ruby goes to the model alongside base text
+- When `AGENT` translates, it checks the ruby's purpose: plain reading guides stay intact, while meaningful or pun-bearing ruby is translated or woven into the line
+- To strip a specific ruby tag before translation, add a regex **`Pre-translation`** rule such as `\\r\[([^,\]]*),[^\]]*\]` → `\1`
 
-## 💾 Presets
+---
 
-| Operation | Description |
-|:---|:---|
-| `Save Preset` | Save the current rules as a preset |
-| `Import` | Add a preset to the current project |
-| `Set as Default Preset` | Load it automatically when you create a project |
+## 💾 Presets & Import / Export
+
+### Preset Management
+
+| Action | Description |
+| :--- | :--- |
+| **`Save Preset`** | Saves the current rule list as a preset |
+| **`Import`** | Adds a saved preset to the current project |
+| **`Set as Default Preset`** | Automatically loads this preset in newly created projects |
 
 Built-in presets:
 
-| Preset | Content |
-|:---|:---|
-| Pre-translation - `Example` | An example of how to write rules |
-| Post-translation - `Common` | Common punctuation and form-of-address corrections |
-| Post-translation - `Convert Leading/Trailing Half-Width Quotes to Corner Brackets` | Changes `"` at the start and end of each line to `「」` |
+| Preset | Contents |
+| :--- | :--- |
+| Pre-translation - `Example` | Sample rule patterns |
+| Post-translation - `Common` | Common punctuation and address normalizations |
+| Post-translation - `Convert Leading/Trailing Half-Width Quotes to Corner Brackets` | Replaces leading/trailing `"` on each line with `「」` |
 
-> ⚠️ Some games use half-width quotes `"` in code. Changing them can cause game errors
+> ⚠️ Half-width quotes `"` can be syntax delimiters in some games—replacing them blindly may break scripts.
+>
+> 💡 User presets are stored in `userdata/pre_translation_replacement/` and `userdata/post_translation_replacement/` inside the app directory.
 
-> 💡 User presets are saved in `userdata/pre_translation_replacement/` and `userdata/post_translation_replacement/` in the app folder
+### Import & Export
 
-## 📤 Import and Export
-
-- `.json` and `.xlsx` are supported. You can also drag a file onto the page
-- Export creates both `.json` and `.xlsx` files
-- If duplicate rules are found during import, you can select how to handle them
+- Supports `.json` and `.xlsx` files (drag-and-drop supported); duplicate rules prompt for how to handle them
+- Exporting generates both `.json` and `.xlsx` files together
 
 `.json` supports two formats:
 

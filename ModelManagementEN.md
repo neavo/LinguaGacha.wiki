@@ -1,14 +1,14 @@
 ## 🧠 Page Layout
 
-**`Model management`** in the left sidebar is organized into **four top usage slots** and **three provider groups below**, managing all models used by `AGENT`, batch translation, audio/video recognition, and web search. Edits save automatically when an input loses focus or a selection changes.
+**`Model management`** in the left sidebar is organized into **four top usage slots** and **three provider groups below**, managing all models used by `AGENT`, batch translation, audio/video re-checks, and web search. Edits save automatically when an input loses focus or a selection changes.
 
 ### Three Provider Groups
 
 | Group | Usable As | Included Providers & Management |
 | :--- | :--- | :--- |
 | **`Preset providers`** | `Main model` · `Translation model` · `Media model` | Built-in specialized integrations: `ChatGPT` (account sign-in) and `Antigravity` (local CLI); fixed entries that cannot be added or deleted, only **`Reset`** |
-| **`My providers`** | `Main model` · `Translation model` · `Media model` | General-purpose API key providers and dedicated translation models. Preinstalls `OpenAI`, `Anthropic`, `Google`, and `DeepSeek` on first launch; click **`Add`** to add entries from built-in templates (major providers, aggregators, dedicated translation models `SakuraLLM` / `Hy-MT3` / `Index-Translate`, or **`Custom Provider`**), and **`Duplicate`** or **`Delete`** as needed (at least 1 must remain) |
-| **`Search providers`** | `Search model` | Built-in web search services: `DeepSeek`, `Exa`, `Tavily`, `Firecrawl`, and `AnySearch`; requires only a single-line **`API key`**, with **`Test`** and **`Reset`** |
+| **`My providers`** | `Main model` · `Translation model` · `Media model` | General-purpose API key providers and dedicated translation models. Preinstalls `OpenAI`, `Anthropic`, `Google`, and `DeepSeek` on first launch; click **`Add`** to add built-in templates (major providers, aggregators, dedicated translation models `SakuraLLM` / `Hy-MT3` / `Index-Translate`, or **`Custom Provider`**), and **`Duplicate`** or **`Delete`** as needed (at least 1 must remain) |
+| **`Search providers`** | `Search model` | Built-in web search services: `DeepSeek`, `Exa`, `Tavily`, `Firecrawl`, and `AnySearch`; requires only a single-line **`API key`**, with **`Test`**, **`Docs`**, and **`Reset`** |
 
 ---
 
@@ -40,12 +40,12 @@ Connects to the local `Antigravity CLI` (via ACP) with no API URL or API key req
 
 1. If no local connection is detected, click **`Antigravity`** → **`Click to configure`** under **`Preset providers`**, install `Antigravity CLI`, and sign in
 2. Restart `LinguaGacha` to activate the provider, then open **`Settings`** to manage models (supports **`Select from list`**)
-3. Whenever you switch any usage slot from another provider (or an empty/follow state) into `Antigravity`, a cancelable risk confirmation dialog appears—use with caution, especially when assigning it as the high-concurrency **`Translation model`**
+3. Whenever you switch any usage slot from another provider (or an empty/follow state) into `Antigravity`, a risk confirmation dialog appears with a **3-second confirm countdown**; **avoid assigning it as the high-concurrency batch `Translation model`**, and enable it only when appropriate
 4. Connection, concurrency, and advanced settings are managed automatically by the local CLI; you only need to manage the model list
 
 ### Dedicated Translation Models (`SakuraLLM` 2.0 / `Hy-MT3` / `Index-Translate`)
 
-Available via **`Add`** under **`My providers`**, designed as fast, low-cost, or local **`Translation model`** options:
+Available via **`Add`** under **`My providers`**, designed as fast, low-cost, or local **`Translation model`** options; click a provider chip to open its menu and click **`Docs`** for its project page or documentation:
 
 | Template | Default API URL | Default Model ID | Use Case |
 | :--- | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ Available via **`Add`** under **`My providers`**, designed as fast, low-cost, or
 
 ### `Search providers` (Web Search)
 
-- Click any entry under **`Search providers`** → **`Settings`**, enter its single-line **`API key`**, and click **`Test`** (a link to **`Official documentation`** is included)
+- Click any entry under **`Search providers`** to open **`Settings`** or **`Docs`** from its dropdown menu; enter a single-line **`API key`** and click **`Test`** to verify connectivity
 - Once a valid key is configured, select the provider in the top **`Search model`** slot (or in `AGENT` **`Submodels`**); **providers without a valid key cannot be selected, and invalid configurations automatically fall back to `Not set`**
 
 ---
@@ -116,7 +116,7 @@ Each model row displays a `Thinking level · Speed level · Concurrent limit · 
 
 | Slot | Role & Recommendation | Default |
 | :--- | :--- | :--- |
-| **`Main model`** | Handles planning, tool calls, review, and chat; use a strong vision model for images, comics, PDFs, or screenshot troubleshooting | Required (defaults to `deepseek-flash` under `DeepSeek`) |
+| **`Main model`** | Handles planning, tool calls, review, and chat; use a strong vision model for images, comics, PDFs, or screenshot troubleshooting | Required (defaults to `deepseek-flash` under `DeepSeek`, thinking `Low`) |
 | **`Translation model`** | Runs batch translation (invoked by the main model when appropriate, and also used by direct Workbench translation and CLI); ideal for fast, low-cost, or dedicated translation models | **`Follow main model`** |
 | **`Media model`** | Handles optional re-checks for audio and video (invoked by the main model when appropriate); most models lack audio/video input—we recommend the **`Google Gemini` series** (or `Antigravity` with media input support) | **`Follow main model`** |
 | **`Search model`** | Runs web searches (invoked by the main model when appropriate); web search is exposed to `AGENT` only when a provider with a valid key is selected | **`Not set`** |

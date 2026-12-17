@@ -17,15 +17,15 @@ Translate **`RenPy`** engine games with full sentence context and export ready-t
 
 ## 🚀 Step-by-Step
 
-### 1. Drag the Game In to Start a Project
+### 1. Create a Project & Drag the Game In
 
-1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar), drag the **game folder, `game` folder, or `.exe`** straight into the `AGENT` input box
+1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar and selecting languages), drag the **game folder, `game` folder, or `.exe`** straight into the `AGENT` input box
 2. Confirm **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and begin
 3. If untranslated empty `game/tl/` skeletons are detected, `AGENT` asks whether to import as a native RenPy game (recommended) or import the existing `tl` directory
 
 > ⚠️ After you confirm the backup prompt, native import automatically extracts `.rpa` archives and parses compiled scripts. Images, CGs, and voice files inside the game folder are skipped by default unless you explicitly ask to translate them.
 
-### 2. Let AGENT Translate & Review
+### 2. Let `AGENT` Translate & Review
 
 The pre-filled workflow runs through four stages in order:
 
@@ -45,9 +45,9 @@ The pre-filled workflow runs through four stages in order:
 | **Overwrite package (Default)** | Updates game scripts directly for the broadest coverage; copy everything from `{project name}_Translated/{game folder}/` back into your prepared game directory |
 | **Standalone `tl` language pack** | Generates a clean `game/tl/<language>/` pack and automatically wires up dynamic UI text that standard packs often miss; **no unpacking of the original game needed**—drop it into `game/` to install, delete to remove |
 
-### 4. Game Fonts (Auto-Applied for ZH / JA / KO / RU)
+### 4. Game Fonts (Auto-Applied for 8 Target Languages)
 
-- When the target language is **Simplified Chinese, Traditional Chinese, Japanese, Korean, or Russian**, both export modes **automatically bundle and configure built-in Regular & Bold fonts** (with proper line wrapping for CJK)—manual font patching is usually unnecessary
+- When the target language is **Simplified Chinese, Traditional Chinese, Japanese, Korean, Russian, Arabic, Thai, or Vietnamese**, both export modes **automatically bundle and configure built-in multilingual Regular & Bold fonts** (plus proper Unicode line wrapping for CJK)—manual font patching is usually unnecessary
 - If you want a custom `.ttf` font or are translating into another language:
   - **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and provide your custom `.ttf` path
   - **Option 2 (Manual)**: Open **`Treasure Box`** → **`Change game font`** in the sidebar and drop the game folder and `.ttf` file (the built-in multilingual font is also downloadable from [LGBaseFont_20261214.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261214.zip))
@@ -58,7 +58,7 @@ The pre-filled workflow runs through four stages in order:
 
 If you see untranslated UI, script errors, or missing glyphs, send a screenshot directly to `AGENT`:
 
-| Issue | What to Tell AGENT |
+| Issue | What to Tell `AGENT` |
 | :--- | :--- |
 | Missing UI or menu text | `This UI text is still untranslated—here is a screenshot, please find and translate it` |
 | Game script error | `The game threw an error—here is a screenshot, please find the line causing it` |
