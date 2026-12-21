@@ -31,14 +31,14 @@ Hand **videos** (anime, dynamic comics, movies, streams, etc.) or **audio-only f
 2. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar and selecting languages), drag your audio or video files (or folder) directly into the `AGENT` input box
 3. Verify **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and launch the workflow
 
-> 💡 **12-Language Local Speech Recognition**: Supports **Chinese (`ZH`), English (`EN`), Japanese (`JA`), Korean (`KO`), Arabic (`AR`), German (`DE`), French (`FR`), Polish (`PL`), Spanish (`ES`), Italian (`IT`), Portuguese (`PT`), Vietnamese (`VI`)**, plus **`ALL` auto-detection**.
+> 💡 **12-Language Local Speech Recognition**: Supports **Chinese (`zh`), English (`en`), Japanese (`ja`), Korean (`ko`), Arabic (`ar`), German (`de`), French (`fr`), Polish (`pl`), Spanish (`es`), Italian (`it`), Portuguese (`pt`), Vietnamese (`vi`)**, defaulting to **auto-detection (`auto`)** (independent of the project's `Source language` pre-filter; you can specify the spoken language in chat).
 
 ### 2. Environment & Hardware Setup (Automatic, No CUDA Required)
 
 - On the first media run, `AGENT` prepares local dependencies and downloads roughly **`460 MB`** of speech and text recognition models (text models are shared with image tasks; resumable and reused across future projects)
 - **No CUDA required, automatic device selection**:
   - **Speech recognition & timing alignment**: Runs efficiently on multi-core CPU—no dedicated GPU needed
-  - **Video on-screen text detection**: Uses WebGPU to prefer a discrete GPU or macOS hardware GPU and uses CPU otherwise, running in parallel with speech recognition; automatically falls back to CPU if GPU inference fails (you can also ask `AGENT` to force CPU when troubleshooting)
+  - **Video on-screen text detection**: Uses WebGPU to prefer a discrete GPU or macOS hardware GPU and uses CPU otherwise, running **sequentially after speech recognition is saved** (stops early if speech recognition fails; resuming reuses completed branches) and automatically falls back to CPU if GPU inference fails (you can also ask `AGENT` to force CPU when troubleshooting)
 
 ### 3. Embedded Subtitles, Audio Tracks & Clean Dialogue
 

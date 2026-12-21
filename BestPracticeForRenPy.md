@@ -50,7 +50,7 @@
 - 目标语言为 **简体中文、繁体中文、日文、韩文、俄文、阿拉伯文、泰文或越南文** 时，上述两种导出方式**默认已自动附带并配置内置多语种正体与粗体字体**（其中中、日、韩文同时自动优化长句断行），通常无需再手动改字
 - 若你想更换为自己的 `.ttf` 字体，或目标语言不在自动附带范围内：
   - **方法一（推荐）**：在 `AGENT` 点击 **`指令`** → **`修改游戏字体`**，填入自定义 `.ttf` 路径发送即可
-  - **方法二（手动）**：在左侧栏 **`百宝箱`** → **`修改游戏字体`** 中拖入游戏目录与 `.ttf` 字体文件（内置多语种万用字体也可从 [LGBaseFont_20261214.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261214.zip) 获取）
+  - **方法二（手动）**：在左侧栏 **`百宝箱`** → **`修改游戏字体`** 中拖入游戏目录与 `.ttf` 字体文件（内置多语种万用字体也可从 [LGBaseFont_20261221.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261221.zip) 获取）
 
 ---
 

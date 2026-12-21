@@ -1,10 +1,11 @@
 ## 🎯 What It Does
 
-Hand **comics** (manga, western comics, black-and-white or color, horizontal, vertical, or rotated text) or **text-bearing images** (including transparent, translucent solid-color, or transparent-edge overlays) directly to `AGENT`. It handles text detection, lettering removal, color matching, batch translation, bubble- and angle-fitted typesetting, and full-page visual QA in one workflow.
+Hand **comics** (manga, western comics, black-and-white or color, horizontal, vertical, or rotated text) or **text-bearing images** (including transparent, translucent solid-color, or transparent-edge overlays) directly to `AGENT`. It handles text detection, multimodal cross-page recognition, lettering removal, color matching, batch translation, bubble- and angle-fitted typesetting, and full-page visual QA in one workflow.
 
 | Item | Scope & Defaults |
 | :--- | :--- |
 | **Supported Formats** | Static images: `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.avif`, and single-frame `.gif` (animated images and vector graphics are not supported) |
+| **Recognition & Languages** | Uses **multimodal cross-page sheets** for batch text recognition with visual context, supporting **translation between any languages** (no local OCR dependency) |
 | **Quality & Typesetting** | Preserves original format, clarity, and transparency, leaving untouched pages unchanged; matches source text colors with contrasting outlines and supports horizontal, vertical, and **auto-rotated angled text** |
 | **Default Deliverables** | **`{project name}_Translated`** (translated images) + **`{project name}_Translated_Bilingual`** (full-resolution side-by-side original/translated renders), preserving folder structure |
 
@@ -20,32 +21,35 @@ Hand **comics** (manga, western comics, black-and-white or color, horizontal, ve
 
 ## 🚀 Getting Started
 
-### 1. Pick a Strong Vision-Capable `Main model`
+### 1. Pick a Strong Vision-Capable Model
 
-Image and comic workflows perform full-page visual QA after rendering to catch leftover strokes, cramped bubbles, overflow, and background text choices, relying heavily on **`Main model`** vision quality:
+Image and comic workflows rely on strong vision quality for both **cross-page sheet recognition** and **full-page visual QA**:
 
-- In [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN), assign a strong vision model such as **`Gemini`** as your **`Main model`**
-- For large batches where you want lower text-translation cost, assign a dedicated **`Translation model`** under `AGENT` **`Submodels`**
+- In [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN), assign a strong vision model such as **`GPT-6.3-Astra`** as your **`Main model`**
+- You can assign a separate **`Translation model`** under `AGENT` **`Submodels`** for bulk translation and sheet recognition; dedicated text-only translation models (`SakuraLLM` / `Hy-MT3` / `Index-Translate`) or channels without vision support automatically fall back to **`Main model`** for recognition
 
 ### 2. Create a Project & Drag Images In
 
 1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar and selecting languages), drag your image files or comic folder directly into the `AGENT` input box
-2. Verify **`Source language`** and **`Target language`** at the bottom of the composer, then press Enter to auto-save the `.lg` project and run the pre-filled workflow
+2. Verify **`Source language`** and **`Target language`** at the bottom of the composer (leaving **`Source language`** at **`ALL`** works for any language pair)
+3. If you know the comic reading direction (e.g., right-to-left manga) or which files are double-page spreads, mention it so `AGENT` orders items by panel sequence and pushes magazine margins to the end
+4. Press Enter to auto-save the `.lg` project and run the pre-filled workflow
 
 ### 3. First-Run Environment & Hardware Setup (Automatic, No CUDA Required)
 
-- On the first image run, `AGENT` installs local dependencies and downloads roughly **`130 MB`** of lightweight recognition and lettering-removal models (resumable, reused across projects, and sharing OCR models with media tasks)
+- On the first image run, `AGENT` installs local dependencies and downloads roughly **`108 MB`** of lightweight text-detection and lettering-removal models (resumable, reused across projects, and sharing the text-detection model with media tasks)
 - **No CUDA required, automatic acceleration**: Uses WebGPU by default to prefer a discrete GPU or macOS hardware GPU and uses CPU otherwise; if GPU inference fails, it falls back automatically to CPU so the run completes smoothly (you can also ask `AGENT` to force CPU when troubleshooting)
 
-### 4. Automated Recognition, Translation & Full-Page Visual QA
+### 4. Automated Recognition, Lettering Removal, Translation & Visual QA
 
-Everything runs automatically without manual box drawing:
+Everything runs automatically without manual box drawing or per-batch cost prompts:
 
-1. **Batch scan & fast lettering removal**: Detects bubbles and text regions, removes original lettering, captures source colors, and estimates rotation angles for tilted text
-2. **Smart handling of framed vs. unframed text**:
-   - **Framed text (inside bubbles/boxes)**: Translated in bulk by default
-   - **Unframed text (background text, SFX, decorative art, margin ads)**: Left untouched initially; during visual QA, `AGENT` inspects each full page and enables only dialogue, narration, key clues, or items you explicitly requested
-3. **Render & bounded visual QA**: `AGENT` reviews full-page side-by-side renders in batches, fixing **hard defects** that hurt readability or accuracy (missed story text, translated ads, crammed connected bubbles, heavy residue, cramped tiny text). To avoid endless loops, standard automated QA runs at most **1 full-book pass + 1 targeted re-check**, without repeatedly re-typesetting minor subjective details
+| Stage | What Happens Automatically |
+| :--- | :--- |
+| **Scan & multimodal recognition** | Detects bubbles, text regions, and tilt angles, then packs text into **cross-page sheets** for concurrent multimodal recognition (if there are more than 4 sheets and vision support is unverified, it probes the first sheet first; if **`Translation model`** rejects or drops images, it retries once with **`Main model`**) |
+| **Framed vs. unframed split** | Filters out unframed background noise automatically; **framed text** translates in bulk by default, while remaining **unframed text** (narration, signs, SFX) stays untouched until visual QA decides which items belong |
+| **Fast erase & typesetting** | Removes original lettering (stroke-level erase for unframed text avoids neighboring regions), matches source colors, and typesets text in reading order with vertical furigana handling |
+| **Bounded visual QA** | Reviews full-page side-by-side renders in batches (checking sheets or originals only for tiny furigana, lookalike characters, or fine stroke residue) to fix **hard defects** (missed story text, translated ads, crammed connected bubbles, heavy residue, cramped text); standard automated QA runs at most **1 full-book pass + 1 targeted re-check** |
 
 ### 5. Export Deliverables
 
@@ -70,5 +74,5 @@ Standard automated QA handles most pages cleanly. If you want page-specific poli
 | Tilted sign or bubble angle looks off | `The sign in the middle of page 9 is tilted at the wrong angle—please align it with the sign` |
 | Font size, line breaks, or text color looks off | `Make the font smaller in the bottom-left bubble on page 4 and change its text color to white` |
 
-- **Horizontal, vertical & punctuation**: Adapts automatically to bubble shapes, keeps vertical characters upright with proper vertical exclamation/question combinations—just write natural translations
+- **Horizontal, vertical & punctuation**: Adapts automatically to bubble shapes, keeps vertical characters upright with combined vertical exclamation/question marks (up to three per cell)—just write natural translations
 - **Manual line tweaks**: You can also edit individual lines in [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN), then return to `AGENT` and export again to re-render

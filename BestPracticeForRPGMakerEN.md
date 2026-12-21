@@ -45,7 +45,7 @@ The pre-filled workflow runs in order:
 > 💡 Built-in font replacement supports `MV` and `MZ` only; for `XP / VX / VX Ace`, check `Game.ini` and system font settings.
 
 - **Option 1 (Recommended)**: Click **`Instructions`** → **`Change game font`** in `AGENT` and send (uses the built-in app font and current project game by default, or pass a custom `.ttf` path)
-- **Option 2 (Manual)**: Download [LGBaseFont_20261214.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261214.zip) and extract `LGBaseFont.ttf` (covers CJK, Latin, Cyrillic, Vietnamese, Arabic, Thai, and more; or use your own `.ttf`), then apply it under **`Treasure Box`** → **`Change game font`**
+- **Option 2 (Manual)**: Download [LGBaseFont_20261221.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261221.zip) and extract `LGBaseFont.ttf` (covers CJK, Latin, Cyrillic, Vietnamese, Arabic, Thai, and more; or use your own `.ttf`), then apply it under **`Treasure Box`** → **`Change game font`**
 
 ---
 

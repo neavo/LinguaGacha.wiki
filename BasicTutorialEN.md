@@ -21,7 +21,7 @@ On first launch, `LinguaGacha` preinstalls **`DeepSeek`** (default model `deepse
 On startup, the app opens an **`Untitled`** temporary project automatically. To start a new project anytime, click **`Create project`** next to **`Projects`** in the sidebar, choose **`Source language`** and **`Target language`** in the dialog, and enter the new **`Untitled`** project:
 
 1. On the **`Untitled`** project's `AGENT` page, drag the **files or folder** you want to translate directly into the input box
-2. Check the project language button at the bottom of the composer (e.g., `JA->EN`) to verify **`Source language`** and **`Target language`**
+2. Check the project language button at the bottom of the composer (e.g., `ALL->ZH`) to verify **`Source language`** (defaults to `ALL`; set a specific language only to pre-filter imports) and **`Target language`**
 3. The input box automatically pre-fills a complete workflow draft (identify and import translatable content → extract terminology → translate full text → review translation → export translations)
 4. Press Enter to send—the **`Untitled`** project is automatically saved as a formal `.lg` project and starts running (default save rules can be changed in [Function Settings](https://github.com/neavo/LinguaGacha/wiki/SettingsEN))
 

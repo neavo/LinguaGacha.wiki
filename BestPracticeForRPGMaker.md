@@ -45,7 +45,7 @@
 > 💡 内置改字功能仅支持 `MV`、`MZ` 游戏；`XP / VX / VX Ace` 请结合 `Game.ini` 与系统字体设置排查。
 
 - **方法一（推荐）**：直接在 `AGENT` 点击 **`指令`** → **`修改游戏字体`**，发送即可自动替换（默认使用应用内置字体与当前工程游戏；也可填入自定义 `.ttf` 路径）
-- **方法二（手动）**：可下载 [LGBaseFont_20261214.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261214.zip) 解压出 `LGBaseFont.ttf`（已覆盖中/日/韩/欧美/俄/越/阿/泰等主流语种，也可自备其他 `.ttf`），在左侧栏 **`百宝箱`** → **`修改游戏字体`** 拖入游戏目录与字体应用
+- **方法二（手动）**：可下载 [LGBaseFont_20261221.zip](https://github.com/neavo/LinguaGachaAssets/releases/download/LGBaseFont/LGBaseFont_20261221.zip) 解压出 `LGBaseFont.ttf`（已覆盖中/日/韩/欧美/俄/越/阿/泰等主流语种，也可自备其他 `.ttf`），在左侧栏 **`百宝箱`** → **`修改游戏字体`** 拖入游戏目录与字体应用
 
 ---
 

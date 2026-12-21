@@ -1,6 +1,6 @@
 ## 🧠 What It Is
 
-**`Function settings`** in the left sidebar collects global preferences for batch translation context, request timeouts, save locations, and prompt enhancement. All changes save automatically.
+**`Function settings`** in the left sidebar collects global preferences for batch translation context, request timeouts, save locations, and batch translation instruction enhancement. All changes save automatically.
 
 > 💡 For API keys, concurrency, and token limits, see [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN). For proxy, tray behavior, and auto-updates, see [Advanced Features](https://github.com/neavo/LinguaGacha/wiki/AdvancedFeaturesEN).
 
@@ -16,7 +16,7 @@
 | **`Project save location`** | `Choose every time` | Default save rule when promoting an `Untitled` project to a `.lg` file |
 | **`Translation export location`** | `Next to the project file` | Default output folder rule when running **`Export translations`** |
 | **`Open the output folder after export`** | `OFF` | Automatically opens the output folder after a successful export |
-| **`Prompt enhancement`** | `ON` | Strengthens instruction and format adherence via simulated chain-of-thought; turning it off saves a few tokens but noticeably lowers translation quality (moved here from the removed Laboratory page) |
+| **`Batch translation instruction enhancement`** | `ON` | Simulates chain-of-thought to boost instruction following and quality while saving tokens. Enabled by default. |
 
 ---
 
@@ -42,7 +42,7 @@ When enabled, neighboring source lines are included as context for batch transla
 
 | Setting | Location |
 | :--- | :--- |
-| **Project `Source language` & `Target language`** | Stored per project; change from the language button in the `AGENT` composer bar (locked while a task is running) |
+| **Project `Source language` & `Target language`** | Stored per project; change from the language button in the `AGENT` composer bar (e.g., `ALL->ZH`; `Source language` defaults to `ALL` as an optional import pre-filter; locked while a task is running) |
 | **App interface language** (`中文`, `日本語`, `한국어`, `English`, `Deutsch`, `Português`, `Tiếng Việt`) | Language menu at the bottom of the left sidebar |
 | **Theme, font & font size** (Follow system / Light / Dark, `LGBase` / System font, three font sizes) | **`Appearance`** menu at the bottom of the left sidebar |
 | **`MTool optimizer`** | Bottom of the **`Quality`** menu inside a project workspace; see [MTool Optimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizerEN) |

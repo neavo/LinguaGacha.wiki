@@ -1,7 +1,7 @@
 # CLI 模式
 
 - LinguaGacha 的 CLI 模式面向自动化脚本、批量处理和无头环境
-- 提供 `translate` 命令：传入输入路径、输出目录和语言参数，任务完成后从 `--output-dir` 读取译文
+- 提供 `translate` 命令：传入输入路径、输出目录和目标语言参数（源语言可选），任务完成后从 `--output-dir` 读取译文
 - 模型配置、并发与超时设置沿用桌面端当前已保存的 `模型管理` 与 `功能设置`
 
 ```mermaid
@@ -33,7 +33,7 @@ flowchart TD
 | :--- | :---: | :--- |
 | `--input <路径>` | 是 | 输入文件或目录，可重复传入多次并保留顺序 |
 | `--output-dir <目录>` | 是 | 输出目录，不存在时会自动创建 |
-| `--source-language <语言码>` | 是 | 原文语言，支持 `ALL` |
+| `--source-language <语言码>` | 否 | 原文语言预过滤，默认 `ALL`（关闭源语言预过滤） |
 | `--target-language <语言码>` | 是 | 译文语言，不支持 `ALL` |
 | `--prompt <文件>` | 否 | `.txt` 自定义提示词 |
 | `--glossary <文件>` | 否 | `.json` / `.xlsx` 术语表 |
@@ -119,13 +119,13 @@ flowchart TD
 ## 使用示例
 
 ```bash
-# Windows：翻译游戏或文件夹
-cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH
+# Windows：翻译游戏或文件夹（省略 --source-language 默认全部，关闭源语言预过滤）
+cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --target-language ZH
 
-# 传入多个输入并挂载外部规则
+# 指定源语言预过滤、多个输入并挂载外部规则
 cli.exe translate --input "C:\Games\MyGame\script1.txt" --input "C:\Games\MyGame\script2.txt" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH --prompt "C:\Rules\translation-prompt.txt" --glossary "C:\Rules\glossary.xlsx" --pre-replacement "C:\Rules\pre.json" --post-replacement "C:\Rules\post.json" --text-preserve "C:\Rules\preserve.xlsx"
 
 # macOS / Linux
-LinguaGacha --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
-LinguaGacha.AppImage --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
+LinguaGacha --cli translate --input ./game --output-dir ./out --target-language ZH
+LinguaGacha.AppImage --cli translate --input ./game --output-dir ./out --target-language ZH
 ```

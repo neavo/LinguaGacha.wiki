@@ -18,10 +18,10 @@
 
 | 类别 | 支持格式 / 对象 | 说明与交付 |
 | :--- | :--- | :--- |
-| **图片与漫画** | 静态图片：`.png` `.jpg` `.jpeg` `.webp` `.bmp` `.avif` 与单帧 `.gif`（支持透明底，不支持多帧动图） | 自动扫描、高效消字、横竖与倾斜排字、整页视觉复核（WebGPU 加速，无需 CUDA）；交付单语译图与左原右译双拼图，见 [漫画和图片最佳实践](https://github.com/neavo/LinguaGacha/wiki/Image) |
-| **音频与视频** | 常见音频（含带封面音频 / ASMR）与视频（动画 / 动态漫画 / 影视等） | 本地 12 语种语音识别 + 视频画面文字检测（无需 CUDA），自动规范字幕体例；交付单/双语 `.ass`，纯音频额外生成双语可视化 `.mp4`，见 [音视频最佳实践](https://github.com/neavo/LinguaGacha/wiki/Media) |
+| **图片与漫画** | 静态图片：`.png` `.jpg` `.jpeg` `.webp` `.bmp` `.avif` 与单帧 `.gif`（支持透明底，不支持多帧动图） | 跨页图集多模态批量识字（支持任意语种互译）、无框噪点滤除、笔画级消字、横竖与倾斜排字、整页视觉复核（WebGPU 加速，无需 CUDA）；交付单语译图与左原右译双拼图，见 [漫画和图片最佳实践](https://github.com/neavo/LinguaGacha/wiki/Image) |
+| **音频与视频** | 常见音频（含带封面音频 / ASMR）与视频（动画 / 动态漫画 / 影视等） | 本地 12 语种语音识别（默认自动检测）+ 视频画面文字检测（无需 CUDA），自动规范字幕体例；交付单/双语 `.ass`，纯音频额外生成双语可视化 `.mp4`，见 [音视频最佳实践](https://github.com/neavo/LinguaGacha/wiki/Media) |
 | **文档与翻译表** | `.pdf`、`.xlsx`（含 WOLF RPG 导出表）、`Translator++`（`.trans` / `.tpp`）、独立 `.rpy` 脚本或 `game/tl/<lang>/` 目录 | `.pdf` 由 `AGENT` 看图结合版面排版输出译稿 PDF（推荐视觉能力较强的 **`主控模型`**）；`.xlsx` 保留原表结构样式；`Translator++` 与独立 `.rpy` 按原结构写回 |
-| **非内置游戏引擎** | `Unity`（含 `Naninovel`）、`吉里吉里`（`Kirikiri` / `KAG` / `TJS`）、`RPG Developer Bakin`、`SRPG Studio`、`LiveMaker`、`Escude`、`RealLive`、`YU-RIS`、`Selene`、`Artemis`、`Bruns` | 先备份干净的游戏副本，直接将完整游戏目录拖入 `AGENT` 即可自动解包、翻译与回写；部分引擎导出会附带增量补丁包、字库映射或兼容补丁，按 `AGENT` 交付说明放入游戏目录即可 |
+| **非内置游戏引擎** | `Unity`（含 `Naninovel`）、`吉里吉里`（`Kirikiri` / `KAG` / `TJS`）、`RPG Developer Bakin`、`SRPG Studio`、`LiveMaker`、`Escude`、`RealLive`、`YU-RIS`、`Selene`、`Artemis`、`Bruns` | 先备份干净的游戏副本，直接将完整游戏目录拖入 `AGENT` 即可自动解包、翻译与回写，并自动处理字体、跨代码页编码与免转区兼容补丁；部分引擎导出会附带增量补丁包、字库映射或兼容补丁，按 `AGENT` 交付说明放入游戏目录即可 |
 | **其他自定义格式** | 未列出的脚本、资源表或混合数据文件 | 拖入 `AGENT` 输入框，由 `AGENT` 自主调查结构并制定提取与写回方案 |
 
 ---

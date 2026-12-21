@@ -1,7 +1,7 @@
 # CLI Mode
 
 - LinguaGacha CLI mode targets automation scripts, batch jobs, and headless pipelines
-- Provides the `translate` command: pass inputs, an output folder, and language codes, then read deliverables from `--output-dir`
+- Provides the `translate` command: pass inputs, an output folder, and a target language (source language is optional), then read deliverables from `--output-dir`
 - Uses the active model, concurrency, and timeout settings already configured in the GUI (`Models` and `Function settings`)
 
 ```mermaid
@@ -33,7 +33,7 @@ Global flags: `--help` and `--version`. Command help: `cli.exe translate --help`
 | :--- | :---: | :--- |
 | `--input <path>` | Yes | Input file or directory (repeatable; order is preserved) |
 | `--output-dir <dir>` | Yes | Output directory (created if missing) |
-| `--source-language <code>` | Yes | Source language (`ALL` allowed) |
+| `--source-language <code>` | No | Optional source-language pre-filter; defaults to `ALL` (filter disabled) |
 | `--target-language <code>` | Yes | Target language (`ALL` not allowed) |
 | `--prompt <file>` | No | `.txt` custom prompt file |
 | `--glossary <file>` | No | `.json` / `.xlsx` glossary file |
@@ -119,13 +119,13 @@ On failure, `finished` includes `error.message` (plus `excluded_files` when bloc
 ## Examples
 
 ```bash
-# Windows: folder or game
-cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH
+# Windows: folder or game (omitting --source-language defaults to ALL, disabling pre-filtering)
+cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --target-language ZH
 
-# Multiple inputs with external rules
+# With source-language pre-filter, multiple inputs, and external rules
 cli.exe translate --input "C:\Games\MyGame\script1.txt" --input "C:\Games\MyGame\script2.txt" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH --prompt "C:\Rules\translation-prompt.txt" --glossary "C:\Rules\glossary.xlsx" --pre-replacement "C:\Rules\pre.json" --post-replacement "C:\Rules\post.json" --text-preserve "C:\Rules\preserve.xlsx"
 
 # macOS / Linux
-LinguaGacha --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
-LinguaGacha.AppImage --cli translate --input ./game --output-dir ./out --source-language JA --target-language ZH
+LinguaGacha --cli translate --input ./game --output-dir ./out --target-language ZH
+LinguaGacha.AppImage --cli translate --input ./game --output-dir ./out --target-language ZH
 ```

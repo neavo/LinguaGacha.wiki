@@ -10,7 +10,7 @@
 ## 🗂️ Multi-Project Workspaces & Top Tabs
 
 - **Run multiple projects in parallel**: Keep several projects open at once—switching to another project or view never interrupts background conversations or batch translation.
-- **Ready-to-use `Untitled` projects**: Launching the app automatically prepares a pinned **`Untitled`** temporary project. Clicking **`Create project`** in the sidebar first opens a language picker for **`Source language`** and **`Target language`**, then opens a fresh **`Untitled`** project. Dropping files and sending your first message, importing files in `Workbench`, or renaming it automatically saves it as a formal `.lg` project; untouched temporary projects are cleaned up automatically when closed or switched away.
+- **Ready-to-use `Untitled` projects**: Launching the app automatically prepares a pinned **`Untitled`** temporary project. Clicking **`Create project`** in the sidebar first opens a language picker for **`Source language`** (defaults to `ALL`, an optional import pre-filter) and **`Target language`**, then opens a fresh **`Untitled`** project. Dropping files and sending your first message, importing files in `Workbench`, or renaming it automatically saves it as a formal `.lg` project; untouched temporary projects are cleaned up automatically when closed or switched away.
 - **Sidebar management**: Open projects sort by most recent activity (`Untitled` stays pinned at the top). Use a project's **`More`** menu to rename it, **`Close conversation`**, show its folder, or remove it from the recent list—or drag an `.lg` file straight onto the sidebar to open it.
 - **Top conversation, `New task`, and file preview tabs**:
   - The top bar hosts the **`Conversation`** tab, a standalone **`New task`** (`+`) button, and any open file preview tabs
@@ -29,7 +29,7 @@ The toolbar below the input box groups everyday controls from left to right: **`
 | Role | Responsibility & Recommendation | Default |
 | :--- | :--- | :--- |
 | **`Main model`** | Planning, tool calls, review, and chat (strong vision models recommended for comics, PDFs, or screenshot troubleshooting) | Required |
-| **`Translation model`** | Bulk text translation (invoked by the main model when appropriate) | **`Follow main model`** |
+| **`Translation model`** | Bulk text translation and comic/image batch recognition (automatically falls back to the main model for recognition if set to a text-only translation model or non-vision channel) | **`Follow main model`** |
 | **`Media model`** | Optional re-checks on difficult audio/video segments (**`Google Gemini` series** recommended; see [Audio & Video Best Practices](https://github.com/neavo/LinguaGacha/wiki/MediaEN)) | **`Follow main model`** |
 | **`Search model`** | Web lookups when needed (configure an API key and select a provider in [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN) first) | **`Not set`** |
 
