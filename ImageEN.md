@@ -1,19 +1,19 @@
 ## 🎯 What It Does
 
-Hand **comics** (manga, western comics, black-and-white or color, horizontal, vertical, or rotated text) or **text-bearing images** (including transparent, translucent solid-color, or transparent-edge overlays) directly to `AGENT`. It handles text detection, multimodal cross-page recognition, lettering removal, color matching, batch translation, bubble- and angle-fitted typesetting, and full-page visual QA in one workflow.
+Drop **comics** (manga, western comics, webtoons, black-and-white or full-color, horizontal, vertical, or angled text) or **text-bearing images** (including transparent and translucent overlays) straight into `AGENT`. It runs layout scanning, page-aware multimodal recognition + pre-translation, lettering removal, color matching, bubble-fitted typesetting, and **parallel subagent visual QA** end to end.
 
 | Item | Scope & Defaults |
 | :--- | :--- |
 | **Supported Formats** | Static images: `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.avif`, and single-frame `.gif` (animated images and vector graphics are not supported) |
-| **Recognition & Languages** | Uses **multimodal cross-page sheets** for batch text recognition with visual context, supporting **translation between any languages** (no local OCR dependency) |
-| **Quality & Typesetting** | Preserves original format, clarity, and transparency, leaving untouched pages unchanged; matches source text colors with contrasting outlines and supports horizontal, vertical, and **auto-rotated angled text** |
-| **Default Deliverables** | **`{project name}_Translated`** (translated images) + **`{project name}_Translated_Bilingual`** (full-resolution side-by-side original/translated renders), preserving folder structure |
+| **Recognition & Languages** | Combines full-page visual context with sharp region crops for one-step multimodal recognition and pre-translation across **any language pair** (no local OCR required) |
+| **Quality & Typesetting** | Preserves original format, resolution, and transparency, passing untouched pages through intact; matches source text colors with high-contrast outlines and supports horizontal, vertical, and **auto-rotated angled lettering** |
+| **Default Deliverables** | **`{project name}_Translated`** (translated images) + **`{project name}_Translated_Bilingual`** (full-resolution side-by-side original/translated renders), preserving folder hierarchy |
 
-> 💡 Drag standalone images or comic folders straight in; **images inside a game folder** are skipped by default in game projects—specify exact target files in chat if you want them translated.
+> 💡 Drag standalone images or entire comic folders straight in; **images inside a game folder** are skipped by default in game projects—name specific files in chat if you want them translated.
 
 ### Sample Output
 
-- **Bubble-Fitted Typesetting & Side-by-Side Comparison**: Adapts automatically to oval bubbles, rectangular boxes, angled signs, and unframed regions, matching source colors and cleanly erasing lettering even on full-color art
+- **Bubble-Fitted Typesetting & Side-by-Side Comparison**: Adapts to oval bubbles, boxes, connected bubbles, angled signs, and unframed narration while cleanly removing source lettering even over complex color art
 
 <img src="https://raw.githubusercontent.com/wiki/neavo/LinguaGacha/assets/image.jpg" alt="Comic translation bubble-fitted typesetting and bilingual comparison sample" width="760">
 
@@ -21,58 +21,65 @@ Hand **comics** (manga, western comics, black-and-white or color, horizontal, ve
 
 ## 🚀 Getting Started
 
-### 1. Pick a Strong Vision-Capable Model
+### 1. Pick a Strong Vision Model
 
-Image and comic workflows rely on strong vision quality for both **cross-page sheet recognition** and **full-page visual QA**:
+Both **multimodal recognition + pre-translation** and **subagent full-page visual QA** rely heavily on visual understanding:
 
-- In [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN), assign a strong vision model such as **`GPT-6.3-Astra`** as your **`Main model`**
-- You can assign a separate **`Translation model`** under `AGENT` **`Submodels`** for bulk translation and sheet recognition; dedicated text-only translation models (`SakuraLLM` / `Hy-MT3` / `Index-Translate`) or channels without vision support automatically fall back to **`Main model`** for recognition
+- In [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN), choose a strong vision model from the **`GPT`** or **`Gemini`** series as your **`Main model`**
+- Leaving **`Translation model`** on **`Follow main model`** works out of the box; if you assign a separate **`Translation model`**, pick one that also supports image input (`SakuraLLM` / `Hy-MT3` / `Index-Translate` automatically fall back to **`Main model`** for recognition, whereas other text-only channels will stop and ask you to switch)
 
-### 2. Create a Project & Drag Images In
+### 2. Create a Project & Drop Images In
 
-1. In the startup **`Untitled`** project (or after clicking **`Create project`** in the sidebar and selecting languages), drag your image files or comic folder directly into the `AGENT` input box
-2. Verify **`Source language`** and **`Target language`** at the bottom of the composer (leaving **`Source language`** at **`ALL`** works for any language pair)
-3. If you know the comic reading direction (e.g., right-to-left manga) or which files are double-page spreads, mention it so `AGENT` orders items by panel sequence and pushes magazine margins to the end
-4. Press Enter to auto-save the `.lg` project and run the pre-filled workflow
+1. On the `AGENT` page of an **`Untitled`** project (or after clicking **`Create project`** and choosing languages), drag your images or comic folder into the input box
+2. Verify **`Source language`** and **`Target language`** in the bottom bar (keeping **`Source language`** at **`ALL`** works for any language)
+3. Mention reading direction (manga defaults to right-to-left; webtoons and western comics use left-to-right) or double-page spreads if needed
+4. Press Enter to save the `.lg` project and start the workflow (or batch-run headlessly with `translate` in [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN))
 
-### 3. First-Run Environment & Hardware Setup (Automatic, No CUDA Required)
+### 3. First-Run Environment & Hardware Setup (Automatic, No CUDA Needed)
 
-- On the first image run, `AGENT` installs local dependencies and downloads roughly **`108 MB`** of lightweight text-detection and lettering-removal models (resumable, reused across projects, and sharing the text-detection model with media tasks)
-- **No CUDA required, automatic acceleration**: Uses WebGPU by default to prefer a discrete GPU or macOS hardware GPU and uses CPU otherwise; if GPU inference fails, it falls back automatically to CPU so the run completes smoothly (you can also ask `AGENT` to force CPU when troubleshooting)
+- On first use, `AGENT` automatically prepares local dependencies and downloads roughly **`108 MB`** of lightweight detection and erasing models (resumable, shared across projects, and sharing detection weights with audio/video tasks)
+- **Automatic GPU acceleration & seamless CPU fallback**: Uses WebGPU by default to prefer a discrete GPU or macOS hardware GPU and uses CPU otherwise; if WebGPU errors or crashes, it automatically retries on CPU with no CUDA setup or driver tweaking required (you can also ask `AGENT` to force CPU for troubleshooting)
 
-### 4. Automated Recognition, Lettering Removal, Translation & Visual QA
+### 4. Automated Recognition, Typesetting & Parallel Subagent Visual QA
 
-Everything runs automatically without manual box drawing or per-batch cost prompts:
+Everything runs end to end without manual box drawing:
+
+```mermaid
+flowchart LR
+  Scan("Scan layout & bubbles") --> Recog("Concurrent multimodal recognition & pre-translation")
+  Recog --> Pack("Align terms, erase & typeset")
+  Pack --> QA("Parallel subagent full-book visual QA")
+  QA --> Deliver(["Consolidate fixes & export"])
+```
 
 | Stage | What Happens Automatically |
 | :--- | :--- |
-| **Scan & multimodal recognition** | Detects bubbles, text regions, and tilt angles, then packs text into **cross-page sheets** for concurrent multimodal recognition (if there are more than 4 sheets and vision support is unverified, it probes the first sheet first; if **`Translation model`** rejects or drops images, it retries once with **`Main model`**) |
-| **Framed vs. unframed split** | Filters out unframed background noise automatically; **framed text** translates in bulk by default, while remaining **unframed text** (narration, signs, SFX) stays untouched until visual QA decides which items belong |
-| **Fast erase & typesetting** | Removes original lettering (stroke-level erase for unframed text avoids neighboring regions), matches source colors, and typesets text in reading order with vertical furigana handling |
-| **Bounded visual QA** | Reviews full-page side-by-side renders in batches (checking sheets or originals only for tiny furigana, lookalike characters, or fine stroke residue) to fix **hard defects** (missed story text, translated ads, crammed connected bubbles, heavy residue, cramped text); standard automated QA runs at most **1 full-book pass + 1 targeted re-check** |
+| **Scan & concurrent pre-translation** | Detects bubbles, unframed text, and tilt angles, transcribes and pre-translates regions concurrently with full-page context, and aligns proper nouns, forms of address, and punctuation across pages |
+| **Framed vs. unframed routing** | Filters out artwork false positives; **framed text** is enabled and typeset immediately, while **unframed text** stores its pre-translation and keeps the original art until visual QA inspects the page |
+| **Erase & bubble-fitted layout** | Erases source lettering and reconstructs background fills (using stroke-level erase on unframed text to protect nearby line art), matches text colors, and typesets in reading order |
+| **Parallel subagent visual QA** | Dispatches **`Subagents`** across page shards in parallel to inspect side-by-side renders: enables story-relevant unframed text (narration, chapter titles, notes, messages), leaves SFX, background signage, and margin ads untouched, and fixes connected-bubble crowding, leftover strokes, or low-contrast colors (capped at **1 full-book pass + at most 1 targeted re-check**) |
 
-### 5. Export Deliverables
+### 5. Collect Deliverables
 
-The pre-filled workflow exports automatically once QA completes. To export again after later adjustments, click **`Instructions`** → **`Export translations`**:
+Deliverables export automatically once QA finishes; to export again after edits, click **`Instructions`** → **`Export translations`**:
 
-- **`{project name}_Translated`**: Clean translated images
-- **`{project name}_Translated_Bilingual`**: Full-resolution side-by-side original/translated renders for quick review
+- **`{project name}_Translated`**: Final single-language translated images
+- **`{project name}_Translated_Bilingual`**: Full-resolution side-by-side original/translated comparisons for quick review
 
 ---
 
-## 📌 Tips & Targeted Polish
+## 📌 How to Ask for Targeted Polish
 
-Standard automated QA handles most pages cleanly. If you want page-specific polish or local fixes, just tell `AGENT` the page number and spot (or send a screenshot), then export again:
+To keep full-book runs fast and clean, automated QA leaves SFX and decorative background lettering untouched and does not hand-draw polygons for rare detection misses. For page-specific polish, tell `AGENT` the page number and area (or attach a screenshot), then re-export:
 
-| Issue | What to Tell `AGENT` |
+| What You Want to Adjust | What to Tell `AGENT` |
 | :--- | :--- |
-| Background narration, SFX, or transparent UI text stayed untranslated | `Please also translate the background narration and SFX on page 3` |
-| Margin ads or decorative art got erased by mistake | `Keep the margin text in the bottom-right of page 5 untouched` |
-| Connected bubble text crammed into one side | `The double bubble in the top-right of page 8 is crammed on one side—split and re-typeset it` |
-| Leftover strokes on complex color art or screentones | `There is leftover original text in the middle bubble on page 12—please clean it up` |
-| A text area was completely missed | `The sign in the top-left of page 6 was missed—please add and translate it` |
-| Tilted sign or bubble angle looks off | `The sign in the middle of page 9 is tilted at the wrong angle—please align it with the sign` |
-| Font size, line breaks, or text color looks off | `Make the font smaller in the bottom-left bubble on page 4 and change its text color to white` |
+| Translate SFX or background signage too | `Please also translate the background SFX and sign on page 3` |
+| Restore margin ads or decorative text to original | `Do not translate the margin text at the bottom-right of page 5—restore the original art` |
+| Re-split or rebalance a connected bubble | `The lines in the connected bubble at the top-right of page 8 are split unevenly—re-split and typeset it` |
+| Clean up leftover strokes over complex art | `There is leftover source text in the middle bubble on page 12—please clean it up` |
+| Add a missed stylized title or small sign | `The text on the top-left sign on page 6 was missed—please add and translate it` |
+| Tweak tilt angle, font size, or text color | `Straighten the sign angle at the bottom-left of page 4, make the font smaller, and set the text color to white` |
 
-- **Horizontal, vertical & punctuation**: Adapts automatically to bubble shapes, keeps vertical characters upright with combined vertical exclamation/question marks (up to three per cell)—just write natural translations
-- **Manual line tweaks**: You can also edit individual lines in [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN), then return to `AGENT` and export again to re-render
+- **Vertical text & punctuation**: Vertical lettering stays upright and automatically combines consecutive `!`/`?` marks horizontally—just write natural translations
+- **Quick text edits**: You can also edit lines directly in **`Workbench`** → [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN), then ask `AGENT` to export again

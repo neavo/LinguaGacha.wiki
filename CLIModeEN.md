@@ -1,131 +1,141 @@
-# CLI Mode
+## ⌨️ What CLI Mode Is
 
-- LinguaGacha CLI mode targets automation scripts, batch jobs, and headless pipelines
-- Provides the `translate` command: pass inputs, an output folder, and a target language (source language is optional), then read deliverables from `--output-dir`
-- Uses the active model, concurrency, and timeout settings already configured in the GUI (`Models` and `Function settings`)
+`LinguaGacha` CLI mode runs an **unattended `AGENT`** directly from the terminal for automation scripts, batch pipelines, and headless workflows.
+
+- **Full format coverage**: Shares the same runtime as desktop `AGENT`—handling built-in text formats as well as comics/images, audio/video, `PDF`, `XLSX`, `Translator++`, and both native and additional game engines.
+- **Two commands for standard & custom runs**: `translate` runs the full end-to-end translation workflow; `run` executes any custom prompt with `AGENT`.
+- **Read-only desktop config reuse**: Reads `userdata/config.json` (or `--config`) in read-only mode to reuse your configured models, skills, proxy, and default rule presets without modifying your config file.
 
 ```mermaid
 flowchart TD
-  A(["Start CLI"]) --> B("translate inputs / directories")
-  B --> C("Write deliverables to --output-dir")
-  B --> D("Stream JSONL status to stdout")
-  C --> E(["Exit with status code"])
-  D --> E
+  Start(["Start CLI"]) --> Mode{"Select command"}
+  Mode -->|"translate"| Trans("Run standard translation & export")
+  Mode -->|"run"| Custom("Execute custom prompt task")
+  Trans --> Stream("Stream JSONL events to stdout")
+  Custom --> Stream
+  Stream --> Done(["Emit finished event & exit code"])
 ```
 
 ---
 
-## Entry Points
+## 🚀 Entry Points & Syntax
 
-| Platform | Command |
+| Platform | Command Entry |
 | :--- | :--- |
 | Windows | `cli.exe` |
 | macOS | `LinguaGacha --cli` |
-| Linux | `LinguaGacha.AppImage --cli` |
+| Linux | `./LinguaGacha.AppImage --cli` |
 
-Global flags: `--help` and `--version`. Command help: `cli.exe translate --help`.
+Global options: `-h, --help` (also works per command, e.g., `cli.exe translate -h`) and `-v, --version`.
 
----
+### `translate`: Translate a File or Directory
 
-## `translate` Options
+```bash
+cli.exe translate -i <path> -t <code> [-o <dir>] [-c <file>]
+```
+
+Runs the standard workflow in order: inspect and import translatable content → extract terminology → translate full text → review translation → export translations, plus a standalone JSON glossary dump.
 
 | Option | Required | Description |
 | :--- | :---: | :--- |
-| `--input <path>` | Yes | Input file or directory (repeatable; order is preserved) |
-| `--output-dir <dir>` | Yes | Output directory (created if missing) |
-| `--source-language <code>` | No | Optional source-language pre-filter; defaults to `ALL` (filter disabled) |
-| `--target-language <code>` | Yes | Target language (`ALL` not allowed) |
-| `--prompt <file>` | No | `.txt` custom prompt file |
-| `--glossary <file>` | No | `.json` / `.xlsx` glossary file |
-| `--pre-replacement <file>` | No | `.json` / `.xlsx` pre-translation replacements |
-| `--post-replacement <file>` | No | `.json` / `.xlsx` post-translation replacements |
-| `--text-preserve <file>` | No | `.json` / `.xlsx` custom text preserve rules |
+| `-i, --input <path>` | Yes | Path to **one** input file or directory |
+| `-t, --target-language <code>` | Yes | Target language code other than `ALL` (source language is fixed to `ALL` so mixed-language assets are not filtered out) |
+| `-o, --output <dir>` | No | Parent output directory (created if missing); defaults to `--input`'s parent directory |
+| `-c, --config <file>` | No | Read-only config file; defaults to `userdata/config.json` |
 
----
+### `run`: Run a Custom Prompt Task
 
-## Output Directory Layout
-
-```text
-<--output-dir>
-  ├── <translated files>
-  └── bilingual
-      └── <bilingual files>
+```bash
+cli.exe run -p <text> -t <code> [-o <dir>] [-c <file>]
 ```
 
-- Translated files go directly under `--output-dir`, preserving relative paths
-- `--output-dir/bilingual` is **created only when needed** for formats that emit bilingual outputs (e.g., `.txt`, `.epub`, subtitles, and lyrics); games, `.md`, and `.json` do not create an empty folder
+Sends a custom prompt straight to unattended `AGENT`—ideal for custom translation rules, glossary-only extraction, project inspection, or game font replacement.
+
+| Option | Required | Description |
+| :--- | :---: | :--- |
+| `-p, --prompt <text>` | Yes | Prompt text passed directly on the command line (reference file/folder paths inside the prompt as needed) |
+| `-t, --target-language <code>` | Yes | Target language code other than `ALL` |
+| `-o, --output <dir>` | No | Parent output directory (created if missing); defaults to the current working directory |
+| `-c, --config <file>` | No | Read-only config file; defaults to `userdata/config.json` |
 
 ---
 
-## Language Codes
+## 📦 Deliverables & Unattended Behavior
 
-| Code | Language | Source | Target | Code | Language | Source | Target |
-| :--- | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
-| `ALL` | All / no source filter | Yes | No | `DE` | German | Yes | Yes |
-| `ZH` | Chinese (Simplified) | Yes | Yes | `FR` | French | Yes | Yes |
-| `ZH-HANT` | Chinese (Traditional) | No | Yes | `PL` | Polish | Yes | Yes |
-| `EN` | English | Yes | Yes | `ES` | Spanish | Yes | Yes |
-| `JA` | Japanese | Yes | Yes | `IT` | Italian | Yes | Yes |
-| `KO` | Korean | Yes | Yes | `PT` | Portuguese | Yes | Yes |
-| `RU` | Russian | Yes | Yes | `HU` | Hungarian | Yes | Yes |
-| `AR` | Arabic | Yes | Yes | `TR` | Turkish | Yes | Yes |
-| `TH` | Thai | Yes | Yes | `ID` | Indonesian | Yes | Yes |
-| `VI` | Vietnamese | Yes | Yes | — | — | — | — |
+### Outputs (Written Under `-o, --output`)
 
----
+If a target folder or file name already exists, `_1`, `_2`, etc. are appended automatically so existing files are never overwritten:
 
-## Rules & AGENT-Only Files
+| Command | Deliverables | Completion Rule |
+| :--- | :--- | :--- |
+| `translate` | • Translated folder (e.g., `{name}_Translated`)<br>• On-demand bilingual folder (e.g., `{name}_Translated_Bilingual`)<br>• Standalone glossary `{name}_glossary.json` (written even if empty) | Must produce at least one non-empty output directory; otherwise fails with exit code `1` |
+| `run` | • File exports depend on your prompt<br>• Final assistant text is included in `finished.summary` | Reply-only runs with no exported files are valid; does not auto-export `*_glossary.json` |
 
-- **Isolated rules**: CLI uses only the rule and prompt files passed explicitly via flags; GUI default presets are not applied, and temporary projects are cleaned up after completion
-- **AGENT-only assets (e.g., `.pdf`, `.xlsx`, `Translator++` `.trans`/`.tpp`, standalone `.rpy`, images/comics, audio/video, or generic workspace assets)**: CLI excludes these files and lists them in `finished.excluded_files`. **If no exportable built-in files remain in the input, CLI exits with an error** (`status: "error"` and exit code `1`)
-- CLI never opens the output folder automatically and does not expose resume/retry-failed flags
+### Unattended Rules
+
+- **Isolated temporary workspace**: Each invocation runs in its own temporary `.lg` project and workspace, cleans them up on exit, and never opens output folders automatically.
+- **Automatic default choices**: Interactive questions automatically select the first recommended option, and multi-pack assets (such as Godot packs) are processed in detected order without human input.
+- **Back up game folders first**: Cleaning up the temporary project **does not undo** unpacking or preparation changes already written to a game directory on disk. When `translate` receives a directory or game executable, a backup reminder is printed to `stderr` before execution.
 
 ---
 
-## stdout JSONL Events
+## 🌐 Target Language Codes (`-t, --target-language`)
 
-Each line on `stdout` is a single JSON object:
+| Code | Language | Code | Language | Code | Language |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `ZH` | Chinese (Simplified) | `KO` | Korean | `ES` | Spanish |
+| `ZH-HANT` | Chinese (Traditional) | `RU` | Russian | `IT` | Italian |
+| `EN` | English | `AR` | Arabic | `PT` | Portuguese |
+| `JA` | Japanese | `DE` | German | `HU` | Hungarian |
+| `FR` | French | `PL` | Polish | `TR` | Turkish |
+| `TH` | Thai | `ID` | Indonesian | `VI` | Vietnamese |
 
-| Event | Meaning |
+---
+
+## 📡 `stdout` JSONL Events & Exit Codes
+
+Startup validation errors and game backup warnings go to `stderr`. Once a task starts, `stdout` streams one JSON event per line (each carrying `type`, `command`, and `timestamp`):
+
+| `type` | Meaning & Key Fields |
 | :--- | :--- |
-| `started` | Command started |
-| `progress` | Task progress (`stats`: `total`, `skipped`, `failed`, `completed`, `pending`, `percent`) |
-| `finished` | Command ended (success or error); may include `excluded_files` and `source_operation` |
+| `started` | Task started; includes `input` (`translate`) or `prompt` (`run`), `output_dir`, and `target_language` |
+| `progress` | Live progress grouped by `kind`:<br>• `phase`: stage updates (`phase`)<br>• `batch`: batch request/translation stats (`batch_kind`, `run_id`, `status`, `stats: { total, completed, failed, pending, percent }`)<br>• `script_output`: latest workspace script line (`entry_id`, `line`)<br>• `compaction`: context compaction status (`entry_id`, `status`) |
+| `tool` | Tool call start (`status: "running"`, with `input`) and completion (with `output` and `duration_ms`) |
+| `assistant` | Completed visible assistant message text (`text`; thinking blocks omitted) |
+| `finished` | Final event (emitted once); includes `status` (`"done"` / `"error"`), `outputs` (array of non-empty output folders), `glossary` (`translate` success only), `usage`, `summary`, and `error` on failure |
 
 ```jsonl
-{"type":"started","command":"translate","timestamp":"2026-05-19T10:00:00.000Z"}
-{"type":"progress","command":"translate","status":"running","timestamp":"2026-05-19T10:00:01.000Z","stats":{"total":120,"skipped":0,"failed":0,"completed":40,"pending":80,"percent":33.33333333333333}}
-{"type":"finished","command":"translate","status":"done","timestamp":"2026-05-19T10:00:10.000Z"}
+{"type":"started","input":"D:\\Manga\\Vol01","output_dir":"D:\\Output","target_language":"EN","command":"translate","timestamp":"2026-12-24T10:00:00.000Z"}
+{"type":"progress","kind":"phase","phase":"Scanning comic pages","command":"translate","timestamp":"2026-12-24T10:00:02.000Z"}
+{"type":"progress","kind":"batch","batch_kind":"request","run_id":"req_1","status":"running","stats":{"total":20,"completed":10,"failed":0,"pending":10,"percent":50},"command":"translate","timestamp":"2026-12-24T10:00:15.000Z"}
+{"type":"finished","status":"done","outputs":["D:\\Output\\Vol01_Translated","D:\\Output\\Vol01_Translated_Bilingual"],"glossary":"D:\\Output\\Vol01_glossary.json","summary":"Translated and exported all 20 comic pages.","command":"translate","timestamp":"2026-12-24T10:01:20.000Z"}
 ```
 
-On failure, `finished` includes `error.message` (plus `excluded_files` when blocked by AGENT-only files):
+> 💡 **Automation check**: Verify both exit code `0` and a `finished` event with `status: "done"`. Even if a run fails or is interrupted partway through, `finished.outputs` still lists any output directories already written to disk.
 
-```jsonl
-{"type":"finished","command":"translate","status":"error","timestamp":"2026-05-19T10:00:10.000Z","error":{"message":"Translation task failed"}}
-```
-
----
-
-## stderr & Exit Codes
+### Exit Codes
 
 | Code | Meaning | Typical Cases |
 | :---: | :--- | :--- |
-| `0` | Success | Translation & export finished, or `--help` / `--version` printed |
-| `1` | Runtime error | Missing input file, no exportable files, task failure, or export failure |
-| `2` | Usage error | Missing/unknown command or option, invalid `--prompt` or rule extension |
+| `0` | Success | Task completed normally, or `--help` / `--version` printed |
+| `1` | Runtime error | Missing input path, non-directory output path, model/task failure, `translate` produced no output files, or process interrupted |
+| `2` | Usage error | Unknown command or flag, missing required option, or invalid `--target-language` (including `ALL`) |
 
 ---
 
-## Examples
+## 🧪 Examples
 
 ```bash
-# Windows: folder or game (omitting --source-language defaults to ALL, disabling pre-filtering)
-cli.exe translate --input "C:\Games\MyGame\game" --output-dir "C:\Output\MyGame" --target-language ZH
+# Windows: translate a comic folder (outputs next to the input folder by default)
+cli.exe translate -i "D:\Manga\Vol01" -t EN
 
-# With source-language pre-filter, multiple inputs, and external rules
-cli.exe translate --input "C:\Games\MyGame\script1.txt" --input "C:\Games\MyGame\script2.txt" --output-dir "C:\Output\MyGame" --source-language JA --target-language ZH --prompt "C:\Rules\translation-prompt.txt" --glossary "C:\Rules\glossary.xlsx" --pre-replacement "C:\Rules\pre.json" --post-replacement "C:\Rules\post.json" --text-preserve "C:\Rules\preserve.xlsx"
+# Windows: translate a game folder with an explicit output directory and read-only config (back up the game first)
+cli.exe translate -i "D:\Games\MyGame" -t EN -o "D:\Output" -c "D:\Configs\config.json"
+
+# Windows: run a custom prompt task
+cli.exe run -p "Extract a character and proper-noun glossary from D:\Novels\book.epub and summarize it as a Markdown table without exporting files" -t EN
 
 # macOS / Linux
-LinguaGacha --cli translate --input ./game --output-dir ./out --target-language ZH
-LinguaGacha.AppImage --cli translate --input ./game --output-dir ./out --target-language ZH
+LinguaGacha --cli translate -i ./media/episode01.mp4 -t EN -o ./deliverables
+./LinguaGacha.AppImage --cli run -p "Replace the font of ./MyGame with the built-in app font" -t EN
 ```
