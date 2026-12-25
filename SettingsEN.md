@@ -42,7 +42,8 @@ When enabled, neighboring source lines are included as context for batch transla
 
 | Setting | Location |
 | :--- | :--- |
-| **Project `Source language` & `Target language`** | Stored per project; change from the language button in the `AGENT` composer bar (e.g., `ALL->ZH`; `Source language` defaults to `ALL` as an optional import pre-filter; locked while a task is running) |
+| **Project `Source language` & `Target language`** | Stored per project; change from the language button in the `AGENT` composer bar (e.g., `ALL->ZH`)<br>• `Source language` defaults to `ALL` as an optional import pre-filter; locked while a task is running |
+| **Global `AGENT` persona & custom instructions** | **`personality`** and **`instruction`** at the top of **`Skills`** in the left sidebar (applied globally across projects); see the [AGENT Guide](https://github.com/neavo/LinguaGacha/wiki/AgentEN) |
 | **App interface language** (`中文`, `日本語`, `한국어`, `English`, `Deutsch`, `Português`, `Tiếng Việt`) | Language menu at the bottom of the left sidebar |
 | **Theme, font & font size** (Follow system / Light / Dark, `LGBase` / System font, three font sizes) | **`Appearance`** menu at the bottom of the left sidebar |
 | **`MTool optimizer`** | Bottom of the **`Quality`** menu inside a project workspace; see [MTool Optimizer](https://github.com/neavo/LinguaGacha/wiki/MToolOptimizerEN) |

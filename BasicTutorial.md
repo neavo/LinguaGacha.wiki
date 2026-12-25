@@ -57,6 +57,6 @@
 ## 🔎 五、抽查与进阶
 
 - **定点抽查与微调**：打开右侧 **`工作台`** → [校对](https://github.com/neavo/LinguaGacha/wiki/Proofreading) 筛选警告或修改单条译文；大范围纠偏或局部排版修补直接发给 `AGENT` 处理后重导
-- **锁定译名与文风**：专有名词放入 [术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)，语气、称谓与标点偏好写入 [自定义提示词](https://github.com/neavo/LinguaGacha/wiki/CustomPrompt)
+- **锁定译名、文风与全局习惯**：专有名词放入 [术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)，译文语气、称谓与标点写入 [自定义提示词](https://github.com/neavo/LinguaGacha/wiki/CustomPrompt)；跨工程通用的 `AGENT` 角色设定与自定义指令可在左侧栏 **`技能`** 顶部的 **`personality`** 与 **`instruction`** 中配置
 - **版本更新保译文**：使用 `AGENT` 底栏 **`指令`** → **`更新文件`** 自动继承旧译文、只补译改动项，见 [常见问题](https://github.com/neavo/LinguaGacha/wiki/FAQ#-游戏或文件更新后能保留已有译文吗)
 - **无头自动化与工作台直翻**：脚本批量无人值守运行见 [命令行模式](https://github.com/neavo/LinguaGacha/wiki/CLIMode)；内置格式不经 `AGENT` 直接批量翻译见 [常见问题](https://github.com/neavo/LinguaGacha/wiki/FAQ#-可以不使用-agent-翻译吗)

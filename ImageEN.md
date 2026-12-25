@@ -26,7 +26,9 @@ Drop **comics** (manga, western comics, webtoons, black-and-white or full-color,
 Both **multimodal recognition + pre-translation** and **subagent full-page visual QA** rely heavily on visual understanding:
 
 - In [Model Management](https://github.com/neavo/LinguaGacha/wiki/ModelManagementEN), choose a strong vision model from the **`GPT`** or **`Gemini`** series as your **`Main model`**
-- Leaving **`Translation model`** on **`Follow main model`** works out of the box; if you assign a separate **`Translation model`**, pick one that also supports image input (`SakuraLLM` / `Hy-MT3` / `Index-Translate` automatically fall back to **`Main model`** for recognition, whereas other text-only channels will stop and ask you to switch)
+- Leaving **`Translation model`** on **`Follow main model`** works out of the box; if you assign a separate **`Translation model`**:
+  - Pick one that supports image input (other text-only channels will stop and ask you to switch)
+  - `SakuraLLM` / `Hy-MT3` / `Index-Translate` automatically fall back to **`Main model`** for recognition
 
 ### 2. Create a Project & Drop Images In
 
@@ -56,8 +58,8 @@ flowchart LR
 | :--- | :--- |
 | **Scan & concurrent pre-translation** | Detects bubbles, unframed text, and tilt angles, transcribes and pre-translates regions concurrently with full-page context, and aligns proper nouns, forms of address, and punctuation across pages |
 | **Framed vs. unframed routing** | Filters out artwork false positives; **framed text** is enabled and typeset immediately, while **unframed text** stores its pre-translation and keeps the original art until visual QA inspects the page |
-| **Erase & bubble-fitted layout** | Erases source lettering and reconstructs background fills (using stroke-level erase on unframed text to protect nearby line art), matches text colors, and typesets in reading order |
-| **Parallel subagent visual QA** | Dispatches **`Subagents`** across page shards in parallel to inspect side-by-side renders: enables story-relevant unframed text (narration, chapter titles, notes, messages), leaves SFX, background signage, and margin ads untouched, and fixes connected-bubble crowding, leftover strokes, or low-contrast colors (capped at **1 full-book pass + at most 1 targeted re-check**) |
+| **Erase & bubble-fitted layout** | Erases source lettering and reconstructs background fills (using stroke-level erase on unframed text to protect nearby line art), partitions connected bubbles, matches text colors, and typesets in reading order |
+| **Parallel subagent visual QA** | Dispatches **`Subagents`** across page shards in parallel to inspect side-by-side renders (capped at **1 full-book pass + at most 1 targeted re-check**):<br>• Enables story-relevant unframed text (narration, chapter titles, notes, messages) while leaving SFX, background signage, and margin ads untouched<br>• Fixes uneven connected-bubble splits, crowding, leftover strokes, or low-contrast colors |
 
 ### 5. Collect Deliverables
 

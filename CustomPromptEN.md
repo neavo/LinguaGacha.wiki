@@ -10,7 +10,9 @@ The page has three parts:
 | **Center Editor** | Your custom prompt body, inserted between the fixed prefix and suffix when enabled; changes autosave automatically |
 | **Bottom Command Bar** | **Enable / Disable** toggle (disabled by default), plus presets, import/export, and reset |
 
-> ⚠️ Put proper nouns, character names, and fixed term translations in [Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN) instead of pasting long term lists into `Custom prompts`
+> ⚠️ **How this differs from other rules**:
+> - Put proper nouns, character names, and fixed term translations in [Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN) instead of pasting long term lists into `Custom prompts`
+> - To customize `AGENT`'s speaking style or standing workflow instructions globally across projects, use **`personality`** / **`instruction`** at the top of **`Skills`** in the left sidebar (see the [AGENT Guide](https://github.com/neavo/LinguaGacha/wiki/AgentEN))
 
 ---
 

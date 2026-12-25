@@ -4,7 +4,7 @@
 
 - **Full format coverage**: Shares the same runtime as desktop `AGENT`—handling built-in text formats as well as comics/images, audio/video, `PDF`, `XLSX`, `Translator++`, and both native and additional game engines.
 - **Two commands for standard & custom runs**: `translate` runs the full end-to-end translation workflow; `run` executes any custom prompt with `AGENT`.
-- **Read-only desktop config reuse**: Reads `userdata/config.json` (or `--config`) in read-only mode to reuse your configured models, skills, proxy, and default rule presets without modifying your config file.
+- **Read-only desktop config reuse**: Reads `userdata/config.json` (or `--config`) in read-only mode to reuse your configured models, persona & custom instructions, skills, proxy, and default rule presets without modifying your config file.
 
 ```mermaid
 flowchart TD

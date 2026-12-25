@@ -10,7 +10,9 @@
 | **中间编辑区** | 自定义提示词正文，开启后会插入固定前缀与固定后缀之间；编辑时自动保存，切页时也会自动落盘 |
 | **底部操作栏** | 控制 **启用 / 禁用**（默认禁用），以及预设、导入、导出与重置 |
 
-> ⚠️ 专有名词、角色姓名、地名与固定译法请放进 [术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)，不要把几十条名词对照直接贴进 `自定义提示词`
+> ⚠️ **与其他规则的分工**：
+> - 专有名词、角色姓名、地名与固定译法请放进 [术语表](https://github.com/neavo/LinguaGacha/wiki/Glossary)，不要把几十条名词对照直接贴进 `自定义提示词`
+> - 想跨工程定制 `AGENT` 的角色语气或长期工作习惯，请前往左侧栏 **`技能`** 顶部的 **`personality`** / **`instruction`**（见 [AGENT 使用指南](https://github.com/neavo/LinguaGacha/wiki/Agent)）
 
 ---
 

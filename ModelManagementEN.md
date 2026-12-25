@@ -84,7 +84,7 @@ Each model row summarizes `Thinking level · Speed level · Concurrent limit · 
 | | **`Thinking level`** | **`Keep default`** omits thinking fields; explicit levels (`Off` / `Low` / `Medium` / `High` / `Extra High` / `MAX`) follow model capabilities |
 | | **`Speed level`** | `openai-responses` only (`Standard` / `Fast` / `UltraFast` / `Keep default`); billing depends on provider |
 | | **`Test model`** / **`Delete model`** | Runs a live translation check reporting latency and token breakdown; at least 1 model must remain |
-| **`Concurrency limits`** | **`Concurrent task limit`** / **`Requests per minute limit (RPM)`** | Caps parallel batch requests and per-minute rate (`0` = automatic) |
+| **`Concurrency limits`** | **`Concurrent task limit`** / **`Requests per minute limit (RPM)`** | Caps parallel batch requests and per-minute rate (`0` = automatic)<br>• On **`Main model`**, **`Concurrent task limit`** also caps parallel **`Subagents`** per project (up to 4) |
 | **`Advanced settings`** | **`Batch translation chunk size`** | Target source tokens per batch chunk (`768` default, `384` dedicated models, `0` = single item) |
 | | **`Batch request output limit`** | Caps single-request output tokens to prevent runaway loops (`0` = automatic, `1024` dedicated models; **`My providers`** only) |
 | | **`Model context window`** / **`Model maximum output length`** | Controls `AGENT` context budget and auto-compaction (`0` = automatic; leave at `0` unless required) |
@@ -96,8 +96,8 @@ Each model row summarizes `Thinking level · Speed level · Concurrent limit · 
 
 | Slot | Role & Recommendation | Default |
 | :--- | :--- | :--- |
-| **`Main model`** | Planning, tool calls, review, chat, and parallel **`Subagents`**; **`GPT` / `Gemini` series** or other strong vision models are recommended for comics/images, `PDF`s, or screenshot troubleshooting | Required (defaults to `DeepSeek` `deepseek-flash`, thinking `High`) |
-| **`Translation model`** | Bulk `AGENT` text translation, concurrent comic recognition + pre-translation, and direct `Workbench` translation; ideal for fast, low-cost, or dedicated translation models (dedicated text-only models automatically fall back to **`Main model`** for comic recognition) | **`Follow main model`** |
+| **`Main model`** | Planning, tool calls, review, chat, and parallel **`Subagents`**<br>• **`GPT` / `Gemini` series** or other strong vision models are recommended for comics/images, `PDF`s, or screenshot troubleshooting | Required (defaults to `DeepSeek` `deepseek-flash`, thinking `High`) |
+| **`Translation model`** | Bulk `AGENT` text translation, concurrent comic & `PDF` visual recognition + pre-translation, and direct `Workbench` translation<br>• Ideal for fast, low-cost, or dedicated translation models (dedicated text-only models automatically fall back to **`Main model`** for comic and `PDF` recognition) | **`Follow main model`** |
 | **`Media model`** | Optional re-checks on difficult audio/video clips; **`Google Gemini` series** (or `Antigravity`) recommended | **`Follow main model`** |
 | **`Search model`** | On-demand web search for `AGENT` (exposed only when a valid provider is selected) | **`Not set`** |
 

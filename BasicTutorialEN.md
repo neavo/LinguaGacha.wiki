@@ -57,6 +57,6 @@ By default, deliverables are written next to the `.lg` project file (configurabl
 ## 🔎 5. Review & Next Steps
 
 - **Spot-check & refine**: Open **`Workbench`** → [Proofreading](https://github.com/neavo/LinguaGacha/wiki/ProofreadingEN) to filter warnings or edit individual lines; ask `AGENT` for broader fixes or local layout adjustments and re-export
-- **Lock names & tone**: Put proper nouns in [Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN) and style, address, or punctuation rules in [Custom Prompts](https://github.com/neavo/LinguaGacha/wiki/CustomPromptEN)
+- **Lock names, tone & global habits**: Put proper nouns in [Glossary](https://github.com/neavo/LinguaGacha/wiki/GlossaryEN) and translation tone, honorifics, or punctuation rules in [Custom Prompts](https://github.com/neavo/LinguaGacha/wiki/CustomPromptEN); configure cross-project `AGENT` persona and custom instructions under **`Skills`** → **`personality`** / **`instruction`** in the left sidebar
 - **Update without losing translations**: Use **`Instructions`** → **`Update files`** in `AGENT` to inherit existing translations and translate only new or changed content; see [FAQ](https://github.com/neavo/LinguaGacha/wiki/FAQEN#-can-i-keep-existing-translations-after-a-game-or-file-update)
 - **Headless CLI & direct Workbench runs**: For scripted unattended runs see [CLI Mode](https://github.com/neavo/LinguaGacha/wiki/CLIModeEN); to batch-translate built-in direct formats without `AGENT`, see [FAQ](https://github.com/neavo/LinguaGacha/wiki/FAQEN#-can-i-translate-without-agent)
